@@ -137,7 +137,7 @@ def leer_tokens(ruta_tok, ruta_tab):
             ultimo_conocido[tipo_lexico] = (tp, lex, linea_real)
         else:
             if tipo_lexico in ultimo_conocido:
-                tp, lex, _ = ultimo_conocido[tipo_lexico]
+                tp, lex = ultimo_conocido[tipo_lexico]
             else:
                 tp, lex = tipo_lexico, str(codigo)
             mapa[codigo] = (tp, lex, linea_real)
@@ -668,8 +668,10 @@ def imprimir_arbol(nodo, prefix=None, is_last=True):
 # ─────────────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     # ── Ejecutar el analizador lexico primero ─────────────────────────────
+    import os
     import importlib.util
-    _ruta_lexico = "AnalizadorLexico.py"
+    _dir_actual = os.path.dirname(os.path.abspath(__file__))
+    _ruta_lexico = os.path.join(_dir_actual, "..", "Lexico", "AnalizadorLexico.py")
     _spec = importlib.util.spec_from_file_location("AnalizadorLexico", _ruta_lexico)
     _lexico = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_lexico)
@@ -710,7 +712,12 @@ if __name__ == "__main__":
             f.write("ÁRBOL SINTÁCTICO\n" + "=" * 50 + "\n")
             f.write(arbol_txt)
 
+        import json
+        with open("progfte.ast.json", "w", encoding="utf-8") as f:
+            json.dump(arbol, f, indent=4)
+
         print(f"\n── Árbol sintáctico ──\n{arbol_txt}")
         print("  Árbol guardado  →  progfte.sin")
+        print("  AST guardado    →  progfte.ast.json")
 
     print(f"{'═'*55}\n")

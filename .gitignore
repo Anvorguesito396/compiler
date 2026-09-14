@@ -3,3 +3,5 @@ progfte.sin
 progfte.tok
 progfte.tab
 progfte.txt
+progfte.ast.json
+progfte.sem
