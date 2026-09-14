@@ -293,11 +293,12 @@ class AnalizadorSintactico:
             if tok_tipo and tok_id:
                 nombre = self.lexema(tok_id[1])
                 self.declarados.add(nombre)
+                _linea_decl = tok_id[2] if tok_id[2] > 0 else self.linea_token(tok_id[1])
                 decls.append({
                     "tipo_dato": self.lexema(tok_tipo[1]),
                     "nombre":    nombre,
                     "valor":     valor_inicial,
-                    "linea":     -1
+                    "linea":     _linea_decl
                 })
 
             # Variables adicionales: (COMA ID (ASIG valor)?)*
@@ -390,19 +391,20 @@ class AnalizadorSintactico:
             self.sincronizar("PYC", "FIN")  # Sincronizar hasta el ';' para no dañar lo que sigue
             if self.tipo_actual() == "PYC":
                 self.pos += 1  # Consumir el ';'
-            return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": -1}
+            return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": _linea_asig}
 
         # CASO 3: Detectar falta de ';' cuando la siguiente sentencia empieza directo
         if self.tipo_actual() in ("LEER", "IMPRIMIR", "SI", "ID", "FIN"):
             _lstr = f"Línea {_linea_asig}" if _linea_asig > 0 else f"Token #{self.pos}"
             self.errores.append(f"{_lstr}: falta punto y coma ';'")
             self.en_cascada = True  
-            return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": -1}
+            return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": _linea_asig}
 
         self.consumir("PYC")
-        return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": -1}
+        return {"tipo": "asignacion", "variable": nombre_var, "expresion": expr, "linea": _linea_asig}
     
     def r_leer(self):
+        _linea_leer = self.linea_actual()
         self.consumir("LEER")
         # Detectar parentesis al reves: leer)(x)
         if not self.en_cascada and self.tipo_actual() == "DPAREN":
@@ -422,9 +424,10 @@ class AnalizadorSintactico:
             self.en_cascada = True
         self.consumir("DPAREN")
         self.consumir("PYC")
-        return {"tipo": "leer", "variable": nombre_var, "linea": -1}
+        return {"tipo": "leer", "variable": nombre_var, "linea": _linea_leer}
 
     def r_imprimir(self):
+        _linea_imprimir = self.linea_actual()
         self.consumir("IMPRIMIR")
         # Detectar parentesis al reves: imprimir)(x)
         if not self.en_cascada and self.tipo_actual() == "DPAREN":
@@ -437,9 +440,10 @@ class AnalizadorSintactico:
         expr = self.r_expresion()
         self.consumir("DPAREN")
         self.consumir("PYC")
-        return {"tipo": "imprimir", "expresion": expr, "linea": -1}
+        return {"tipo": "imprimir", "expresion": expr, "linea": _linea_imprimir}
 
     def r_si(self):
+        _linea_si = self.linea_actual()
         self.consumir("SI")
         self.consumir("IPAREN")
         cond = self.r_condicion()
@@ -451,7 +455,7 @@ class AnalizadorSintactico:
             self.consumir("SINO")
             rama_sino = self.r_sentencias()
         self.consumir("FIN")
-        return {"tipo": "si", "condicion": cond, "entonces": rama_si, "sino": rama_sino, "linea": -1}
+        return {"tipo": "si", "condicion": cond, "entonces": rama_si, "sino": rama_sino, "linea": _linea_si}
 
     def r_condicion(self):
         izq = self.r_expresion()
