@@ -1,0 +1,7 @@
+semántico: línea 3, columna 18: Variable 'x' declarada varias veces.
+semántico: línea 3, columna 9: Asignación incompatible a 'x': cad no es ent.
+semántico: línea 6, columna 6: Variable 'faltante' no declarada.
+semántico: línea 7, columna 7: Operación incompatible: ent MAS bool.
+semántico: línea 8, columna 7: Operación incompatible: ent MENOR cad.
+semántico: línea 9, columna 5: Asignación incompatible a 'x': bool no es ent.
+semántico: línea 11, columna 14: Variable 'otra' no declarada.

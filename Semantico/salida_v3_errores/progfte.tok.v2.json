@@ -1,0 +1,284 @@
+[
+  {
+    "tipo": "PROGRAMA",
+    "lexema": "programa",
+    "linea": 1,
+    "columna": 1
+  },
+  {
+    "tipo": "ID",
+    "lexema": "errores",
+    "linea": 1,
+    "columna": 10
+  },
+  {
+    "tipo": "DECLARAR",
+    "lexema": "declarar",
+    "linea": 2,
+    "columna": 1
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "ent",
+    "linea": 3,
+    "columna": 1
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 3,
+    "columna": 5
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 3,
+    "columna": 7
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"texto\"",
+    "linea": 3,
+    "columna": 9
+  },
+  {
+    "tipo": "COMA",
+    "lexema": ",",
+    "linea": 3,
+    "columna": 16
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 3,
+    "columna": 18
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 3,
+    "columna": 19
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "bool",
+    "linea": 4,
+    "columna": 1
+  },
+  {
+    "tipo": "ID",
+    "lexema": "bandera",
+    "linea": 4,
+    "columna": 6
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 4,
+    "columna": 14
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "verdadero",
+    "linea": 4,
+    "columna": 16
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 4,
+    "columna": 25
+  },
+  {
+    "tipo": "INICIO",
+    "lexema": "inicio",
+    "linea": 5,
+    "columna": 1
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 6,
+    "columna": 1
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 6,
+    "columna": 5
+  },
+  {
+    "tipo": "ID",
+    "lexema": "faltante",
+    "linea": 6,
+    "columna": 6
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 6,
+    "columna": 14
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 6,
+    "columna": 15
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 7,
+    "columna": 1
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 7,
+    "columna": 3
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "1",
+    "linea": 7,
+    "columna": 5
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "linea": 7,
+    "columna": 7
+  },
+  {
+    "tipo": "ID",
+    "lexema": "bandera",
+    "linea": 7,
+    "columna": 9
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 7,
+    "columna": 16
+  },
+  {
+    "tipo": "SI",
+    "lexema": "si",
+    "linea": 8,
+    "columna": 1
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 8,
+    "columna": 4
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 8,
+    "columna": 5
+  },
+  {
+    "tipo": "MENOR",
+    "lexema": "<",
+    "linea": 8,
+    "columna": 7
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"texto\"",
+    "linea": 8,
+    "columna": 9
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 8,
+    "columna": 16
+  },
+  {
+    "tipo": "ENTONCES",
+    "lexema": "entonces",
+    "linea": 8,
+    "columna": 18
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 9,
+    "columna": 5
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 9,
+    "columna": 7
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "falso",
+    "linea": 9,
+    "columna": 9
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 9,
+    "columna": 14
+  },
+  {
+    "tipo": "SINO",
+    "lexema": "sino",
+    "linea": 10,
+    "columna": 1
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 11,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 11,
+    "columna": 13
+  },
+  {
+    "tipo": "ID",
+    "lexema": "otra",
+    "linea": 11,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 11,
+    "columna": 18
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 11,
+    "columna": 19
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
+    "linea": 12,
+    "columna": 1
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
+    "linea": 13,
+    "columna": 1
+  },
+  {
+    "tipo": "EOF",
+    "lexema": "",
+    "linea": 14,
+    "columna": 1
+  }
+]

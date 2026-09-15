@@ -1,0 +1,798 @@
+{
+  "total": 120,
+  "aprobadas": 120,
+  "pruebas": [
+    {
+      "prueba": "Programa vacío",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Asignación ent",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Asignación cad",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Asignación bool",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Inicialización incompatible",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "semántico: línea 3, columna 5: Asignación incompatible a 'x': se esperaba ent, se obtuvo cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Inicialización compatible",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Referencia futura en inicialización",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 3, columna 9: Variable 'y' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Autorreferencia inicial",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 3, columna 9: Variable 'x' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Duplicada mismo tipo",
+      "esperado": "declarada varias veces",
+      "observado": [
+        "semántico: línea 3, columna 12: Variable 'x' declarada varias veces."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Duplicada otro tipo",
+      "esperado": "declarada varias veces",
+      "observado": [
+        "semántico: línea 3, columna 12: Variable 'x' declarada varias veces."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Destino inexistente",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 5, columna 1: Variable 'x' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Operando inexistente",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 5, columna 5: Variable 'y' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Leer inexistente",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 5, columna 6: Variable 'x' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Imprimir inexistente",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 5, columna 10: Variable 'x' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Lectura válida",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Impresión de tres tipos",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Cadena con comillas sin duplicar",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Aritmética y paréntesis",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Suma ent bool",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 7: Operación incompatible: ent + bool."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Suma de cadenas",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 9: Operación incompatible: cad + cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Asignación tipos distintos",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 1: Asignación incompatible a 'x': se esperaba bool, se obtuvo ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Si válido",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Si con booleano directo",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Si con condición ent",
+      "esperado": "condición debe ser bool",
+      "observado": [
+        "semántico: línea 5, columna 5: La condición debe ser bool, se obtuvo ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Si con condición cad",
+      "esperado": "condición debe ser bool",
+      "observado": [
+        "semántico: línea 5, columna 5: La condición debe ser bool, se obtuvo cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Error en entonces",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 21: Asignación incompatible a 'x': se esperaba ent, se obtuvo cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Error en sino",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 26: Asignación incompatible a 'x': se esperaba ent, se obtuvo cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Error anidado",
+      "esperado": "no declarada",
+      "observado": [
+        "semántico: línea 5, columna 50: Variable 'y' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comparación mixta",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 7: Operación incompatible: ent < cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Orden entre bool",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 15: Operación incompatible: bool > bool."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Igualdad cad",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Igualdad bool",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Igualdad mixta",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "semántico: línea 5, columna 7: Operación incompatible: ent == bool."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Asignar comparación",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Falta punto y coma",
+      "esperado": "sintáctico",
+      "observado": [
+        "sintáctico: línea 6, columna 1: Se esperaba ';'; se encontró 'fin'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Falta operando",
+      "esperado": "sintáctico",
+      "observado": [
+        "sintáctico: línea 5, columna 9: Se esperaba 'numero'; se encontró ';'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Expresión vacía",
+      "esperado": "sintáctico",
+      "observado": [
+        "sintáctico: línea 5, columna 10: Se esperaba 'numero'; se encontró ')'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Paréntesis sin cierre",
+      "esperado": "sintáctico",
+      "observado": [
+        "sintáctico: línea 5, columna 17: Se esperaba ')'; se encontró ';'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Carácter inválido",
+      "esperado": "léxico",
+      "observado": [
+        "léxico: línea 5, columna 1: Carácter o cadena inválida: '@'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Cadena sin cierre",
+      "esperado": "léxico",
+      "observado": [
+        "léxico: línea 5, columna 10: Carácter o cadena inválida: '\"'."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comentario sin cierre",
+      "esperado": "léxico",
+      "observado": [
+        "léxico: línea 5, columna 1: Comentario sin cierre."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comentario multilínea",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comentario dentro de cadena",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Identificador repetido",
+      "esperado": "Sin errores",
+      "observado": "Sin errores",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent + ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent + cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent + bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad + ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad + cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad + bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool + ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool + cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool + bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent - ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent - cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent - bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad - ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad - cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad - bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool - ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool - cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool - bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent * ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent * cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent * bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad * ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad * cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad * bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool * ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool * cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool * bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent / ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent / cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent / bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad / ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad / cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad / bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool / ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool / cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool / bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent < ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent < cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent < bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad < ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad < cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad < bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool < ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool < cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool < bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent > ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent > cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent > bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad > ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad > cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad > bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool > ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool > cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool > bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent == ent",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent == cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz ent == bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad == ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad == cad",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz cad == bool",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool == ent",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool == cad",
+      "esperado": false,
+      "observado": false,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Matriz bool == bool",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Ubicaciones exactas y múltiples errores",
+      "esperado": [
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "observado": [
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Precedencia preservada",
+      "esperado": "* sobre +",
+      "observado": "*",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Producto antes de suma",
+      "esperado": "+ sobre *",
+      "observado": "+",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Reutilizar analizador limpia estado",
+      "esperado": 0,
+      "observado": 0,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Pila reduce y queda vacía",
+      "esperado": "vacía con profundidad >= 3",
+      "observado": 0,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido None",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'binaria', 'operador': '+', 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'expresion', 'hijos': [], 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Árbol con ramas y destino anotado",
+      "esperado": "si, entonces, sino, x [ent]",
+      "observado": "programa prueba\n  declaraciones:\n    declaracion x [ent]\n  sentencias:\n    si \n      condicion:\n        bool verdadero [bool]\n      entonces:\n        asignacion x [ent]\n          expresion:\n            numero 1 [ent]\n      sino:\n        asignacion x [ent]\n          expresion:\n            numero 2 [ent]",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI válida desde otra carpeta",
+      "esperado": 0,
+      "observado": 0,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI error sintáctico desde otra carpeta",
+      "esperado": 1,
+      "observado": 1,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI error léxico desde otra carpeta",
+      "esperado": 1,
+      "observado": 1,
+      "resultado": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+programa errores
+declarar
+ent x = "texto", x;
+bool bandera = verdadero;
+inicio
+leer(faltante);
+x = 1 + bandera;
+si (x < "texto") entonces
+    x = falso;
+sino
+    imprimir(otra);
+fin
+fin

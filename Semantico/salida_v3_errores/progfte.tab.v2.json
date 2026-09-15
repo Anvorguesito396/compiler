@@ -1,0 +1,348 @@
+[
+  {
+    "tipo": "PROGRAMA",
+    "lexema": "programa",
+    "ocurrencias": [
+      {
+        "linea": 1,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "errores",
+    "ocurrencias": [
+      {
+        "linea": 1,
+        "columna": 10
+      }
+    ]
+  },
+  {
+    "tipo": "DECLARAR",
+    "lexema": "declarar",
+    "ocurrencias": [
+      {
+        "linea": 2,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "ent",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 5
+      },
+      {
+        "linea": 3,
+        "columna": 18
+      },
+      {
+        "linea": 7,
+        "columna": 1
+      },
+      {
+        "linea": 8,
+        "columna": 5
+      },
+      {
+        "linea": 9,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 7
+      },
+      {
+        "linea": 4,
+        "columna": 14
+      },
+      {
+        "linea": 7,
+        "columna": 3
+      },
+      {
+        "linea": 9,
+        "columna": 7
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"texto\"",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 9
+      },
+      {
+        "linea": 8,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "COMA",
+    "lexema": ",",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 16
+      }
+    ]
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 19
+      },
+      {
+        "linea": 4,
+        "columna": 25
+      },
+      {
+        "linea": 6,
+        "columna": 15
+      },
+      {
+        "linea": 7,
+        "columna": 16
+      },
+      {
+        "linea": 9,
+        "columna": 14
+      },
+      {
+        "linea": 11,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "bool",
+    "ocurrencias": [
+      {
+        "linea": 4,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "bandera",
+    "ocurrencias": [
+      {
+        "linea": 4,
+        "columna": 6
+      },
+      {
+        "linea": 7,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "verdadero",
+    "ocurrencias": [
+      {
+        "linea": 4,
+        "columna": 16
+      }
+    ]
+  },
+  {
+    "tipo": "INICIO",
+    "lexema": "inicio",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 5
+      },
+      {
+        "linea": 8,
+        "columna": 4
+      },
+      {
+        "linea": 11,
+        "columna": 13
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "faltante",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 6
+      }
+    ]
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 14
+      },
+      {
+        "linea": 8,
+        "columna": 16
+      },
+      {
+        "linea": 11,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "1",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 7
+      }
+    ]
+  },
+  {
+    "tipo": "SI",
+    "lexema": "si",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "MENOR",
+    "lexema": "<",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 7
+      }
+    ]
+  },
+  {
+    "tipo": "ENTONCES",
+    "lexema": "entonces",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "falso",
+    "ocurrencias": [
+      {
+        "linea": 9,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "SINO",
+    "lexema": "sino",
+    "ocurrencias": [
+      {
+        "linea": 10,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "otra",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
+    "ocurrencias": [
+      {
+        "linea": 12,
+        "columna": 1
+      },
+      {
+        "linea": 13,
+        "columna": 1
+      }
+    ]
+  }
+]

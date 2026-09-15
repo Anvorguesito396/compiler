@@ -1,0 +1,131 @@
+"""Semántico V3 enlazado al léxico V2 y sintáctico V2; conserva la semántica V2."""
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+import sys
+
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from Lexico.AnalizadorLexicoV2 import analizar_lexico, diagnostico, tabla_lexica
+from Sintactico.AnalizadorSintacticoV2 import AnalizadorSintactico
+from Semantico.AnalizadorSemanticoV2 import AnalizadorSemantico as BaseSemantica, arbol_texto as texto_base
+
+
+class AnalizadorSemantico(BaseSemantica):
+    """Reutiliza verificaciones y pila de V2; añade ubicaciones exactas de V2."""
+    def variable(self, nombre, nodo, padre=None):
+        if isinstance(nodo, dict):
+            nodo = nodo.get('ubicacion_variable') or nodo.get('ubicacion_valor') or nodo
+        return super().variable(nombre, nodo, padre)
+
+    def comparar_asignacion(self, nodo, nombre, destino, origen, padre=None):
+        if isinstance(nodo, dict):
+            nodo = nodo.get('ubicacion_valor') or nodo
+        super().comparar_asignacion(nodo, nombre, destino, origen, padre)
+
+    def _evaluar(self, nodo, padre=None):
+        if not isinstance(nodo, dict) or nodo.get('tipo') not in self.OPERADORES:
+            return super()._evaluar(nodo, padre)
+        pos = self.ubicacion(nodo, padre)
+        tipo, hijos = nodo['tipo'], nodo.get('hijos')
+        valido = (isinstance(hijos, list) and bool(hijos) and len(hijos) % 2 == 1
+                  and all(isinstance(h, dict) for h in hijos[::2])
+                  and all(isinstance(h, str) and h in self.OPERADORES[tipo] for h in hijos[1::2])
+                  and (tipo != 'condicion' or len(hijos) == 3))
+        if not valido:
+            # Conserva el diagnóstico de AST inválido de V2.
+            return super()._evaluar(nodo, padre)
+        self._evaluar(hijos[0], pos)
+        posiciones = nodo.get('ubicaciones_operadores', [])
+        for i in range(1, len(hijos), 2):
+            self._evaluar(hijos[i + 1], pos)
+            derecha, izquierda = self.pop(), self.pop()
+            op = hijos[i]
+            reducido = 'error'
+            if 'error' not in (izquierda, derecha):
+                if op in ('MAS', 'MENOS', 'MUL', 'DIV') and izquierda == derecha == 'ent':
+                    reducido = 'ent'
+                elif op in ('MAYOR', 'MENOR') and izquierda == derecha == 'ent':
+                    reducido = 'bool'
+                elif op == 'IGUAL' and izquierda == derecha:
+                    reducido = 'bool'
+                else:
+                    indice = (i - 1) // 2
+                    ubicacion = posiciones[indice] if indice < len(posiciones) else nodo
+                    self.error(ubicacion, f'Operación incompatible: {izquierda} {op} {derecha}.', pos)
+            self.push(reducido)
+        resultado = self.pop()
+        nodo['tipo_inferido'] = resultado
+        self.push(resultado)
+
+
+def arbol_texto(ast):
+    # Metadatos de posición permanecen en JSON, no son ramas del árbol visible.
+    def limpiar(n):
+        if isinstance(n, dict):
+            return {k: limpiar(v) for k, v in n.items() if not k.startswith('ubicacion')}
+        if isinstance(n, list):
+            return [limpiar(h) for h in n]
+        return n
+    return texto_base(limpiar(ast))
+
+
+def compilar(codigo):
+    """Una llamada; cada fase recibe solo el resultado válido de la anterior."""
+    tokens, errores = analizar_lexico(codigo)
+    r = dict(exito=False, fase='léxico', errores=errores, ast=None,
+             tokens=[asdict(t) for t in tokens], tabla_lexica=tabla_lexica(tokens),
+             tabla_simbolos={}, traza_pila=[])
+    if errores:
+        return r
+    parser = AnalizadorSintactico(tokens)
+    ast = parser.parsear()
+    r.update(fase='sintáctico', errores=parser.errores)
+    if parser.errores:
+        return r
+    sem = AnalizadorSemantico()
+    sem.analizar(ast)
+    r.update(exito=not sem.errores, fase='semántico',
+             errores=[dict(fase='semántico', **d) for d in sem.diagnosticos],
+             ast=sem.ast, tabla_simbolos=sem.tabla_simbolos, traza_pila=sem.traza_pila)
+    return r
+
+
+def guardar_resultado(resultado, carpeta):
+    """Sobrescribe todas las salidas propias incluso al fallar: no queda AST viejo."""
+    carpeta = Path(carpeta)
+    carpeta.mkdir(parents=True, exist_ok=True)
+    salidas = {'progfte.sem.v3.json': resultado,
+               'progfte.ast.v2.json': resultado['ast'],
+               'progfte.tok.v2.json': resultado['tokens'],
+               'progfte.tab.v2.json': resultado['tabla_lexica']}
+    for nombre, datos in salidas.items():
+        (carpeta / nombre).write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding='utf-8')
+    if resultado['exito']:
+        texto = arbol_texto(resultado['ast'])
+    else:
+        texto = '\n'.join(f"{e['fase']}: línea {e['linea']}, columna {e['columna']}: {e['mensaje']}"
+                          for e in resultado['errores'])
+    (carpeta / 'progfte.sem.v3').write_text(texto + '\n', encoding='utf-8')
+    return texto
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[1] / 'progfte.txt')
+    cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'salida_v3')
+    args = cli.parse_args()
+    try:
+        resultado = compilar(args.fuente.read_text(encoding='utf-8-sig'))
+    except (OSError, UnicodeError) as e:
+        resultado = dict(exito=False, fase='entrada', errores=[diagnostico('entrada', None, None, str(e))],
+                         ast=None, tokens=[], tabla_lexica=[], tabla_simbolos={}, traza_pila=[])
+    texto = guardar_resultado(resultado, args.salida)
+    print('Sin errores.' if resultado['exito'] else f"{len(resultado['errores'])} error(es), fase {resultado['fase']}.")
+    print(texto)
+    return int(not resultado['exito'])
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
