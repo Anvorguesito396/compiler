@@ -6,11 +6,14 @@ from pathlib import Path
 import sys
 
 if __package__ in (None, ''):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
 from Lexico.AnalizadorLexicoV2 import analizar_lexico, diagnostico, tabla_lexica
 from Sintactico.AnalizadorSintacticoV2 import AnalizadorSintactico
-from Semantico.AnalizadorSemanticoV2 import AnalizadorSemantico as BaseSemantica, arbol_texto as texto_base
-
+from Semantico.SemV2.AnalizadorSemanticoV2 import (
+    AnalizadorSemantico as BaseSemantica,
+    arbol_texto as texto_base,
+)
 
 class AnalizadorSemantico(BaseSemantica):
     """Reutiliza verificaciones y pila de V2; añade ubicaciones exactas de V2."""
@@ -113,7 +116,7 @@ def guardar_resultado(resultado, carpeta):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[1] / 'progfte.txt')
+    cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[2] / 'progfte.txt')
     cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'salida_v3')
     args = cli.parse_args()
     try:

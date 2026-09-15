@@ -1,0 +1,48 @@
+programa Ejemplo2
+  declaraciones:
+    declaracion x [ent]
+    declaracion javier [ent]
+    declaracion yu [cad]
+    declaracion iop [cad]
+    declaracion a [bool]
+    declaracion b [bool]
+  sentencias:
+    asignacion x [ent]
+      expresion:
+        expresion  [ent]
+          hijos:
+            termino  [ent]
+              hijos:
+                factor  [ent]
+                  hijo:
+                    numero 7 [ent]
+            MAS
+            termino  [ent]
+              hijos:
+                factor  [ent]
+                  hijo:
+                    numero 8 [ent]
+                DIV
+                factor  [ent]
+                  hijo:
+                    numero 8 [ent]
+    leer x [ent]
+    imprimir  [ent]
+      expresion:
+        expresion  [ent]
+          hijos:
+            termino  [ent]
+              hijos:
+                factor  [ent]
+                  hijo:
+                    id x [ent]
+    leer x [ent]
+    imprimir  [ent]
+      expresion:
+        expresion  [ent]
+          hijos:
+            termino  [ent]
+              hijos:
+                factor  [ent]
+                  hijo:
+                    id x [ent]
