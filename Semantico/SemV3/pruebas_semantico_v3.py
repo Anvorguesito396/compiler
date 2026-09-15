@@ -11,7 +11,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Lexico.AnalizadorLexicoV2 import analizar_lexico
 from Sintactico.AnalizadorSintacticoV2 import analizar_fuente
-from Semantico.SemV3.AnalizadorSemanticoV3 import AnalizadorSemantico, arbol_texto, compilar
+from Semantico.SemV3.AnalizadorSemanticoV3 import AnalizadorSemantico, arbol_texto, compilar, formatear_diagnostico
 from Semantico.SemV2.AnalizadorSemanticoV2 import obtener_ast_original
 
 
@@ -73,6 +73,23 @@ def ejecutar():
         r = compilar(programa(decl, cuerpo))
         ok = r['exito'] if fase is None else not r['exito'] and r['fase'] == fase and bool(r['errores'])
         registrar(nombre, fase or 'éxito', dict(fase=r['fase'], errores=r['errores']), ok)
+    mensajes_v1 = [
+        ('Variable duplicada', programa('ent x, x;', ''), "Variable 'x' declarada múltiple veces."),
+        ('Destino no declarado', programa('', 'x = 1;'), "Variable 'x' no declarada."),
+        ('Variable no declarada en lectura', programa('', 'leer(x);'), "Variable 'x' no declarada en lectura."),
+        ('Uso no declarado', programa('ent x;', 'x = y;'), "Uso de variable 'y' no declarada."),
+        ('Asignación incompatible', programa('ent x;', 'x = "a";'), "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."),
+        ('Aritmética incompatible', programa('ent x; cad y;', 'x = y + 1;'), 'Operación aritmética con tipos incompatibles (no enteros).'),
+    ]
+    for nombre, codigo, esperado in mensajes_v1:
+        r = compilar(codigo)
+        observado = r['errores'][0]['mensaje'] if r['errores'] else None
+        registrar('Mensaje V1: ' + nombre, esperado, observado, observado == esperado)
+    ejemplo_formato = dict(fase='semántico', linea=9, columna=7,
+                           mensaje='Operación aritmética con tipos incompatibles (no enteros).')
+    formato_esperado = 'Línea 9, columna 7: Error semántico: Operación aritmética con tipos incompatibles (no enteros).'
+    registrar('Formato visible estilo V1', formato_esperado, formatear_diagnostico(ejemplo_formato),
+              formatear_diagnostico(ejemplo_formato) == formato_esperado)
     valores = {'ent':'2', 'cad':'"a"', 'bool':'verdadero'}
     for op in ('+', '-', '*', '/', '==', '<', '>'):
         for izquierda, a in valores.items():

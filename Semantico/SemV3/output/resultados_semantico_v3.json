@@ -1,6 +1,6 @@
 {
-  "total": 135,
-  "aprobadas": 135,
+  "total": 142,
+  "aprobadas": 142,
   "pruebas": [
     {
       "prueba": "Programa vacío",
@@ -57,7 +57,7 @@
             "fase": "semántico",
             "linea": 3,
             "columna": 9,
-            "mensaje": "Asignación incompatible a 'x': cad no es ent."
+            "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
           }
         ]
       },
@@ -73,7 +73,7 @@
             "fase": "semántico",
             "linea": 3,
             "columna": 9,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Uso de variable 'y' no declarada en inicialización."
           }
         ]
       },
@@ -89,7 +89,7 @@
             "fase": "semántico",
             "linea": 3,
             "columna": 8,
-            "mensaje": "Variable 'x' declarada varias veces."
+            "mensaje": "Variable 'x' declarada múltiple veces."
           }
         ]
       },
@@ -105,7 +105,7 @@
             "fase": "semántico",
             "linea": 3,
             "columna": 12,
-            "mensaje": "Variable 'x' declarada varias veces."
+            "mensaje": "Variable 'x' declarada múltiple veces."
           }
         ]
       },
@@ -121,7 +121,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 1,
-            "mensaje": "Asignación incompatible a 'x': bool no es ent."
+            "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'."
           }
         ]
       },
@@ -153,7 +153,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 5,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Uso de variable 'y' no declarada."
           }
         ]
       },
@@ -169,7 +169,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 6,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Variable 'y' no declarada en lectura."
           }
         ]
       },
@@ -185,7 +185,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 10,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Uso de variable 'y' no declarada."
           }
         ]
       },
@@ -237,7 +237,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 21,
-            "mensaje": "Asignación incompatible a 'x': cad no es ent."
+            "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
           }
         ]
       },
@@ -253,7 +253,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 26,
-            "mensaje": "Asignación incompatible a 'x': bool no es ent."
+            "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'."
           }
         ]
       },
@@ -269,7 +269,7 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 46,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Variable 'y' no declarada en lectura."
           }
         ]
       },
@@ -285,19 +285,19 @@
             "fase": "semántico",
             "linea": 5,
             "columna": 7,
-            "mensaje": "Operación incompatible: ent MENOR cad."
+            "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'cad'."
           },
           {
             "fase": "semántico",
             "linea": 5,
             "columna": 28,
-            "mensaje": "Variable 'y' no declarada."
+            "mensaje": "Variable 'y' no declarada en lectura."
           },
           {
             "fase": "semántico",
             "linea": 5,
             "columna": 37,
-            "mensaje": "Asignación incompatible a 'x': bool no es ent."
+            "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'."
           }
         ]
       },
@@ -577,6 +577,48 @@
       "resultado": "PASS"
     },
     {
+      "prueba": "Mensaje V1: Variable duplicada",
+      "esperado": "Variable 'x' declarada múltiple veces.",
+      "observado": "Variable 'x' declarada múltiple veces.",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Mensaje V1: Destino no declarado",
+      "esperado": "Variable 'x' no declarada.",
+      "observado": "Variable 'x' no declarada.",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Mensaje V1: Variable no declarada en lectura",
+      "esperado": "Variable 'x' no declarada en lectura.",
+      "observado": "Variable 'x' no declarada en lectura.",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Mensaje V1: Uso no declarado",
+      "esperado": "Uso de variable 'y' no declarada.",
+      "observado": "Uso de variable 'y' no declarada.",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Mensaje V1: Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.",
+      "observado": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Mensaje V1: Aritmética incompatible",
+      "esperado": "Operación aritmética con tipos incompatibles (no enteros).",
+      "observado": "Operación aritmética con tipos incompatibles (no enteros).",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Formato visible estilo V1",
+      "esperado": "Línea 9, columna 7: Error semántico: Operación aritmética con tipos incompatibles (no enteros).",
+      "observado": "Línea 9, columna 7: Error semántico: Operación aritmética con tipos incompatibles (no enteros).",
+      "resultado": "PASS"
+    },
+    {
       "prueba": "Operadores: ent + ent",
       "esperado": true,
       "observado": [],
@@ -590,7 +632,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MAS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -603,7 +645,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MAS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -616,7 +658,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MAS ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -629,7 +671,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MAS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -642,7 +684,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MAS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -655,7 +697,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MAS ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -668,7 +710,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MAS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -681,7 +723,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MAS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -700,7 +742,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MENOS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -713,7 +755,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MENOS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -726,7 +768,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MENOS ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -739,7 +781,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MENOS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -752,7 +794,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MENOS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -765,7 +807,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MENOS ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -778,7 +820,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MENOS cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -791,7 +833,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MENOS bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -810,7 +852,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MUL cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -823,7 +865,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent MUL bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -836,7 +878,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MUL ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -849,7 +891,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MUL cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -862,7 +904,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad MUL bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -875,7 +917,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MUL ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -888,7 +930,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MUL cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -901,7 +943,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool MUL bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -920,7 +962,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent DIV cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -933,7 +975,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 12,
-          "mensaje": "Operación incompatible: ent DIV bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -946,7 +988,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad DIV ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -959,7 +1001,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad DIV cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -972,7 +1014,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 14,
-          "mensaje": "Operación incompatible: cad DIV bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -985,7 +1027,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool DIV ent."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -998,7 +1040,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool DIV cad."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -1011,7 +1053,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 20,
-          "mensaje": "Operación incompatible: bool DIV bool."
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
         }
       ],
       "resultado": "PASS"
@@ -1030,7 +1072,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent IGUAL cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'ent' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1043,7 +1085,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent IGUAL bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'ent' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1056,7 +1098,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad IGUAL ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'cad' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1075,7 +1117,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad IGUAL bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'cad' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1088,7 +1130,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool IGUAL ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'bool' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1101,7 +1143,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool IGUAL cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'bool' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1126,7 +1168,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent MENOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1139,7 +1181,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent MENOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1152,7 +1194,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MENOR ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'cad' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1165,7 +1207,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MENOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'cad' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1178,7 +1220,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MENOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'cad' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1191,7 +1233,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MENOR ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'bool' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1204,7 +1246,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MENOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'bool' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1217,7 +1259,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MENOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'bool' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1236,7 +1278,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent MAYOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'ent' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1249,7 +1291,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 7,
-          "mensaje": "Operación incompatible: ent MAYOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'ent' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1262,7 +1304,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MAYOR ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'cad' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1275,7 +1317,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MAYOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'cad' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1288,7 +1330,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 9,
-          "mensaje": "Operación incompatible: cad MAYOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'cad' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1301,7 +1343,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MAYOR ent."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'bool' y 'ent'."
         }
       ],
       "resultado": "PASS"
@@ -1314,7 +1356,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MAYOR cad."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'bool' y 'cad'."
         }
       ],
       "resultado": "PASS"
@@ -1327,7 +1369,7 @@
           "fase": "semántico",
           "linea": 5,
           "columna": 15,
-          "mensaje": "Operación incompatible: bool MAYOR bool."
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'bool' y 'bool'."
         }
       ],
       "resultado": "PASS"
@@ -1684,13 +1726,13 @@
         "ec116c8593c57fcc9fae02d51fa1a453639333069696a29b1487ed4fd9c1a92e",
         "afaf31ea59eb40c71be8deea771a7a9b48459e3ae3e177b3b3a37b06d8806d42",
         "b7dbeefcac9132e7d9444b89dc5f95db39bfa30854b03d6919d8d10ac05a8320",
-        "03e268a56fb365bcab0b279d02f0cf75fda8a5845766a477b75faccd146f8385"
+        "2b3d5fcdfd8e7aecf7d39cb7727a1abab11a9642788b41736ff7d4a56a0df613"
       ],
       "observado": [
         "ec116c8593c57fcc9fae02d51fa1a453639333069696a29b1487ed4fd9c1a92e",
         "afaf31ea59eb40c71be8deea771a7a9b48459e3ae3e177b3b3a37b06d8806d42",
         "b7dbeefcac9132e7d9444b89dc5f95db39bfa30854b03d6919d8d10ac05a8320",
-        "03e268a56fb365bcab0b279d02f0cf75fda8a5845766a477b75faccd146f8385"
+        "2b3d5fcdfd8e7aecf7d39cb7727a1abab11a9642788b41736ff7d4a56a0df613"
       ],
       "resultado": "PASS"
     }

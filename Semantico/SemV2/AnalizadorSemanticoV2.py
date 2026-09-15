@@ -37,7 +37,7 @@ class AnalizadorSemantico:
         prefijo = f"Línea {pos['linea']}" if pos['linea'] else 'Ubicación no disponible'
         if pos['columna']:
             prefijo += f", columna {pos['columna']}"
-        self.errores.append(f'{prefijo}: {mensaje}')
+        self.errores.append(f'{prefijo}: Error semántico: {mensaje}')
         self.diagnosticos.append(dict(**pos, mensaje=mensaje))
 
     def cargar_ast(self):
@@ -54,7 +54,7 @@ class AnalizadorSemantico:
         elif self.ast_file is not None:
             self.cargar_ast()
         if not isinstance(self.ast, dict) or self.ast.get('tipo') != 'programa':
-            self.error(self.ast, 'AST de programa inválido.')
+            self.error(self.ast, 'El árbol sintáctico del programa es inválido.')
             return self.errores
         self.construir_tabla_simbolos()
         self.analizar_sentencias(self.ast.get('sentencias'), self.ubicacion(self.ast))
@@ -63,16 +63,16 @@ class AnalizadorSemantico:
     def construir_tabla_simbolos(self):
         declaraciones = self.ast.get('declaraciones')
         if not isinstance(declaraciones, list):
-            self.error(self.ast, 'Lista de declaraciones inválida.')
+            self.error(self.ast, 'La lista de declaraciones del árbol sintáctico es inválida.')
             return
         # Ámbito global como en el original. Primero registrar todos los nombres.
         for d in declaraciones:
             if not isinstance(d, dict) or not isinstance(d.get('nombre'), str) or d.get('tipo_dato') not in self.TIPOS:
-                self.error(d, 'Declaración inválida.')
+                self.error(d, 'Se encontró una declaración inválida en el árbol sintáctico.')
                 continue
             nombre = d['nombre']
             if nombre in self.tabla_simbolos:
-                self.error(d, f"Variable '{nombre}' declarada varias veces.")
+                self.error(d, f"Variable '{nombre}' declarada múltiple veces.")
             else:
                 self.tabla_simbolos[nombre] = d['tipo_dato']
             d['tipo_inferido'] = d['tipo_dato']
@@ -90,50 +90,58 @@ class AnalizadorSemantico:
             elif valor in ('verdadero', 'falso'):
                 tipo = 'bool'
             elif isinstance(valor, str) and re.fullmatch(r'[a-zA-Z][a-zA-Z0-9]*', valor):
-                tipo = self.variable(valor, d)
+                tipo = self.variable(valor, d, contexto='inicializacion')
             else:
-                self.error(d, 'Inicializador inválido en el AST.')
+                self.error(d, 'El valor de inicialización es inválido.')
                 tipo = 'error'
             d['tipo_inicializador'] = tipo
             self.comparar_asignacion(d, d.get('nombre'), d['tipo_dato'], tipo)
 
-    def variable(self, nombre, nodo, padre=None):
+    def variable(self, nombre, nodo, padre=None, contexto='uso'):
         if isinstance(nombre, str) and nombre in self.tabla_simbolos:
             return self.tabla_simbolos[nombre]
-        self.error(nodo, f"Variable '{nombre}' no declarada.", padre)
+        if contexto == 'lectura':
+            mensaje = f"Variable '{nombre}' no declarada en lectura."
+        elif contexto == 'asignacion':
+            mensaje = f"Variable '{nombre}' no declarada."
+        elif contexto == 'inicializacion':
+            mensaje = f"Uso de variable '{nombre}' no declarada en inicialización."
+        else:
+            mensaje = f"Uso de variable '{nombre}' no declarada."
+        self.error(nodo, mensaje, padre)
         return 'error'
 
     def comparar_asignacion(self, nodo, nombre, destino, origen, padre=None):
         if 'error' not in (destino, origen) and destino != origen:
-            self.error(nodo, f"Asignación incompatible a '{nombre}': {origen} no es {destino}.", padre)
+            self.error(nodo, f"Incompatibilidad de tipos en asignación a '{nombre}'. No se puede asignar '{origen}' a una variable de tipo '{destino}'.", padre)
 
     def analizar_sentencias(self, sentencias, padre=None):
         if not isinstance(sentencias, list):
-            self.error(None, 'Lista de sentencias inválida.', padre)
+            self.error(None, 'La lista de sentencias del árbol sintáctico es inválida.', padre)
             return
         for s in sentencias:
             if not isinstance(s, dict):
-                self.error(s, 'Sentencia inválida.', padre)
+                self.error(s, 'Se encontró una sentencia inválida en el árbol sintáctico.', padre)
                 continue
             pos = self.ubicacion(s, padre)
             tipo = s.get('tipo')
             if tipo == 'asignacion':
-                destino = self.variable(s.get('variable'), s, pos)
+                destino = self.variable(s.get('variable'), s, pos, contexto='asignacion')
                 origen, _ = self.evaluar_expresion(s.get('expresion'), pos)
                 self.comparar_asignacion(s, s.get('variable'), destino, origen, pos)
                 s['tipo_inferido'] = destino
             elif tipo == 'leer':
-                s['tipo_inferido'] = self.variable(s.get('variable'), s, pos)
+                s['tipo_inferido'] = self.variable(s.get('variable'), s, pos, contexto='lectura')
             elif tipo == 'imprimir':
                 s['tipo_inferido'], _ = self.evaluar_expresion(s.get('expresion'), pos)
             elif tipo == 'si':
                 cond, _ = self.evaluar_expresion(s.get('condicion'), pos)
                 if cond not in ('bool', 'error'):
-                    self.error(s, f'La condición debe ser bool; se encontró {cond}.', pos)
+                    self.error(s, f"La condición del 'si' debe ser booleana, se encontró '{cond}'.", pos)
                 self.analizar_sentencias(s.get('entonces'), pos)
                 self.analizar_sentencias(s.get('sino', []), pos)
             else:
-                self.error(s, f'Sentencia desconocida: {tipo!r}.', pos)
+                self.error(s, f"Tipo de sentencia desconocido en el árbol sintáctico: '{tipo}'.", pos)
 
     def push(self, tipo):
         self.pila_semantica.append(tipo)
@@ -153,13 +161,13 @@ class AnalizadorSemantico:
         pos = self.ubicacion(nodo, padre)
         resultado = 'error'
         if not isinstance(nodo, dict):
-            self.error(nodo, 'Expresión ausente o inválida.', pos)
+            self.error(nodo, 'La expresión está ausente o tiene una estructura inválida.', pos)
         else:
             tipo = nodo.get('tipo')
             if tipo in ('numero', 'cadena', 'bool'):
                 resultado = {'numero': 'ent', 'cadena': 'cad', 'bool': 'bool'}[tipo]
             elif tipo == 'id':
-                resultado = self.variable(nodo.get('nombre'), nodo, pos)
+                resultado = self.variable(nodo.get('nombre'), nodo, pos, contexto='uso')
             elif tipo == 'factor':
                 self._evaluar(nodo.get('hijo'), pos)
                 resultado = self.pop()
@@ -170,7 +178,7 @@ class AnalizadorSemantico:
                           and all(isinstance(h, str) and h in self.OPERADORES[tipo] for h in hijos[1::2])
                           and (tipo != 'condicion' or len(hijos) == 3))
                 if not valido:
-                    self.error(nodo, f'Estructura inválida de {tipo}.', pos)
+                    self.error(nodo, f"La estructura del nodo de tipo '{tipo}' es inválida.", pos)
                 else:
                     self._evaluar(hijos[0], pos)
                     for i in range(1, len(hijos), 2):
@@ -186,11 +194,15 @@ class AnalizadorSemantico:
                             elif op == 'IGUAL' and izquierda == derecha:
                                 reducido = 'bool'
                             else:
-                                self.error(nodo, f'Operación incompatible: {izquierda} {op} {derecha}.', pos)
+                                if op in ('MAS', 'MENOS', 'MUL', 'DIV'):
+                                    mensaje = 'Operación aritmética con tipos incompatibles (no enteros).'
+                                else:
+                                    mensaje = f"Comparación con tipos incompatibles. No se puede aplicar '{op}' entre '{izquierda}' y '{derecha}'."
+                                self.error(nodo, mensaje, pos)
                         self.push(reducido)
                     resultado = self.pop()
             else:
-                self.error(nodo, f'Expresión desconocida: {tipo!r}.', pos)
+                self.error(nodo, f"Tipo de expresión desconocido en el árbol sintáctico: '{tipo}'.", pos)
             nodo['tipo_inferido'] = resultado
         self.push(resultado)
 
@@ -265,8 +277,18 @@ def main():
     (args.salida / 'progfte.sem.v2.json').write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding='utf-8')
     texto = arbol_texto(sem.ast) if exito else '\n'.join(sem.errores) if ast is not None else 'No se analizó: falló la entrada o una fase original.\n' + log
     (args.salida / 'progfte.sem.v2').write_text(texto + '\n', encoding='utf-8')
-    print('Sin errores semánticos.' if exito else 'Análisis no satisfactorio.')
-    print(texto)
+    if exito:
+        print('\n  ✓  Sin errores semánticos.\n')
+        print('── Árbol Semántico Anotado ──\n')
+        print(texto)
+    elif ast is not None:
+        print(f'\n  ✗  {len(sem.errores)} error(es) semántico(s):\n')
+        for error_semantico in sem.errores:
+            print(f'     • {error_semantico}')
+        print('\n  No se genera árbol semántico anotado debido a los errores.')
+    else:
+        print('\n  ✗  No se pudo iniciar el análisis semántico:\n')
+        print(texto)
     return 0 if exito else 1
 
 

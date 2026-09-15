@@ -16,10 +16,10 @@ from Semantico.SemV2.AnalizadorSemanticoV2 import (
 
 class AnalizadorSemantico(BaseSemantica):
     """Reutiliza verificaciones y pila de V2; añade ubicaciones exactas de V2."""
-    def variable(self, nombre, nodo, padre=None):
+    def variable(self, nombre, nodo, padre=None, contexto='uso'):
         if isinstance(nodo, dict):
             nodo = nodo.get('ubicacion_variable') or nodo.get('ubicacion_valor') or nodo
-        return super().variable(nombre, nodo, padre)
+        return super().variable(nombre, nodo, padre, contexto)
 
     def comparar_asignacion(self, nodo, nombre, destino, origen, padre=None):
         if isinstance(nodo, dict):
@@ -55,7 +55,11 @@ class AnalizadorSemantico(BaseSemantica):
                 else:
                     indice = (i - 1) // 2
                     ubicacion = posiciones[indice] if indice < len(posiciones) else nodo
-                    self.error(ubicacion, f'Operación incompatible: {izquierda} {op} {derecha}.', pos)
+                    if op in ('MAS', 'MENOS', 'MUL', 'DIV'):
+                        mensaje = 'Operación aritmética con tipos incompatibles (no enteros).'
+                    else:
+                        mensaje = f"Comparación con tipos incompatibles. No se puede aplicar '{op}' entre '{izquierda}' y '{derecha}'."
+                    self.error(ubicacion, mensaje, pos)
             self.push(reducido)
         resultado = self.pop()
         nodo['tipo_inferido'] = resultado
@@ -128,10 +132,23 @@ def guardar_resultado(resultado, carpeta):
     if resultado['exito']:
         texto = arbol_texto(resultado['ast'])
     else:
-        texto = '\n'.join(f"{e['fase']}: línea {e['linea']}, columna {e['columna']}: {e['mensaje']}"
-                          for e in resultado['errores'])
+        texto = '\n'.join(formatear_diagnostico(e) for e in resultado['errores'])
     (carpeta / 'progfte.sem.v3').write_text(texto + '\n', encoding='utf-8')
     return texto
+
+
+def formatear_diagnostico(error):
+    """Presenta los errores con el estilo de V1 y conserva la columna de V3."""
+    linea, columna, fase = error.get('linea'), error.get('columna'), error.get('fase')
+    if linea is not None:
+        ubicacion = f'Línea {linea}'
+        if columna is not None:
+            ubicacion += f', columna {columna}'
+    else:
+        ubicacion = 'Ubicación no disponible'
+    etiqueta = {'semántico': 'Error semántico', 'sintáctico': 'Error sintáctico',
+                'léxico': 'Error léxico', 'entrada': 'Error de entrada'}.get(fase, f'Error de {fase}')
+    return f"{ubicacion}: {etiqueta}: {error['mensaje']}"
 
 
 def main():
@@ -148,8 +165,16 @@ def main():
         resultado = dict(exito=False, fase='entrada', errores=[diagnostico('entrada', None, None, str(e))],
                          ast=None, tokens=[], tabla_lexica=[], tabla_simbolos={}, traza_pila=[])
     texto = guardar_resultado(resultado, args.salida)
-    print('Sin errores.' if resultado['exito'] else f"{len(resultado['errores'])} error(es), fase {resultado['fase']}.")
-    print(texto)
+    if resultado['exito']:
+        print('\n  ✓  Sin errores semánticos.\n')
+        print('── Árbol Semántico Anotado ──\n')
+        print(texto)
+    else:
+        fase = resultado['fase']
+        print(f"\n  ✗  {len(resultado['errores'])} error(es) {fase}(s):\n")
+        for linea in texto.splitlines():
+            print(f'     • {linea}')
+        print('\n  No se genera árbol semántico anotado debido a los errores.')
     return int(not resultado['exito'])
 
 

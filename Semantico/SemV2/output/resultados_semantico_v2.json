@@ -16,25 +16,25 @@
     },
     {
       "prueba": "Integración original: Asignación incompatible",
-      "esperado": "Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación",
       "observado": [
-        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+        "Línea 5: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Declaración duplicada",
-      "esperado": "declarada varias veces",
+      "esperado": "declarada múltiple veces",
       "observado": [
-        "Línea 3: Variable 'x' declarada varias veces."
+        "Línea 3: Error semántico: Variable 'x' declarada múltiple veces."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Inicializador incompatible",
-      "esperado": "Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación",
       "observado": [
-        "Línea 3: Asignación incompatible a 'x': cad no es ent."
+        "Línea 3: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
       ],
       "resultado": "PASS"
     },
@@ -66,39 +66,39 @@
       "prueba": "Integración original: Inicializador ID no declarado",
       "esperado": "no declarada",
       "observado": [
-        "Línea 3: Variable 'y' no declarada."
+        "Línea 3: Error semántico: Uso de variable 'y' no declarada en inicialización."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Error en entonces",
-      "esperado": "Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación",
       "observado": [
-        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+        "Línea 5: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Error en sino",
-      "esperado": "Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación",
       "observado": [
-        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+        "Línea 5: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Error anidado",
-      "esperado": "Asignación incompatible",
+      "esperado": "Incompatibilidad de tipos en asignación",
       "observado": [
-        "Línea 5: Asignación incompatible a 'x': bool no es ent."
+        "Línea 5: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'."
       ],
       "resultado": "PASS"
     },
     {
       "prueba": "Integración original: Comparación incompatible",
-      "esperado": "Operación incompatible",
+      "esperado": "Comparación con tipos incompatibles",
       "observado": [
-        "Línea 5: Operación incompatible: ent MENOR cad."
+        "Línea 5: Error semántico: Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'cad'."
       ],
       "resultado": "PASS"
     },
@@ -122,9 +122,9 @@
     },
     {
       "prueba": "Integración original: Suma incompatible",
-      "esperado": "Operación incompatible",
+      "esperado": "Operación aritmética con tipos incompatibles",
       "observado": [
-        "Línea 5: Operación incompatible: ent MAS bool."
+        "Línea 5: Error semántico: Operación aritmética con tipos incompatibles (no enteros)."
       ],
       "resultado": "PASS"
     },
@@ -563,7 +563,7 @@
       "observado": {
         "linea": 7,
         "columna": null,
-        "mensaje": "Variable 'y' no declarada."
+        "mensaje": "Variable 'y' no declarada en lectura."
       },
       "resultado": "PASS"
     },

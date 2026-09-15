@@ -1,0 +1,79 @@
+programa PruebaCompleta
+
+declarar
+    /* Declaraciones simples, multiples y con inicializacion. */
+    ent cantidad, precio = 20, descuento = 5;
+    ent subtotal = 0, total = 0, mitad = 0, copiaPrecio = precio;
+    cad nombre, saludo = "Hola mundo", mensaje = "Compra pendiente";
+    bool cliente = verdadero, autorizado = falso;
+
+inicio
+    /* Lectura e impresion de los tres tipos. */
+    imprimir(saludo);
+    imprimir("Escribe tu nombre");
+    leer(nombre);
+    imprimir("Escribe la cantidad de productos");
+    leer(cantidad);
+    imprimir("Indica si eres cliente");
+    leer(cliente);
+    imprimir(nombre);
+    imprimir(cantidad);
+    imprimir(cliente);
+
+    /* Multiplicacion, suma, resta, division y parentesis.
+       Tambien se comprueba la prioridad de los operadores. */
+    subtotal = cantidad * precio;
+    total = (subtotal + copiaPrecio) - descuento;
+    mitad = total / 2;
+    total = total + 2 * 3;
+    imprimir(total);
+    imprimir(mitad);
+    imprimir((7 + 8) / 3);
+
+    /* Condicional con mayor que, sino y un si anidado. */
+    si (cantidad > 0) entonces
+        mensaje = "Cantidad valida";
+        si (cliente == verdadero) entonces
+            autorizado = verdadero;
+            total = total - descuento;
+        sino
+            autorizado = falso;
+            mensaje = "Cliente no registrado";
+        fin
+    sino
+        total = 0;
+        autorizado = falso;
+        mensaje = "La cantidad debe ser mayor que cero";
+    fin
+
+    /* Condicional sin sino y comparacion menor que. */
+    si (total < 100) entonces
+        imprimir("Compra menor a cien");
+    fin
+
+    /* Igualdad de enteros. */
+    si (total == 0) entonces
+        imprimir("No hay importe por pagar");
+    sino
+        imprimir("Hay un importe pendiente");
+    fin
+
+    /* Igualdad de cadenas. */
+    si (nombre == "Ana") entonces
+        saludo = "Hola Ana";
+    sino
+        saludo = "Gracias por tu visita";
+    fin
+
+    /* Asignaciones entre variables del mismo tipo e impresion de literales. */
+    precio = copiaPrecio;
+    nombre = saludo;
+    cliente = autorizado;
+    imprimir(nombre);
+    imprimir(mensaje);
+    imprimir(total);
+    imprimir(autorizado);
+    imprimir(1);
+    imprimir(verdadero);
+    imprimir(falso);
+fin
