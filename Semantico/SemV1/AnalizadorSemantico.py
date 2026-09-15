@@ -239,22 +239,25 @@ def imprimir_arbol_semantico(nodo, prefix=None, is_last=True):
 
 if __name__ == "__main__":
     _dir_actual = os.path.dirname(os.path.abspath(__file__))
+    _raiz_proyecto = os.path.abspath(os.path.join(_dir_actual, "..", ".."))
+    _output = os.path.join(_dir_actual, "output")
+    os.makedirs(_output, exist_ok=True)
     
     # ── 1. Ejecutar el analizador sintáctico automáticamente ──
     print("── Ejecutando analizador sintáctico... ──")
-    sintactico_path = os.path.join(_dir_actual, "..", "Sintactico", "analizadorSintactico(1).py")
+    sintactico_path = os.path.join(_raiz_proyecto, "Sintactico", "analizadorSintactico(1).py")
     try:
         # Ejecutamos el analizador sintáctico. Se usará el ejecutable de python actual.
         import sys
         env = os.environ.copy()
         env["PYTHONIOENCODING"] = "utf-8"
-        subprocess.run([sys.executable, sintactico_path], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        subprocess.run([sys.executable, '-B', sintactico_path], cwd=_raiz_proyecto, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
         print("  ✓ Analizador sintáctico ejecutado con éxito.\n")
     except subprocess.CalledProcessError as e:
         print("  [ADVERTENCIA] El analizador sintáctico terminó con errores. Revisa la salida del mismo.\n")
         
-    ast_path = os.path.join(_dir_actual, "..", "progfte.ast.json")
-    sem_path = os.path.join(_dir_actual, "..", "progfte.sem")
+    ast_path = os.path.join(_raiz_proyecto, "progfte.ast.json")
+    sem_path = os.path.join(_output, "progfte.sem")
     
     if not os.path.exists(ast_path):
         print(f"No se encontró el archivo AST: {ast_path}")

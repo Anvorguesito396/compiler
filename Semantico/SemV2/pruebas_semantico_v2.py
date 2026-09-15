@@ -9,8 +9,8 @@ from AnalizadorSemanticoV2 import AnalizadorSemantico, arbol_texto, obtener_ast_
 
 def ejecutar():
     resultados = []
-    raiz = Path(__file__).resolve().parents[1]
-    originales = [raiz / 'Lexico/AnalizadorLexico.py', raiz / 'Sintactico/analizadorSintactico(1).py', raiz / 'Semantico/AnalizadorSemantico.py']
+    raiz = Path(__file__).resolve().parents[2]
+    originales = [raiz / 'Lexico/AnalizadorLexico.py', raiz / 'Sintactico/analizadorSintactico(1).py', raiz / 'Semantico/SemV1/AnalizadorSemantico.py']
     hashes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in originales]
     def guardar(nombre, esperado, observado, ok):
         resultados.append(dict(prueba=nombre, esperado=esperado, observado=observado, resultado='PASS' if ok else 'FAIL'))
@@ -78,7 +78,8 @@ def ejecutar():
     guardar('Reanálisis sin acumular errores', 1, len(sem.errores), len(sem.errores) == 1)
     guardar('Fuentes originales intactas', hashes, [hashlib.sha256(p.read_bytes()).hexdigest() for p in originales], hashes == [hashlib.sha256(p.read_bytes()).hexdigest() for p in originales])
     informe = dict(total=len(resultados), aprobadas=sum(r['resultado'] == 'PASS' for r in resultados), pruebas=resultados)
-    Path(__file__).with_name('resultados_semantico_v2.json').write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding='utf-8')
+    (Path(__file__).parent / 'output').mkdir(parents=True, exist_ok=True)
+    (Path(__file__).parent / 'output' / 'resultados_semantico_v2.json').write_text(json.dumps(informe, ensure_ascii=False, indent=2), encoding='utf-8')
     for r in resultados:
         if r['resultado'] == 'FAIL':
             print(r)

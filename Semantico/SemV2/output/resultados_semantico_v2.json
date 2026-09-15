@@ -1,0 +1,597 @@
+{
+  "total": 93,
+  "aprobadas": 93,
+  "pruebas": [
+    {
+      "prueba": "Integración original: Asignación válida",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Aritmética válida",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Asignación incompatible",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Declaración duplicada",
+      "esperado": "declarada varias veces",
+      "observado": [
+        "Línea 3: Variable 'x' declarada varias veces."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador incompatible",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "Línea 3: Asignación incompatible a 'x': cad no es ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador entero",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador booleano",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador cadena",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador ID",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Inicializador ID no declarado",
+      "esperado": "no declarada",
+      "observado": [
+        "Línea 3: Variable 'y' no declarada."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Error en entonces",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Error en sino",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "Línea 5: Asignación incompatible a 'x': cad no es ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Error anidado",
+      "esperado": "Asignación incompatible",
+      "observado": [
+        "Línea 5: Asignación incompatible a 'x': bool no es ent."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Comparación incompatible",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "Línea 5: Operación incompatible: ent MENOR cad."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Igualdad bool",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Igualdad cad",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Lectura e impresión",
+      "esperado": "Sin errores",
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Integración original: Suma incompatible",
+      "esperado": "Operación incompatible",
+      "observado": [
+        "Línea 5: Operación incompatible: ent MAS bool."
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Léxico inválido bloquea AST",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Sintaxis inválida bloquea AST",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAS ent",
+      "esperado": "ent",
+      "observado": "ent",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAS ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAS ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOS ent",
+      "esperado": "ent",
+      "observado": "ent",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOS ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOS ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOS cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOS bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MUL ent",
+      "esperado": "ent",
+      "observado": "ent",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MUL cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MUL bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MUL ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MUL cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MUL bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MUL ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MUL cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MUL bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent DIV ent",
+      "esperado": "ent",
+      "observado": "ent",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent DIV cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent DIV bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad DIV ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad DIV cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad DIV bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool DIV ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool DIV cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool DIV bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent IGUAL ent",
+      "esperado": "bool",
+      "observado": "bool",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent IGUAL cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent IGUAL bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad IGUAL ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad IGUAL cad",
+      "esperado": "bool",
+      "observado": "bool",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad IGUAL bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool IGUAL ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool IGUAL cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool IGUAL bool",
+      "esperado": "bool",
+      "observado": "bool",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAYOR ent",
+      "esperado": "bool",
+      "observado": "bool",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAYOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MAYOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAYOR ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAYOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MAYOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAYOR ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAYOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MAYOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOR ent",
+      "esperado": "bool",
+      "observado": "bool",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: ent MENOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOR ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: cad MENOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOR ent",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOR cad",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tipos: bool MENOR bool",
+      "esperado": "error",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido None",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'expresion', 'hijos': [], 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'termino', 'hijos': [{'tipo': 'numero', 'valor': '2'}, 'MAS', {'tipo': 'numero', 'valor': '2'}], 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'factor', 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "AST inválido {'tipo': 'condicion', 'hijos': [{'tipo': 'numero', 'valor': '2'}], 'tipo_inferido': 'error'}",
+      "esperado": "error con diagnóstico",
+      "observado": "error",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Línea heredada sin columna inventada",
+      "esperado": {
+        "linea": 7,
+        "columna": null
+      },
+      "observado": {
+        "linea": 7,
+        "columna": null,
+        "mensaje": "Variable 'y' no declarada."
+      },
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Árbol conserva ramas y tipos",
+      "esperado": "si, entonces, sino, x [ent]",
+      "observado": "programa \n  declaraciones:\n    declaracion x [ent]\n  sentencias:\n    si \n      condicion:\n        condicion  [bool]\n          hijos:\n            numero 2 [ent]\n            MENOR\n            numero 2 [ent]\n      entonces:\n        asignacion x [ent]\n          expresion:\n            numero 2 [ent]\n      sino:\n        leer y [error]",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Reanálisis sin acumular errores",
+      "esperado": 1,
+      "observado": 1,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fuentes originales intactas",
+      "esperado": [
+        "ec116c8593c57fcc9fae02d51fa1a453639333069696a29b1487ed4fd9c1a92e",
+        "afaf31ea59eb40c71be8deea771a7a9b48459e3ae3e177b3b3a37b06d8806d42",
+        "b7dbeefcac9132e7d9444b89dc5f95db39bfa30854b03d6919d8d10ac05a8320"
+      ],
+      "observado": [
+        "ec116c8593c57fcc9fae02d51fa1a453639333069696a29b1487ed4fd9c1a92e",
+        "afaf31ea59eb40c71be8deea771a7a9b48459e3ae3e177b3b3a37b06d8806d42",
+        "b7dbeefcac9132e7d9444b89dc5f95db39bfa30854b03d6919d8d10ac05a8320"
+      ],
+      "resultado": "PASS"
+    }
+  ]
+}

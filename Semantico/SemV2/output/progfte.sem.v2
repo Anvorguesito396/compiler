@@ -1,0 +1,30 @@
+No se analizó: falló la entrada o una fase original.
+
+=======================================================
+  Analizando: progfte.txt
+=======================================================
+
+   Depurado guardado  ->  progfte.dep
+
+-- Analisis lexico --
+   60 tokens encontrados
+   60 tokens guardados   ->  progfte.tok
+   28 entradas guardadas ->  progfte.tab
+
+=======================================================
+
+
+── Leyendo tokens y tabla de símbolos ──
+   60 tokens leídos
+
+── Análisis sintáctico ──
+
+  ✗  1 error(es) sintáctico(s):
+
+     • Línea 10: identificador 'y' no declarado
+
+  No se genera árbol sintáctico debido a los errores.
+  Errores guardados  →  progfte.sin
+═══════════════════════════════════════════════════════
+
+

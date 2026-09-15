@@ -6,6 +6,7 @@ declarar
     bool a,b;
 inicio
     x=7+8/8;
+    x=yu+8;
     leer(x);
     imprimir(x);
     leer(x);

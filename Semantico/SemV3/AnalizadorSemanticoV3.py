@@ -12,7 +12,6 @@ from Lexico.AnalizadorLexicoV2 import analizar_lexico, diagnostico, tabla_lexica
 from Sintactico.AnalizadorSintacticoV2 import AnalizadorSintactico
 from Semantico.SemV2.AnalizadorSemanticoV2 import (
     AnalizadorSemantico as BaseSemantica,
-    arbol_texto as texto_base,
 )
 
 class AnalizadorSemantico(BaseSemantica):
@@ -64,14 +63,35 @@ class AnalizadorSemantico(BaseSemantica):
 
 
 def arbol_texto(ast):
-    # Metadatos de posición permanecen en JSON, no son ramas del árbol visible.
-    def limpiar(n):
-        if isinstance(n, dict):
-            return {k: limpiar(v) for k, v in n.items() if not k.startswith('ubicacion')}
-        if isinstance(n, list):
-            return [limpiar(h) for h in n]
-        return n
-    return texto_base(limpiar(ast))
+    """Muestra los mismos nodos y tipos con las líneas de conexión de V1."""
+    def preparar(nodo):
+        if not isinstance(nodo, dict):
+            return str(nodo), []
+        etiqueta = nodo.get('tipo', 'declaracion')
+        nombre = nodo.get('nombre', nodo.get('variable', nodo.get('valor', '')))
+        tipo = f" [{nodo['tipo_inferido']}]" if 'tipo_inferido' in nodo else ''
+        hijos = []
+        for clave, valor in nodo.items():
+            # Las ubicaciones siguen en el JSON; no se dibujan como nodos.
+            if clave.startswith('ubicacion'):
+                continue
+            if isinstance(valor, (dict, list)):
+                elementos = valor if isinstance(valor, list) else [valor]
+                hijos.append((clave + ':', [preparar(h) for h in elementos]))
+        return f'{etiqueta} {nombre}{tipo}', hijos
+
+    lineas = []
+
+    def dibujar(rama, prefijo='', ultimo=True, raiz=False):
+        etiqueta, hijos = rama
+        conector = '' if raiz else ('└── ' if ultimo else '├── ')
+        lineas.append(prefijo + conector + etiqueta)
+        siguiente = '' if raiz else prefijo + ('    ' if ultimo else '│   ')
+        for i, hijo in enumerate(hijos):
+            dibujar(hijo, siguiente, i == len(hijos) - 1)
+
+    dibujar(preparar(ast), raiz=True)
+    return '\n'.join(lineas)
 
 
 def compilar(codigo):
@@ -115,9 +135,12 @@ def guardar_resultado(resultado, carpeta):
 
 
 def main():
+    # Permite imprimir las ramas también cuando Windows redirige la consola.
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[2] / 'progfte.txt')
-    cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'salida_v3')
+    cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'output')
     args = cli.parse_args()
     try:
         resultado = compilar(args.fuente.read_text(encoding='utf-8-sig'))

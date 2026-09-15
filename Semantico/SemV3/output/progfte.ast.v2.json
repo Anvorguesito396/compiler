@@ -1,0 +1,315 @@
+{
+  "tipo": "programa",
+  "linea": 1,
+  "columna": 1,
+  "nombre": "Ejemplo2",
+  "declaraciones": [
+    {
+      "nombre": "x",
+      "tipo_dato": "ent",
+      "valor": null,
+      "linea": 4,
+      "columna": 9,
+      "ubicacion_valor": null,
+      "tipo_inferido": "ent"
+    },
+    {
+      "nombre": "javier",
+      "tipo_dato": "ent",
+      "valor": null,
+      "linea": 4,
+      "columna": 11,
+      "ubicacion_valor": null,
+      "tipo_inferido": "ent"
+    },
+    {
+      "nombre": "yu",
+      "tipo_dato": "cad",
+      "valor": "\"Hola mundo\"",
+      "linea": 5,
+      "columna": 9,
+      "ubicacion_valor": {
+        "linea": 5,
+        "columna": 12
+      },
+      "tipo_inferido": "cad",
+      "tipo_inicializador": "cad"
+    },
+    {
+      "nombre": "iop",
+      "tipo_dato": "cad",
+      "valor": null,
+      "linea": 5,
+      "columna": 25,
+      "ubicacion_valor": null,
+      "tipo_inferido": "cad"
+    },
+    {
+      "nombre": "a",
+      "tipo_dato": "bool",
+      "valor": null,
+      "linea": 6,
+      "columna": 10,
+      "ubicacion_valor": null,
+      "tipo_inferido": "bool"
+    },
+    {
+      "nombre": "b",
+      "tipo_dato": "bool",
+      "valor": null,
+      "linea": 6,
+      "columna": 12,
+      "ubicacion_valor": null,
+      "tipo_inferido": "bool"
+    }
+  ],
+  "sentencias": [
+    {
+      "tipo": "asignacion",
+      "linea": 8,
+      "columna": 5,
+      "variable": "x",
+      "expresion": {
+        "tipo": "expresion",
+        "linea": 8,
+        "columna": 7,
+        "hijos": [
+          {
+            "tipo": "termino",
+            "linea": 8,
+            "columna": 7,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 8,
+                "columna": 7,
+                "hijo": {
+                  "tipo": "numero",
+                  "linea": 8,
+                  "columna": 7,
+                  "valor": "7",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              }
+            ],
+            "ubicaciones_operadores": [],
+            "tipo_inferido": "ent"
+          },
+          "MAS",
+          {
+            "tipo": "termino",
+            "linea": 8,
+            "columna": 9,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 8,
+                "columna": 9,
+                "hijo": {
+                  "tipo": "numero",
+                  "linea": 8,
+                  "columna": 9,
+                  "valor": "8",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              },
+              "DIV",
+              {
+                "tipo": "factor",
+                "linea": 8,
+                "columna": 11,
+                "hijo": {
+                  "tipo": "numero",
+                  "linea": 8,
+                  "columna": 11,
+                  "valor": "8",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              }
+            ],
+            "ubicaciones_operadores": [
+              {
+                "linea": 8,
+                "columna": 10
+              }
+            ],
+            "tipo_inferido": "ent"
+          }
+        ],
+        "ubicaciones_operadores": [
+          {
+            "linea": 8,
+            "columna": 8
+          }
+        ],
+        "tipo_inferido": "ent"
+      },
+      "tipo_inferido": "ent"
+    },
+    {
+      "tipo": "asignacion",
+      "linea": 9,
+      "columna": 5,
+      "variable": "x",
+      "expresion": {
+        "tipo": "expresion",
+        "linea": 9,
+        "columna": 7,
+        "hijos": [
+          {
+            "tipo": "termino",
+            "linea": 9,
+            "columna": 7,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 9,
+                "columna": 7,
+                "hijo": {
+                  "tipo": "id",
+                  "linea": 9,
+                  "columna": 7,
+                  "nombre": "yu",
+                  "tipo_inferido": "cad"
+                },
+                "tipo_inferido": "cad"
+              }
+            ],
+            "ubicaciones_operadores": [],
+            "tipo_inferido": "cad"
+          },
+          "MAS",
+          {
+            "tipo": "termino",
+            "linea": 9,
+            "columna": 10,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 9,
+                "columna": 10,
+                "hijo": {
+                  "tipo": "numero",
+                  "linea": 9,
+                  "columna": 10,
+                  "valor": "8",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              }
+            ],
+            "ubicaciones_operadores": [],
+            "tipo_inferido": "ent"
+          }
+        ],
+        "ubicaciones_operadores": [
+          {
+            "linea": 9,
+            "columna": 9
+          }
+        ],
+        "tipo_inferido": "error"
+      },
+      "tipo_inferido": "ent"
+    },
+    {
+      "tipo": "leer",
+      "linea": 10,
+      "columna": 5,
+      "variable": "x",
+      "ubicacion_variable": {
+        "linea": 10,
+        "columna": 10
+      },
+      "tipo_inferido": "ent"
+    },
+    {
+      "tipo": "imprimir",
+      "linea": 11,
+      "columna": 5,
+      "expresion": {
+        "tipo": "expresion",
+        "linea": 11,
+        "columna": 14,
+        "hijos": [
+          {
+            "tipo": "termino",
+            "linea": 11,
+            "columna": 14,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 11,
+                "columna": 14,
+                "hijo": {
+                  "tipo": "id",
+                  "linea": 11,
+                  "columna": 14,
+                  "nombre": "x",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              }
+            ],
+            "ubicaciones_operadores": [],
+            "tipo_inferido": "ent"
+          }
+        ],
+        "ubicaciones_operadores": [],
+        "tipo_inferido": "ent"
+      },
+      "tipo_inferido": "ent"
+    },
+    {
+      "tipo": "leer",
+      "linea": 12,
+      "columna": 5,
+      "variable": "x",
+      "ubicacion_variable": {
+        "linea": 12,
+        "columna": 10
+      },
+      "tipo_inferido": "ent"
+    },
+    {
+      "tipo": "imprimir",
+      "linea": 13,
+      "columna": 5,
+      "expresion": {
+        "tipo": "expresion",
+        "linea": 13,
+        "columna": 14,
+        "hijos": [
+          {
+            "tipo": "termino",
+            "linea": 13,
+            "columna": 14,
+            "hijos": [
+              {
+                "tipo": "factor",
+                "linea": 13,
+                "columna": 14,
+                "hijo": {
+                  "tipo": "id",
+                  "linea": 13,
+                  "columna": 14,
+                  "nombre": "x",
+                  "tipo_inferido": "ent"
+                },
+                "tipo_inferido": "ent"
+              }
+            ],
+            "ubicaciones_operadores": [],
+            "tipo_inferido": "ent"
+          }
+        ],
+        "ubicaciones_operadores": [],
+        "tipo_inferido": "ent"
+      },
+      "tipo_inferido": "ent"
+    }
+  ]
+}

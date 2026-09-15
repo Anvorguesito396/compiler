@@ -223,7 +223,7 @@ def obtener_ast_original(fuente):
     No hay AST previo en esa carpeta. Se bloquea el análisis ante errores léxicos
     reportados por el script o si el sintáctico no produce un AST nuevo.
     """
-    sintactico = Path(__file__).resolve().parents[1] / 'Sintactico' / 'analizadorSintactico(1).py'
+    sintactico = Path(__file__).resolve().parents[2] / 'Sintactico' / 'analizadorSintactico(1).py'
     contenido = Path(fuente).read_bytes()
     with tempfile.TemporaryDirectory(prefix='semantico-v2-') as tmp:
         carpeta = Path(tmp)
@@ -243,14 +243,14 @@ def main():
     entrada = cli.add_mutually_exclusive_group()
     entrada.add_argument('--fuente', type=Path, help='Ejecuta tus analizadores originales sobre este fuente.')
     entrada.add_argument('--ast', type=Path, help='Analiza un AST existente; su vigencia queda a cargo del usuario.')
-    cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'salida_v2')
+    cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'output')
     args = cli.parse_args()
     log = ''
     try:
         if args.ast:
             ast = json.loads(args.ast.read_text(encoding='utf-8-sig'))
         else:
-            fuente = args.fuente or Path(__file__).resolve().parents[1] / 'progfte.txt'
+            fuente = args.fuente or Path(__file__).resolve().parents[2] / 'progfte.txt'
             ast, log = obtener_ast_original(fuente)
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
         ast, log = None, str(e)

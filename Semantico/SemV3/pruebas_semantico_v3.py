@@ -8,11 +8,11 @@ import sys
 import tempfile
 
 if __package__ in (None, ''):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Lexico.AnalizadorLexicoV2 import analizar_lexico
 from Sintactico.AnalizadorSintacticoV2 import analizar_fuente
-from Semantico.AnalizadorSemanticoV3 import AnalizadorSemantico, arbol_texto, compilar
-from Semantico.AnalizadorSemanticoV2 import obtener_ast_original
+from Semantico.SemV3.AnalizadorSemanticoV3 import AnalizadorSemantico, arbol_texto, compilar
+from Semantico.SemV2.AnalizadorSemanticoV2 import obtener_ast_original
 
 
 def programa(decl='', cuerpo=''):
@@ -20,9 +20,9 @@ def programa(decl='', cuerpo=''):
 
 
 def ejecutar():
-    raiz = Path(__file__).resolve().parents[1]
+    raiz = Path(__file__).resolve().parents[2]
     anteriores = [raiz / p for p in ('Lexico/AnalizadorLexico.py', 'Sintactico/analizadorSintactico(1).py',
-                                    'Semantico/AnalizadorSemantico.py', 'Semantico/AnalizadorSemanticoV2.py')]
+                                    'Semantico/SemV1/AnalizadorSemantico.py', 'Semantico/SemV2/AnalizadorSemanticoV2.py')]
     antes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in anteriores]
     pruebas = []
     def registrar(nombre, esperado, observado, ok):
@@ -141,7 +141,7 @@ def ejecutar():
             if codigo is not None:
                 fuente.write_bytes(codigo) if isinstance(codigo,bytes) else fuente.write_text(codigo,encoding='utf-8')
             ruta = fuente if codigo is not None else Path(tmp)/'ausente.txt'
-            p = subprocess.run([sys.executable,'-B',str(raiz/'Semantico/AnalizadorSemanticoV3.py'),'--fuente',str(ruta),'--salida',str(salida)],cwd=tmp,env=env,capture_output=True,timeout=15)
+            p = subprocess.run([sys.executable,'-B',str(raiz/'Semantico/SemV3/AnalizadorSemanticoV3.py'),'--fuente',str(ruta),'--salida',str(salida)],cwd=tmp,env=env,capture_output=True,timeout=15)
             datos = json.loads((salida/'progfte.sem.v3.json').read_text(encoding='utf-8'))
             ast_guardado = json.loads((salida/'progfte.ast.v2.json').read_text(encoding='utf-8'))
             registrar('CLI V3: '+nombre, dict(fase=fase,retorno=retorno), dict(fase=datos['fase'],retorno=p.returncode),
@@ -155,7 +155,8 @@ def ejecutar():
     despues = [hashlib.sha256(p.read_bytes()).hexdigest() for p in anteriores]
     registrar('Versiones anteriores intactas',antes,despues,antes == despues)
     informe = dict(total=len(pruebas), aprobadas=sum(p['resultado']=='PASS' for p in pruebas), pruebas=pruebas)
-    Path(__file__).with_name('resultados_semantico_v3.json').write_text(json.dumps(informe,ensure_ascii=False,indent=2),encoding='utf-8')
+    (Path(__file__).parent / 'output').mkdir(parents=True, exist_ok=True)
+    (Path(__file__).parent / 'output' / 'resultados_semantico_v3.json').write_text(json.dumps(informe,ensure_ascii=False,indent=2),encoding='utf-8')
     for p in pruebas:
         if p['resultado']=='FAIL':
             print(p)

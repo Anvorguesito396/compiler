@@ -5,3 +5,5 @@ progfte.tab
 progfte.txt
 progfte.ast.json
 progfte.sem
+__pycache__/
+*.py[cod]

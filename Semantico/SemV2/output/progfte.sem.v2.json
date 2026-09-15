@@ -1,0 +1,9 @@
+{
+  "exito": false,
+  "fase": "entrada/fases originales",
+  "ast": null,
+  "tabla": {},
+  "errores": [],
+  "log_fases_originales": "\n=======================================================\n  Analizando: progfte.txt\n=======================================================\n\n   Depurado guardado  ->  progfte.dep\n\n-- Analisis lexico --\n   60 tokens encontrados\n   60 tokens guardados   ->  progfte.tok\n   28 entradas guardadas ->  progfte.tab\n\n=======================================================\n\n\n── Leyendo tokens y tabla de símbolos ──\n   60 tokens leídos\n\n── Análisis sintáctico ──\n\n  ✗  1 error(es) sintáctico(s):\n\n     • Línea 10: identificador 'y' no declarado\n\n  No se genera árbol sintáctico debido a los errores.\n  Errores guardados  →  progfte.sin\n═══════════════════════════════════════════════════════\n\n",
+  "traza_pila": []
+}
