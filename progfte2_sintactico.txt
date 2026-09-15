@@ -1,0 +1,15 @@
+programa PruebaErroresSintacticos
+declarar
+    ent x;
+    /* S01: coma sin identificador. */ bool a,;
+inicio
+    /* S02: falta punto y coma; el diagnostico apunta a la siguiente instruccion. */
+    x = 1
+    leer(x);
+    /* S03: falta identificador de lectura. */ leer();
+    /* S04: falta expresion de impresion. */ imprimir();
+    /* S05: falta operando derecho. */ x = 1 + ;
+    /* S06: falta parentesis de cierre. */ x = (1 + 2;
+    /* S07: parentesis de cierre sobrante. */ x = 1);
+    /* S08: falta operador entre operandos. */ x = 1 2;
+fin

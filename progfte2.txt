@@ -1,0 +1,69 @@
+programa PruebaErroresSemanticos
+
+declarar
+    /* Cada etiqueta E indica un error semantico esperado en esa linea. */
+    ent x = 7;
+    cad texto = "Hola mundo";
+    bool bandera = verdadero;
+
+    /* E01: declaracion repetida. */ ent x;
+    /* E02: declaracion repetida. */ cad texto;
+    /* E03: inicializacion cad en ent. */ ent maloEntero = "hola";
+    /* E04: inicializacion ent en cad. */ cad malaCadena = 1;
+    /* E05: inicializacion ent en bool. */ bool maloBool = 1;
+    /* E06: variable inexistente en inicializacion. */ ent copia = inicialNoDeclarada;
+    /* E07: inicializacion con ID de otro tipo. */ ent copiaTexto = texto;
+
+inicio
+    /* Esta asignacion es CORRECTA y no debe generar error. */
+    x = 7 + 8 / 8;
+
+    /* Todas las asignaciones entre tipos distintos. */
+    /* E08 */ x = "hola";
+    /* E09 */ x = verdadero;
+    /* E10 */ texto = 7;
+    /* E11 */ texto = falso;
+    /* E12 */ bandera = 7;
+    /* E13 */ bandera = "hola";
+
+    /* Variables no declaradas en distintos contextos. */
+    /* E14 */ destinoNoDeclarado = 1;
+    /* E15 */ leer(lecturaNoDeclarada);
+    /* E16 */ imprimir(impresionNoDeclarada);
+    /* E17 */ x = operandoNoDeclarado + 1;
+
+    /* Los cuatro operadores aritmeticos con tipos incorrectos. */
+    /* E18 */ x = texto + 8;
+    /* E19 */ x = bandera - 1;
+    /* E20 */ x = 1 * texto;
+    /* E21 */ x = 1 / bandera;
+
+    /* Comparaciones incompatibles. */
+    /* E22 */ si (x < texto) entonces
+    fin
+    /* E23 */ si (bandera > falso) entonces
+    fin
+    /* E24 */ si (texto == 1) entonces
+    fin
+
+    /* Debe revisar ambas ramas, sin ejecutar el programa. */
+    si (x < 10) entonces
+        /* E25 */ x = "error en entonces";
+    sino
+        /* E26 */ leer(variableDelSino);
+    fin
+
+    /* Tambien debe revisar condicionales anidados. */
+    si (x > 0) entonces
+        si (bandera == verdadero) entonces
+            /* E27 */ bandera = texto;
+        fin
+    fin
+
+    /* E28 */ si (condicionNoDeclarada == 1) entonces
+    fin
+
+    /* Expresiones incorrectas dentro de imprimir y parentesis. */
+    /* E29 */ imprimir(texto + 1);
+    /* E30 */ x = (1 + texto) * 2;
+fin

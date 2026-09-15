@@ -156,7 +156,7 @@ def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[2] / 'progfte.txt')
+    cli.add_argument('--fuente', type=Path, default=Path(__file__).resolve().parents[2] / 'progfte2.txt')
     cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'output')
     args = cli.parse_args()
     try:

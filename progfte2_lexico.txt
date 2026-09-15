@@ -1,0 +1,12 @@
+programa PruebaErroresLexicos
+declarar
+    ent x;
+    /* L01: identificador con caracter no permitido. */ ent nombre_invalido;
+inicio
+    /* L02: caracter desconocido. */ @
+    /* L03: caracter desconocido. */ #
+    /* L04: numero unido a letras. */ x = 12abc;
+    /* L05: cadena sin cierre en la misma linea. */ imprimir("sin cierre);
+    x = 1;
+fin
+/* L06: este comentario intencionalmente no tiene cierre.

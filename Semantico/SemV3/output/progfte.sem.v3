@@ -1,1 +1,30 @@
-semántico: línea 9, columna 9: Operación incompatible: cad MAS ent.
+Línea 9, columna 42: Error semántico: Variable 'x' declarada múltiple veces.
+Línea 10, columna 42: Error semántico: Variable 'texto' declarada múltiple veces.
+Línea 11, columna 60: Error semántico: Incompatibilidad de tipos en asignación a 'maloEntero'. No se puede asignar 'cad' a una variable de tipo 'ent'.
+Línea 12, columna 60: Error semántico: Incompatibilidad de tipos en asignación a 'malaCadena'. No se puede asignar 'ent' a una variable de tipo 'cad'.
+Línea 13, columna 60: Error semántico: Incompatibilidad de tipos en asignación a 'maloBool'. No se puede asignar 'ent' a una variable de tipo 'bool'.
+Línea 14, columna 68: Error semántico: Uso de variable 'inicialNoDeclarada' no declarada en inicialización.
+Línea 15, columna 69: Error semántico: Incompatibilidad de tipos en asignación a 'copiaTexto'. No se puede asignar 'cad' a una variable de tipo 'ent'.
+Línea 22, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.
+Línea 23, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'.
+Línea 24, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'texto'. No se puede asignar 'ent' a una variable de tipo 'cad'.
+Línea 25, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'texto'. No se puede asignar 'bool' a una variable de tipo 'cad'.
+Línea 26, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'ent' a una variable de tipo 'bool'.
+Línea 27, columna 15: Error semántico: Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'cad' a una variable de tipo 'bool'.
+Línea 30, columna 15: Error semántico: Variable 'destinoNoDeclarado' no declarada.
+Línea 31, columna 20: Error semántico: Variable 'lecturaNoDeclarada' no declarada en lectura.
+Línea 32, columna 24: Error semántico: Uso de variable 'impresionNoDeclarada' no declarada.
+Línea 33, columna 19: Error semántico: Uso de variable 'operandoNoDeclarado' no declarada.
+Línea 36, columna 25: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
+Línea 37, columna 27: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
+Línea 38, columna 21: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
+Línea 39, columna 21: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
+Línea 42, columna 21: Error semántico: Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'cad'.
+Línea 44, columna 27: Error semántico: Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'bool' y 'bool'.
+Línea 46, columna 25: Error semántico: Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'cad' y 'ent'.
+Línea 51, columna 19: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.
+Línea 53, columna 24: Error semántico: Variable 'variableDelSino' no declarada en lectura.
+Línea 59, columna 23: Error semántico: Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'cad' a una variable de tipo 'bool'.
+Línea 63, columna 19: Error semántico: Uso de variable 'condicionNoDeclarada' no declarada.
+Línea 67, columna 30: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
+Línea 68, columna 22: Error semántico: Operación aritmética con tipos incompatibles (no enteros).
