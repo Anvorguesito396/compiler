@@ -1,15 +1,13 @@
 programa Ejemplo2
-
 declarar
-    ent x,javier;/*esto es un comentario que se debe eliminar*/
-    cad yu="Hola mundo",iop;
-    bool a,b;
+    ent x, javier;
+    cad yu="Hola mundo", iop;
+    bool a, b;
 inicio
     x=7+8/8;
-    x=yu+8;
+    x=x+8;
     leer(x);
     imprimir(x);
     leer(x);
     imprimir(x);
-
 fin
