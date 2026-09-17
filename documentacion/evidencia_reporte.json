@@ -1,0 +1,309 @@
+{
+  "fecha": "16 de septiembre de 2026",
+  "suites": {
+    "V2": {
+      "total": 93,
+      "aprobadas": 93
+    },
+    "V3": {
+      "total": 142,
+      "aprobadas": 142
+    }
+  },
+  "fuentes": {
+    "progfte1.txt": {
+      "exito": true,
+      "fase": "semántico",
+      "errores": []
+    },
+    "progfte2.txt": {
+      "exito": false,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 9,
+          "columna": 42,
+          "mensaje": "Variable 'x' declarada múltiple veces."
+        },
+        {
+          "fase": "semántico",
+          "linea": 10,
+          "columna": 42,
+          "mensaje": "Variable 'texto' declarada múltiple veces."
+        },
+        {
+          "fase": "semántico",
+          "linea": 11,
+          "columna": 60,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'maloEntero'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 12,
+          "columna": 60,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'malaCadena'. No se puede asignar 'ent' a una variable de tipo 'cad'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 13,
+          "columna": 60,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'maloBool'. No se puede asignar 'ent' a una variable de tipo 'bool'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 14,
+          "columna": 68,
+          "mensaje": "Uso de variable 'inicialNoDeclarada' no declarada en inicialización."
+        },
+        {
+          "fase": "semántico",
+          "linea": 15,
+          "columna": 69,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'copiaTexto'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 22,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 23,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'bool' a una variable de tipo 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 24,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'texto'. No se puede asignar 'ent' a una variable de tipo 'cad'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 25,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'texto'. No se puede asignar 'bool' a una variable de tipo 'cad'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 26,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'ent' a una variable de tipo 'bool'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 27,
+          "columna": 15,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'cad' a una variable de tipo 'bool'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 30,
+          "columna": 15,
+          "mensaje": "Variable 'destinoNoDeclarado' no declarada."
+        },
+        {
+          "fase": "semántico",
+          "linea": 31,
+          "columna": 20,
+          "mensaje": "Variable 'lecturaNoDeclarada' no declarada en lectura."
+        },
+        {
+          "fase": "semántico",
+          "linea": 32,
+          "columna": 24,
+          "mensaje": "Uso de variable 'impresionNoDeclarada' no declarada."
+        },
+        {
+          "fase": "semántico",
+          "linea": 33,
+          "columna": 19,
+          "mensaje": "Uso de variable 'operandoNoDeclarado' no declarada."
+        },
+        {
+          "fase": "semántico",
+          "linea": 36,
+          "columna": 25,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        },
+        {
+          "fase": "semántico",
+          "linea": 37,
+          "columna": 27,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        },
+        {
+          "fase": "semántico",
+          "linea": 38,
+          "columna": 21,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        },
+        {
+          "fase": "semántico",
+          "linea": 39,
+          "columna": 21,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        },
+        {
+          "fase": "semántico",
+          "linea": 42,
+          "columna": 21,
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MENOR' entre 'ent' y 'cad'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 44,
+          "columna": 27,
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'MAYOR' entre 'bool' y 'bool'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 46,
+          "columna": 25,
+          "mensaje": "Comparación con tipos incompatibles. No se puede aplicar 'IGUAL' entre 'cad' y 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 51,
+          "columna": 19,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 53,
+          "columna": 24,
+          "mensaje": "Variable 'variableDelSino' no declarada en lectura."
+        },
+        {
+          "fase": "semántico",
+          "linea": 59,
+          "columna": 23,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'bandera'. No se puede asignar 'cad' a una variable de tipo 'bool'."
+        },
+        {
+          "fase": "semántico",
+          "linea": 63,
+          "columna": 19,
+          "mensaje": "Uso de variable 'condicionNoDeclarada' no declarada."
+        },
+        {
+          "fase": "semántico",
+          "linea": 67,
+          "columna": 30,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        },
+        {
+          "fase": "semántico",
+          "linea": 68,
+          "columna": 22,
+          "mensaje": "Operación aritmética con tipos incompatibles (no enteros)."
+        }
+      ]
+    },
+    "progfte2_sintactico.txt": {
+      "exito": false,
+      "fase": "sintáctico",
+      "errores": [
+        {
+          "fase": "sintáctico",
+          "linea": 4,
+          "columna": 47,
+          "mensaje": "Se esperaba ID; se encontró ';'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 8,
+          "columna": 5,
+          "mensaje": "Se esperaba PYC; se encontró 'leer'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 9,
+          "columna": 53,
+          "mensaje": "Se esperaba ID; se encontró ')'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 10,
+          "columna": 55,
+          "mensaje": "Factor inválido: ')'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 11,
+          "columna": 48,
+          "mensaje": "Factor inválido: ';'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 12,
+          "columna": 54,
+          "mensaje": "Se esperaba DPAREN; se encontró ';'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 13,
+          "columna": 52,
+          "mensaje": "Se esperaba PYC; se encontró ')'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 14,
+          "columna": 54,
+          "mensaje": "Se esperaba PYC; se encontró '2'."
+        }
+      ]
+    },
+    "progfte2_lexico.txt": {
+      "exito": false,
+      "fase": "léxico",
+      "errores": [
+        {
+          "fase": "léxico",
+          "linea": 4,
+          "columna": 61,
+          "mensaje": "Identificador o número inválido: 'nombre_invalido'."
+        },
+        {
+          "fase": "léxico",
+          "linea": 6,
+          "columna": 38,
+          "mensaje": "Carácter inválido: '@'."
+        },
+        {
+          "fase": "léxico",
+          "linea": 7,
+          "columna": 38,
+          "mensaje": "Carácter inválido: '#'."
+        },
+        {
+          "fase": "léxico",
+          "linea": 8,
+          "columna": 43,
+          "mensaje": "Identificador o número inválido: '12abc'."
+        },
+        {
+          "fase": "léxico",
+          "linea": 9,
+          "columna": 62,
+          "mensaje": "Cadena sin comillas de cierre en la misma línea."
+        },
+        {
+          "fase": "léxico",
+          "linea": 12,
+          "columna": 1,
+          "mensaje": "Comentario sin cierre */."
+        }
+      ]
+    }
+  },
+  "archivos": {
+    "Lexico/AnalizadorLexicoV2.py": "adcee1ec12fa1cb573111b5a3c759f568cf3ed24da07d7136a8c700a800b9be8",
+    "Sintactico/AnalizadorSintacticoV2.py": "7e8501d600905067f140b5af8914f0cc04e7da56ec2f3587e9e394ce14900d4b",
+    "Semantico/SemV2/AnalizadorSemanticoV2.py": "2b3d5fcdfd8e7aecf7d39cb7727a1abab11a9642788b41736ff7d4a56a0df613",
+    "Semantico/SemV3/AnalizadorSemanticoV3.py": "5f2f32529f86a1fc7db90b85ea8ab936ae3b5c52b0c28a3799d684cfae0e6f95"
+  },
+  "paginas": 17
+}

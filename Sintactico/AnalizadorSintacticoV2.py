@@ -1,4 +1,8 @@
-"""Sintáctico V2: gramática original, AST compatible y posiciones del léxico V2."""
+"""Sintáctico V2: organización de V1, AST compatible y posiciones por token.
+
+Se conservan las reglas separadas y la impresión del árbol de V1. Los errores
+se registran antes de sincronizar; nunca se entrega un AST parcial al semántico.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -14,13 +18,41 @@ class ErrorSintactico(Exception):
 
 
 class AnalizadorSintactico:
-    """No comprueba declaraciones ni tipos: esas reglas pertenecen al semántico."""
+    """
+    programa      → PROGRAMA ID DECLARAR declaraciones INICIO sentencias FIN
+    declaraciones → (TIPO ID (ASIG valor)? (COMA ID (ASIG valor)?)* PYC)*
+    sentencias    → sentencia*
+    sentencia     → asignacion | leer | imprimir | si_stmt
+    asignacion    → ID ASIG expresion PYC
+    leer          → LEER IPAREN ID DPAREN PYC
+    imprimir      → IMPRIMIR IPAREN expresion DPAREN PYC
+    si_stmt       → SI IPAREN condicion DPAREN ENTONCES sentencias (SINO sentencias)? FIN
+    condicion     → expresion (IGUAL|MAYOR|MENOR) expresion
+    expresion     → termino ((MAS|MENOS) termino)*
+    termino       → factor ((MUL|DIV) factor)*
+    factor        → NUMERO | ID | BOOL | CADENA | IPAREN expresion DPAREN
+    """
     INICIOS = {'ID', 'LEER', 'IMPRIMIR', 'SI'}
 
     def __init__(self, tokens):
         self.tokens = tokens
         self.pos = 0
         self.errores = []
+
+    # Las posiciones pertenecen a cada aparición, no al código del lexema.
+    def token_actual(self):
+        return self.actual
+
+    def tipo_actual(self):
+        return self.actual.tipo
+
+    def linea_actual(self):
+        return self.actual.linea
+
+    def sincronizar(self, *tipos):
+        # Tokens que inician sentencias nuevas — nunca consumirlos al sincronizar
+        while self.tipo_actual() not in set(tipos) | {'EOF'}:
+            self.pos += 1
 
     @property
     def actual(self):
@@ -34,7 +66,19 @@ class AnalizadorSintactico:
     def consumir(self, tipo):
         t = self.actual
         if t.tipo != tipo:
-            self.error(f'Se esperaba {tipo}; se encontró {t.lexema or "fin de archivo"!r}.')
+            MENSAJES = {
+                "IPAREN": "falta paréntesis de apertura '('",
+                "DPAREN": "falta paréntesis de cierre ')'",
+                "PYC": "falta punto y coma ';'",
+                "ASIG": "falta operador de asignación '='",
+                "ENTONCES": "falta palabra reservada 'entonces'",
+                "INICIO": "falta palabra reservada 'inicio'",
+                "FIN": "falta palabra reservada 'fin'",
+                "DECLARAR": "falta palabra reservada 'declarar'",
+                "ID": f"se esperaba un identificador pero se encontró '{t.lexema}'",
+            }
+            self.error(MENSAJES.get(tipo,
+                f'Se esperaba {tipo}; se encontró {t.lexema or "fin de archivo"!r}.'))
         self.pos += 1
         return t
 
@@ -59,6 +103,13 @@ class AnalizadorSintactico:
         t = self.consumir('PROGRAMA')
         nombre = self.consumir('ID').lexema
         self.consumir('DECLARAR')
+        declaraciones = self.r_declaraciones()
+        self.consumir('INICIO')
+        sentencias = self.r_sentencias()
+        self.consumir('FIN')
+        return self.nodo('programa', t, nombre=nombre, declaraciones=declaraciones, sentencias=sentencias)
+
+    def r_declaraciones(self):
         declaraciones = []
         while self.actual.tipo == 'TIPO':
             try:
@@ -68,14 +119,12 @@ class AnalizadorSintactico:
                     self.pos += 1
                 if self.actual.tipo == 'PYC':
                     self.pos += 1
-        self.consumir('INICIO')
-        sentencias = self.r_sentencias()
-        self.consumir('FIN')
-        return self.nodo('programa', t, nombre=nombre, declaraciones=declaraciones, sentencias=sentencias)
+        return declaraciones
 
     def r_declaracion(self):
         tipo = self.consumir('TIPO').lexema
         declaraciones = []
+        # Primera variable obligatoria + opcional inicializacion
         while True:
             t = self.consumir('ID')
             valor, pos_valor = None, None
@@ -88,6 +137,7 @@ class AnalizadorSintactico:
                 valor, pos_valor = v.lexema, self.ubicacion(v)
             declaraciones.append(dict(nombre=t.lexema, tipo_dato=tipo, valor=valor,
                                       **self.ubicacion(t), ubicacion_valor=pos_valor))
+            # Variables adicionales: (COMA ID (ASIG valor)?)*
             if self.actual.tipo != 'COMA':
                 break
             self.consumir('COMA')
@@ -104,48 +154,73 @@ class AnalizadorSintactico:
                 # Recuperación acotada: conservar la siguiente sentencia reconocible.
                 if self.pos == inicio:
                     self.pos += 1
-                while self.actual.tipo not in self.INICIOS | {'PYC', 'FIN', 'SINO', 'EOF'}:
-                    self.pos += 1
+                self.sincronizar(*(self.INICIOS | {'PYC', 'FIN', 'SINO', 'EOF'}))
                 if self.actual.tipo == 'PYC':
                     self.pos += 1
         return sentencias
 
     def r_sentencia(self):
-        t = self.actual
-        if t.tipo == 'ID':
-            self.consumir('ID')
-            self.consumir('ASIG')
-            expresion = self.r_expresion()
-            self.consumir('PYC')
-            return self.nodo('asignacion', t, variable=t.lexema, expresion=expresion)
-        if t.tipo == 'LEER':
-            self.consumir('LEER')
-            self.consumir('IPAREN')
-            v = self.consumir('ID')
-            self.consumir('DPAREN')
-            self.consumir('PYC')
-            return self.nodo('leer', t, variable=v.lexema, ubicacion_variable=self.ubicacion(v))
-        if t.tipo == 'IMPRIMIR':
-            self.consumir('IMPRIMIR')
-            self.consumir('IPAREN')
-            expresion = self.r_expresion()
-            self.consumir('DPAREN')
-            self.consumir('PYC')
-            return self.nodo('imprimir', t, expresion=expresion)
-        if t.tipo == 'SI':
-            self.consumir('SI')
-            self.consumir('IPAREN')
-            condicion = self.r_condicion()
-            self.consumir('DPAREN')
-            self.consumir('ENTONCES')
-            verdaderas = self.r_sentencias()
-            falsas = []
-            if self.actual.tipo == 'SINO':
-                self.consumir('SINO')
-                falsas = self.r_sentencias()
-            self.consumir('FIN')
-            return self.nodo('si', t, condicion=condicion, entonces=verdaderas, sino=falsas)
-        self.error(f'Inicio de sentencia inválido: {t.lexema!r}.')
+        t = self.tipo_actual()
+        if t == "ID":       return self.r_asignacion()
+        if t == "LEER":     return self.r_leer()
+        if t == "IMPRIMIR": return self.r_imprimir()
+        if t == "SI":       return self.r_si()
+        self.error(f"Sentencia inesperada: '{self.actual.lexema}'")
+
+    def r_asignacion(self):
+        tok_id = self.consumir('ID')
+        nombre_var = tok_id.lexema
+        # Las variables no declaradas se comprueban durante el análisis semántico.
+        self.consumir('ASIG')
+        expr = self.r_expresion()
+
+        # ─────────────────────────────────────────────────────────────────────
+        #  ZONA DE AUDITORÍA DE CIERRE DE SENTENCIA (Tu red de seguridad)
+        # ─────────────────────────────────────────────────────────────────────
+        # CASO 1: Detectar paréntesis de cierre huérfano al final: x = 7 + 8 * 9);
+        if self.tipo_actual() == 'DPAREN':
+            self.error("paréntesis de cierre ')' sin apertura '('")
+        # CASO 2: Los operandos huérfanos se reportan en r_expresion.
+        # CASO 3: Detectar falta de ';' cuando la siguiente sentencia empieza directo
+        self.consumir('PYC')
+        return self.nodo('asignacion', tok_id, variable=nombre_var, expresion=expr)
+
+    def r_leer(self):
+        tok_leer = self.consumir('LEER')
+        # Detectar parentesis al reves: leer)(x)
+        if self.tipo_actual() == 'DPAREN':
+            self.error("paréntesis en orden incorrecto, se esperaba '(' pero se encontró ')'")
+        self.consumir('IPAREN')
+        tok_id = self.consumir('ID')
+        self.consumir('DPAREN')
+        self.consumir('PYC')
+        return self.nodo('leer', tok_leer, variable=tok_id.lexema,
+                         ubicacion_variable=self.ubicacion(tok_id))
+
+    def r_imprimir(self):
+        tok_imprimir = self.consumir('IMPRIMIR')
+        # Detectar parentesis al reves: imprimir)(x)
+        if self.tipo_actual() == 'DPAREN':
+            self.error("paréntesis en orden incorrecto, se esperaba '(' pero se encontró ')'")
+        self.consumir('IPAREN')
+        expr = self.r_expresion()
+        self.consumir('DPAREN')
+        self.consumir('PYC')
+        return self.nodo('imprimir', tok_imprimir, expresion=expr)
+
+    def r_si(self):
+        tok_si = self.consumir('SI')
+        self.consumir('IPAREN')
+        cond = self.r_condicion()
+        self.consumir('DPAREN')
+        self.consumir('ENTONCES')
+        rama_si = self.r_sentencias()
+        rama_sino = []
+        if self.tipo_actual() == 'SINO':
+            self.consumir('SINO')
+            rama_sino = self.r_sentencias()
+        self.consumir('FIN')
+        return self.nodo('si', tok_si, condicion=cond, entonces=rama_si, sino=rama_sino)
 
     def r_condicion(self):
         t = self.actual
@@ -159,20 +234,39 @@ class AnalizadorSintactico:
                          ubicaciones_operadores=[self.ubicacion(op)])
 
     def r_expresion(self):
-        return self.r_secuencia('expresion', {'MAS', 'MENOS'}, self.r_termino)
+        tok_inicio = self.token_actual()
+        hijos = [self.r_termino()]
+        posiciones = []
+        while self.tipo_actual() in ('MAS', 'MENOS'):
+            tok_op = self.token_actual()
+            self.pos += 1
+            posiciones.append(self.ubicacion(tok_op))
+            hijos += [tok_op.tipo, self.r_termino()]
+
+        # ─────────────────────────────────────────────────────────────────────
+        #  ZONA DE DETECCIÓN DE ERRORES EN EXPRESIONES
+        # ─────────────────────────────────────────────────────────────────────
+        # CASO A: Paréntesis de apertura huérfano/inesperado (ej: x = 7 + 8 * 9()
+        if self.tipo_actual() == 'IPAREN':
+            self.error("paréntesis de apertura '(' huérfano o inesperado")
+        # CASO B: Falta de operador clásico entre operandos (ej: x = 7 8)
+        if self.tipo_actual() in ('NUMERO', 'ID', 'BOOL', 'CADENA'):
+            self.error('falta operador entre operandos')
+        # PÁNICO Y RECUPERACIÓN: r_sentencias registra el fallo y sincroniza.
+        return self.nodo('expresion', tok_inicio, hijos=hijos,
+                         ubicaciones_operadores=posiciones)
 
     def r_termino(self):
-        return self.r_secuencia('termino', {'MUL', 'DIV'}, self.r_factor)
-
-    def r_secuencia(self, tipo, operadores, siguiente):
-        t = self.actual
-        hijos, posiciones = [siguiente()], []
-        while self.actual.tipo in operadores:
-            op = self.actual
+        tok_inicio = self.token_actual()
+        hijos = [self.r_factor()]
+        posiciones = []
+        while self.tipo_actual() in ('MUL', 'DIV'):
+            tok_op = self.token_actual()
             self.pos += 1
-            hijos.extend([op.tipo, siguiente()])
-            posiciones.append(self.ubicacion(op))
-        return self.nodo(tipo, t, hijos=hijos, ubicaciones_operadores=posiciones)
+            posiciones.append(self.ubicacion(tok_op))
+            hijos += [tok_op.tipo, self.r_factor()]
+        return self.nodo('termino', tok_inicio, hijos=hijos,
+                         ubicaciones_operadores=posiciones)
 
     def r_factor(self):
         t = self.actual
@@ -189,6 +283,135 @@ class AnalizadorSintactico:
         else:
             self.error(f'Factor inválido: {t.lexema or "fin de archivo"!r}.')
         return self.nodo('factor', t, hijo=hijo)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  IMPRESIÓN DEL ÁRBOL
+# ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+#  APLANAR — extrae la lista plana de tokens hoja de expr/term/factor/condicion
+# ─────────────────────────────────────────────────────────────────────────────
+def aplanar(nodo):
+    """Devuelve lista de strings con los tokens hoja en orden izquierda→derecha."""
+    if nodo is None:
+        return []
+    if isinstance(nodo, str):          # operador como "MAS", "MENOR", etc.
+        simbolo = {"MAS":"+","MENOS":"-","MUL":"*","DIV":"/",
+                   "IGUAL":"==","MAYOR":">","MENOR":"<"}.get(nodo, nodo)
+        return [simbolo]
+    if not isinstance(nodo, dict):
+        return [str(nodo)]
+
+    tipo = nodo.get("tipo","?")
+
+    if tipo == "factor":
+        return aplanar(nodo["hijo"])
+    if tipo in ("expresion","termino"):
+        resultado = []
+        for h in nodo["hijos"]:
+            resultado += aplanar(h)
+        return resultado
+    if tipo == "condicion":
+        resultado = []
+        for h in nodo["hijos"]:
+            resultado += aplanar(h)
+        return resultado
+    if tipo == "numero":
+        return [nodo["valor"]]
+    if tipo == "id":
+        return [nodo["nombre"]]
+    if tipo == "bool":
+        return [nodo["valor"]]
+    if tipo == "cadena":
+        return ['"' + nodo["valor"] + '"']
+    if tipo == "error":
+        return ["[ERROR]"]
+    return []
+
+
+def imprimir_arbol(nodo, prefix=None, is_last=True):
+    BRANCH = "├── "; LAST = "└── "; PIPE = "│   "; SPACE = "    "
+    is_root = prefix is None
+    conn = "" if is_root else (LAST if is_last else BRANCH)
+    cp   = "" if is_root else (prefix + (SPACE if is_last else PIPE))
+
+    def linea(label): print((prefix or "") + conn + label)
+
+    def imprimir_hojas(tokens_lista, base):
+        """Imprime cada token hoja como hijo directo."""
+        for i, tok in enumerate(tokens_lista):
+            last = i == len(tokens_lista) - 1
+            print(base + (LAST if last else BRANCH) + str(tok))
+
+    def imprimir_sentencias(stmts, base):
+        for i, s in enumerate(stmts):
+            imprimir_arbol(s, base, i == len(stmts) - 1)
+
+    if nodo is None: linea("None"); return
+    tipo = nodo.get("tipo", "?")
+
+    if tipo == "programa":
+        linea(f"PROGRAMA  '{nodo['nombre']}'")
+        decls = nodo.get("declaraciones", [])
+        stmts = nodo.get("sentencias", [])
+        # DECLARACIONES
+        c1 = BRANCH if stmts else LAST
+        e1 = PIPE   if stmts else SPACE
+        print(cp + c1 + "DECLARACIONES")
+        for i, d in enumerate(decls):
+            last = i == len(decls) - 1
+            etiqueta = f"var {d['nombre']} : {d['tipo_dato']}"
+            if d.get("valor") is not None:
+                etiqueta += f" = {d['valor']}"
+            print(cp + e1 + (LAST if last else BRANCH) + etiqueta)
+        # SENTENCIAS
+        print(cp + LAST + "SENTENCIAS")
+        imprimir_sentencias(stmts, cp + SPACE)
+
+    elif tipo == "asignacion":
+        hojas = [nodo["variable"], "="] + aplanar(nodo["expresion"])
+        linea("ASIG")
+        imprimir_hojas(hojas, cp)
+
+    elif tipo == "leer":
+        linea("LEER")
+        print(cp + LAST + nodo["variable"])
+
+    elif tipo == "imprimir":
+        hojas = aplanar(nodo["expresion"])
+        linea("IMPRIMIR")
+        imprimir_hojas(hojas, cp)
+
+    elif tipo == "si":
+        linea("SI")
+        cond_hojas = aplanar(nodo["condicion"])
+        entonces   = nodo.get("entonces", [])
+        sino       = nodo.get("sino", [])
+        tiene_sino = bool(sino)
+
+        # condicion
+        c = BRANCH if entonces or tiene_sino else LAST
+        e = PIPE   if entonces or tiene_sino else SPACE
+        print(cp + c + "CONDICION")
+        imprimir_hojas(cond_hojas, cp + e)
+
+        # ENTONCES
+        c2 = BRANCH if tiene_sino else LAST
+        e2 = PIPE   if tiene_sino else SPACE
+        print(cp + c2 + "ENTONCES")
+        imprimir_sentencias(entonces, cp + e2)
+
+        # SINO
+        if tiene_sino:
+            print(cp + LAST + "SINO")
+            imprimir_sentencias(sino, cp + SPACE)
+
+    elif tipo == "error":
+        linea("[ERROR]")
+    else:
+        linea(str(nodo))
+
+
 
 
 def analizar_fuente(codigo):

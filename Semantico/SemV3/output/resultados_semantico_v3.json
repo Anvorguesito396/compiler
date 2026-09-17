@@ -335,7 +335,7 @@
             "fase": "sintáctico",
             "linea": 3,
             "columna": 11,
-            "mensaje": "Se esperaba PYC; se encontró '+'."
+            "mensaje": "falta punto y coma ';'"
           }
         ]
       },
@@ -351,7 +351,7 @@
             "fase": "sintáctico",
             "linea": 5,
             "columna": 7,
-            "mensaje": "Se esperaba PYC; se encontró '<'."
+            "mensaje": "falta punto y coma ';'"
           }
         ]
       },
@@ -383,7 +383,7 @@
             "fase": "sintáctico",
             "linea": 6,
             "columna": 1,
-            "mensaje": "Se esperaba PYC; se encontró 'fin'."
+            "mensaje": "falta punto y coma ';'"
           }
         ]
       },
@@ -415,7 +415,7 @@
             "fase": "sintáctico",
             "linea": 5,
             "columna": 7,
-            "mensaje": "Se esperaba PYC; se encontró '2'."
+            "mensaje": "falta operador entre operandos"
           }
         ]
       },
@@ -431,7 +431,7 @@
             "fase": "sintáctico",
             "linea": 5,
             "columna": 6,
-            "mensaje": "Se esperaba PYC; se encontró ')'."
+            "mensaje": "paréntesis de cierre ')' sin apertura '('"
           }
         ]
       },
@@ -447,7 +447,7 @@
             "fase": "sintáctico",
             "linea": 5,
             "columna": 17,
-            "mensaje": "Se esperaba DPAREN; se encontró ';'."
+            "mensaje": "falta paréntesis de cierre ')'"
           }
         ]
       },

@@ -1,0 +1,314 @@
+{
+  "total": 77,
+  "aprobadas": 77,
+  "pruebas": [
+    {
+      "prueba": "2 + 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 + \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 + falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" + 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" + \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" + falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero + 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero + \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero + falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 - 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 - \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 - falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" - 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" - \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" - falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero - 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero - \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero - falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 * 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 * \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 * falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" * 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" * \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" * falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero * 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero * \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero * falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 / 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 / \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 / falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" / 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" / \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" / falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero / 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero / \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero / falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 == 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 == \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 == falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" == 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" == \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" == falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero == 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero == \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero == falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 < 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 < \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 < falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" < 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" < \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" < falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero < 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero < \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero < falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 > 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 > \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "2 > falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" > 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" > \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "\"hola\" > falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero > 3",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero > \"mundo\"",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "verdadero > falso",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte1.txt",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte2.txt",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte2_sintactico.txt",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte2_lexico.txt",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorLexico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSintactico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSemantico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorLexico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler\\entrega",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSintactico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler\\entrega",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSemantico.py desde C:\\Users\\leogo\\Documents\\GitHub\\compiler\\entrega",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorLexico.py desde C:\\Users\\leogo\\AppData\\Local\\Temp\\tmpbo7qdpik",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSintactico.py desde C:\\Users\\leogo\\AppData\\Local\\Temp\\tmpbo7qdpik",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "CLI AnalizadorSemantico.py desde C:\\Users\\leogo\\AppData\\Local\\Temp\\tmpbo7qdpik",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Carpeta independiente de versiones anteriores",
+      "resultado": "PASS"
+    }
+  ]
+}

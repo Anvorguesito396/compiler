@@ -1,0 +1,336 @@
+{
+  "total": 33,
+  "aprobadas": 33,
+  "pruebas": [
+    {
+      "prueba": "Resta: x-x",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Resta: x -x",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Resta: x- x",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Resta: x - x",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Literal intacto: cad x=\"\";",
+      "esperado": [
+        true,
+        "\"\""
+      ],
+      "observado": [
+        true,
+        "\"\""
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Literal intacto: cad x=\"a/* texto */b\";",
+      "esperado": [
+        true,
+        "\"a/* texto */b\""
+      ],
+      "observado": [
+        true,
+        "\"a/* texto */b\""
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Literal intacto: cad x=\"/* texto */\";",
+      "esperado": [
+        true,
+        "\"/* texto */\""
+      ],
+      "observado": [
+        true,
+        "\"/* texto */\""
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comentario separa palabras",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Comentario conserva posición",
+      "esperado": "a    \n   b",
+      "observado": "a    \n   b",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x,,y; / ",
+      "esperado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "observado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x,,y;\ninicio\n\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x,; / ",
+      "esperado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "observado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x,;\ninicio\n\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x; / x=1; @",
+      "esperado": [
+        false,
+        "léxico",
+        true
+      ],
+      "observado": [
+        false,
+        "léxico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x;\ninicio\nx=1; @\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x; / x=12abc;",
+      "esperado": [
+        false,
+        "léxico",
+        true
+      ],
+      "observado": [
+        false,
+        "léxico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x;\ninicio\nx=12abc;\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x; / /* sin cierre",
+      "esperado": [
+        false,
+        "léxico",
+        true
+      ],
+      "observado": [
+        false,
+        "léxico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x;\ninicio\n/* sin cierre\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: cad x; / x=\"sin cierre;",
+      "esperado": [
+        false,
+        "léxico",
+        true
+      ],
+      "observado": [
+        false,
+        "léxico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\ncad x;\ninicio\nx=\"sin cierre;\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x; / x=y;",
+      "esperado": [
+        false,
+        "semántico",
+        true
+      ],
+      "observado": [
+        false,
+        "semántico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Fase: ent x; / leer)(x);",
+      "esperado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "observado": [
+        false,
+        "sintáctico",
+        true
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Bloqueo de AST: programa p\ndeclarar\nent x;\ninicio\nleer)(x);\nfin",
+      "esperado": null,
+      "observado": null,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Posición después de comentario multilínea",
+      "esperado": [
+        7,
+        1
+      ],
+      "observado": [
+        7,
+        1
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Posiciones de ID repetido",
+      "esperado": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "observado": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Código compartido del ID original",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Tuplas originales sin error",
+      "esperado": [],
+      "observado": [],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Literal entero largo sin conversión de valor",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "Impresión original del árbol",
+      "esperado": true,
+      "observado": true,
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte1.txt",
+      "esperado": [
+        "semántico",
+        0
+      ],
+      "observado": [
+        "semántico",
+        0
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte2.txt",
+      "esperado": [
+        "semántico",
+        30
+      ],
+      "observado": [
+        "semántico",
+        30
+      ],
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "progfte2_lexico.txt",
+      "esperado": [
+        "léxico",
+        6
+      ],
+      "observado": [
+        "léxico",
+        6
+      ],
+      "resultado": "PASS"
+    }
+  ]
+}

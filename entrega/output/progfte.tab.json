@@ -1,0 +1,1582 @@
+[
+  {
+    "tipo": "PROGRAMA",
+    "lexema": "programa",
+    "ocurrencias": [
+      {
+        "linea": 1,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "PruebaCompleta",
+    "ocurrencias": [
+      {
+        "linea": 1,
+        "columna": 10
+      }
+    ]
+  },
+  {
+    "tipo": "DECLARAR",
+    "lexema": "declarar",
+    "ocurrencias": [
+      {
+        "linea": 3,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "ent",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 5
+      },
+      {
+        "linea": 6,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cantidad",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 9
+      },
+      {
+        "linea": 16,
+        "columna": 10
+      },
+      {
+        "linea": 20,
+        "columna": 14
+      },
+      {
+        "linea": 25,
+        "columna": 16
+      },
+      {
+        "linea": 34,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "COMA",
+    "lexema": ",",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 17
+      },
+      {
+        "linea": 5,
+        "columna": 30
+      },
+      {
+        "linea": 6,
+        "columna": 21
+      },
+      {
+        "linea": 6,
+        "columna": 32
+      },
+      {
+        "linea": 6,
+        "columna": 43
+      },
+      {
+        "linea": 7,
+        "columna": 15
+      },
+      {
+        "linea": 7,
+        "columna": 38
+      },
+      {
+        "linea": 8,
+        "columna": 29
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "precio",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 19
+      },
+      {
+        "linea": 6,
+        "columna": 59
+      },
+      {
+        "linea": 25,
+        "columna": 27
+      },
+      {
+        "linea": 69,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 26
+      },
+      {
+        "linea": 5,
+        "columna": 42
+      },
+      {
+        "linea": 6,
+        "columna": 18
+      },
+      {
+        "linea": 6,
+        "columna": 29
+      },
+      {
+        "linea": 6,
+        "columna": 40
+      },
+      {
+        "linea": 6,
+        "columna": 57
+      },
+      {
+        "linea": 7,
+        "columna": 24
+      },
+      {
+        "linea": 7,
+        "columna": 48
+      },
+      {
+        "linea": 8,
+        "columna": 18
+      },
+      {
+        "linea": 8,
+        "columna": 42
+      },
+      {
+        "linea": 25,
+        "columna": 14
+      },
+      {
+        "linea": 26,
+        "columna": 11
+      },
+      {
+        "linea": 27,
+        "columna": 11
+      },
+      {
+        "linea": 28,
+        "columna": 11
+      },
+      {
+        "linea": 35,
+        "columna": 17
+      },
+      {
+        "linea": 37,
+        "columna": 24
+      },
+      {
+        "linea": 38,
+        "columna": 19
+      },
+      {
+        "linea": 40,
+        "columna": 24
+      },
+      {
+        "linea": 41,
+        "columna": 21
+      },
+      {
+        "linea": 44,
+        "columna": 15
+      },
+      {
+        "linea": 45,
+        "columna": 20
+      },
+      {
+        "linea": 46,
+        "columna": 17
+      },
+      {
+        "linea": 63,
+        "columna": 16
+      },
+      {
+        "linea": 65,
+        "columna": 16
+      },
+      {
+        "linea": 69,
+        "columna": 12
+      },
+      {
+        "linea": 70,
+        "columna": 12
+      },
+      {
+        "linea": 71,
+        "columna": 13
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "20",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 28
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "descuento",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 32
+      },
+      {
+        "linea": 26,
+        "columna": 40
+      },
+      {
+        "linea": 38,
+        "columna": 29
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "5",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 44
+      }
+    ]
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "ocurrencias": [
+      {
+        "linea": 5,
+        "columna": 45
+      },
+      {
+        "linea": 6,
+        "columna": 65
+      },
+      {
+        "linea": 7,
+        "columna": 68
+      },
+      {
+        "linea": 8,
+        "columna": 49
+      },
+      {
+        "linea": 12,
+        "columna": 21
+      },
+      {
+        "linea": 13,
+        "columna": 34
+      },
+      {
+        "linea": 14,
+        "columna": 17
+      },
+      {
+        "linea": 15,
+        "columna": 49
+      },
+      {
+        "linea": 16,
+        "columna": 19
+      },
+      {
+        "linea": 17,
+        "columna": 39
+      },
+      {
+        "linea": 18,
+        "columna": 18
+      },
+      {
+        "linea": 19,
+        "columna": 21
+      },
+      {
+        "linea": 20,
+        "columna": 23
+      },
+      {
+        "linea": 21,
+        "columna": 22
+      },
+      {
+        "linea": 25,
+        "columna": 33
+      },
+      {
+        "linea": 26,
+        "columna": 49
+      },
+      {
+        "linea": 27,
+        "columna": 22
+      },
+      {
+        "linea": 28,
+        "columna": 26
+      },
+      {
+        "linea": 29,
+        "columna": 20
+      },
+      {
+        "linea": 30,
+        "columna": 20
+      },
+      {
+        "linea": 31,
+        "columna": 26
+      },
+      {
+        "linea": 35,
+        "columna": 36
+      },
+      {
+        "linea": 37,
+        "columna": 35
+      },
+      {
+        "linea": 38,
+        "columna": 38
+      },
+      {
+        "linea": 40,
+        "columna": 31
+      },
+      {
+        "linea": 41,
+        "columna": 46
+      },
+      {
+        "linea": 44,
+        "columna": 18
+      },
+      {
+        "linea": 45,
+        "columna": 27
+      },
+      {
+        "linea": 46,
+        "columna": 56
+      },
+      {
+        "linea": 51,
+        "columna": 40
+      },
+      {
+        "linea": 56,
+        "columna": 45
+      },
+      {
+        "linea": 58,
+        "columna": 45
+      },
+      {
+        "linea": 63,
+        "columna": 28
+      },
+      {
+        "linea": 65,
+        "columna": 41
+      },
+      {
+        "linea": 69,
+        "columna": 25
+      },
+      {
+        "linea": 70,
+        "columna": 20
+      },
+      {
+        "linea": 71,
+        "columna": 25
+      },
+      {
+        "linea": 72,
+        "columna": 21
+      },
+      {
+        "linea": 73,
+        "columna": 22
+      },
+      {
+        "linea": 74,
+        "columna": 20
+      },
+      {
+        "linea": 75,
+        "columna": 25
+      },
+      {
+        "linea": 76,
+        "columna": 16
+      },
+      {
+        "linea": 77,
+        "columna": 24
+      },
+      {
+        "linea": 78,
+        "columna": 20
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "subtotal",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 9
+      },
+      {
+        "linea": 25,
+        "columna": 5
+      },
+      {
+        "linea": 26,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "0",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 20
+      },
+      {
+        "linea": 6,
+        "columna": 31
+      },
+      {
+        "linea": 6,
+        "columna": 42
+      },
+      {
+        "linea": 34,
+        "columna": 20
+      },
+      {
+        "linea": 44,
+        "columna": 17
+      },
+      {
+        "linea": 55,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "total",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 23
+      },
+      {
+        "linea": 26,
+        "columna": 5
+      },
+      {
+        "linea": 27,
+        "columna": 13
+      },
+      {
+        "linea": 28,
+        "columna": 5
+      },
+      {
+        "linea": 28,
+        "columna": 13
+      },
+      {
+        "linea": 29,
+        "columna": 14
+      },
+      {
+        "linea": 38,
+        "columna": 13
+      },
+      {
+        "linea": 38,
+        "columna": 21
+      },
+      {
+        "linea": 44,
+        "columna": 9
+      },
+      {
+        "linea": 50,
+        "columna": 9
+      },
+      {
+        "linea": 55,
+        "columna": 9
+      },
+      {
+        "linea": 74,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "mitad",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 34
+      },
+      {
+        "linea": 27,
+        "columna": 5
+      },
+      {
+        "linea": 30,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "copiaPrecio",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 45
+      },
+      {
+        "linea": 26,
+        "columna": 25
+      },
+      {
+        "linea": 69,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "cad",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "nombre",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 9
+      },
+      {
+        "linea": 14,
+        "columna": 10
+      },
+      {
+        "linea": 19,
+        "columna": 14
+      },
+      {
+        "linea": 62,
+        "columna": 9
+      },
+      {
+        "linea": 70,
+        "columna": 5
+      },
+      {
+        "linea": 72,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "saludo",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 17
+      },
+      {
+        "linea": 12,
+        "columna": 14
+      },
+      {
+        "linea": 63,
+        "columna": 9
+      },
+      {
+        "linea": 65,
+        "columna": 9
+      },
+      {
+        "linea": 70,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Hola mundo\"",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 26
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "mensaje",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 40
+      },
+      {
+        "linea": 35,
+        "columna": 9
+      },
+      {
+        "linea": 41,
+        "columna": 13
+      },
+      {
+        "linea": 46,
+        "columna": 9
+      },
+      {
+        "linea": 73,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Compra pendiente\"",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 50
+      }
+    ]
+  },
+  {
+    "tipo": "TIPO",
+    "lexema": "bool",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cliente",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 10
+      },
+      {
+        "linea": 18,
+        "columna": 10
+      },
+      {
+        "linea": 21,
+        "columna": 14
+      },
+      {
+        "linea": 36,
+        "columna": 13
+      },
+      {
+        "linea": 71,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "verdadero",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 20
+      },
+      {
+        "linea": 36,
+        "columna": 24
+      },
+      {
+        "linea": 37,
+        "columna": 26
+      },
+      {
+        "linea": 77,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "autorizado",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 31
+      },
+      {
+        "linea": 37,
+        "columna": 13
+      },
+      {
+        "linea": 40,
+        "columna": 13
+      },
+      {
+        "linea": 45,
+        "columna": 9
+      },
+      {
+        "linea": 71,
+        "columna": 15
+      },
+      {
+        "linea": 75,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "BOOL",
+    "lexema": "falso",
+    "ocurrencias": [
+      {
+        "linea": 8,
+        "columna": 44
+      },
+      {
+        "linea": 40,
+        "columna": 26
+      },
+      {
+        "linea": 45,
+        "columna": 22
+      },
+      {
+        "linea": 78,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "INICIO",
+    "lexema": "inicio",
+    "ocurrencias": [
+      {
+        "linea": 10,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "ocurrencias": [
+      {
+        "linea": 12,
+        "columna": 5
+      },
+      {
+        "linea": 13,
+        "columna": 5
+      },
+      {
+        "linea": 15,
+        "columna": 5
+      },
+      {
+        "linea": 17,
+        "columna": 5
+      },
+      {
+        "linea": 19,
+        "columna": 5
+      },
+      {
+        "linea": 20,
+        "columna": 5
+      },
+      {
+        "linea": 21,
+        "columna": 5
+      },
+      {
+        "linea": 29,
+        "columna": 5
+      },
+      {
+        "linea": 30,
+        "columna": 5
+      },
+      {
+        "linea": 31,
+        "columna": 5
+      },
+      {
+        "linea": 51,
+        "columna": 9
+      },
+      {
+        "linea": 56,
+        "columna": 9
+      },
+      {
+        "linea": 58,
+        "columna": 9
+      },
+      {
+        "linea": 72,
+        "columna": 5
+      },
+      {
+        "linea": 73,
+        "columna": 5
+      },
+      {
+        "linea": 74,
+        "columna": 5
+      },
+      {
+        "linea": 75,
+        "columna": 5
+      },
+      {
+        "linea": 76,
+        "columna": 5
+      },
+      {
+        "linea": 77,
+        "columna": 5
+      },
+      {
+        "linea": 78,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "ocurrencias": [
+      {
+        "linea": 12,
+        "columna": 13
+      },
+      {
+        "linea": 13,
+        "columna": 13
+      },
+      {
+        "linea": 14,
+        "columna": 9
+      },
+      {
+        "linea": 15,
+        "columna": 13
+      },
+      {
+        "linea": 16,
+        "columna": 9
+      },
+      {
+        "linea": 17,
+        "columna": 13
+      },
+      {
+        "linea": 18,
+        "columna": 9
+      },
+      {
+        "linea": 19,
+        "columna": 13
+      },
+      {
+        "linea": 20,
+        "columna": 13
+      },
+      {
+        "linea": 21,
+        "columna": 13
+      },
+      {
+        "linea": 26,
+        "columna": 13
+      },
+      {
+        "linea": 29,
+        "columna": 13
+      },
+      {
+        "linea": 30,
+        "columna": 13
+      },
+      {
+        "linea": 31,
+        "columna": 13
+      },
+      {
+        "linea": 31,
+        "columna": 14
+      },
+      {
+        "linea": 34,
+        "columna": 8
+      },
+      {
+        "linea": 36,
+        "columna": 12
+      },
+      {
+        "linea": 50,
+        "columna": 8
+      },
+      {
+        "linea": 51,
+        "columna": 17
+      },
+      {
+        "linea": 55,
+        "columna": 8
+      },
+      {
+        "linea": 56,
+        "columna": 17
+      },
+      {
+        "linea": 58,
+        "columna": 17
+      },
+      {
+        "linea": 62,
+        "columna": 8
+      },
+      {
+        "linea": 72,
+        "columna": 13
+      },
+      {
+        "linea": 73,
+        "columna": 13
+      },
+      {
+        "linea": 74,
+        "columna": 13
+      },
+      {
+        "linea": 75,
+        "columna": 13
+      },
+      {
+        "linea": 76,
+        "columna": 13
+      },
+      {
+        "linea": 77,
+        "columna": 13
+      },
+      {
+        "linea": 78,
+        "columna": 13
+      }
+    ]
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "ocurrencias": [
+      {
+        "linea": 12,
+        "columna": 20
+      },
+      {
+        "linea": 13,
+        "columna": 33
+      },
+      {
+        "linea": 14,
+        "columna": 16
+      },
+      {
+        "linea": 15,
+        "columna": 48
+      },
+      {
+        "linea": 16,
+        "columna": 18
+      },
+      {
+        "linea": 17,
+        "columna": 38
+      },
+      {
+        "linea": 18,
+        "columna": 17
+      },
+      {
+        "linea": 19,
+        "columna": 20
+      },
+      {
+        "linea": 20,
+        "columna": 22
+      },
+      {
+        "linea": 21,
+        "columna": 21
+      },
+      {
+        "linea": 26,
+        "columna": 36
+      },
+      {
+        "linea": 29,
+        "columna": 19
+      },
+      {
+        "linea": 30,
+        "columna": 19
+      },
+      {
+        "linea": 31,
+        "columna": 20
+      },
+      {
+        "linea": 31,
+        "columna": 25
+      },
+      {
+        "linea": 34,
+        "columna": 21
+      },
+      {
+        "linea": 36,
+        "columna": 33
+      },
+      {
+        "linea": 50,
+        "columna": 20
+      },
+      {
+        "linea": 51,
+        "columna": 39
+      },
+      {
+        "linea": 55,
+        "columna": 19
+      },
+      {
+        "linea": 56,
+        "columna": 44
+      },
+      {
+        "linea": 58,
+        "columna": 44
+      },
+      {
+        "linea": 62,
+        "columna": 24
+      },
+      {
+        "linea": 72,
+        "columna": 20
+      },
+      {
+        "linea": 73,
+        "columna": 21
+      },
+      {
+        "linea": 74,
+        "columna": 19
+      },
+      {
+        "linea": 75,
+        "columna": 24
+      },
+      {
+        "linea": 76,
+        "columna": 15
+      },
+      {
+        "linea": 77,
+        "columna": 23
+      },
+      {
+        "linea": 78,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Escribe tu nombre\"",
+    "ocurrencias": [
+      {
+        "linea": 13,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "ocurrencias": [
+      {
+        "linea": 14,
+        "columna": 5
+      },
+      {
+        "linea": 16,
+        "columna": 5
+      },
+      {
+        "linea": 18,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Escribe la cantidad de productos\"",
+    "ocurrencias": [
+      {
+        "linea": 15,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Indica si eres cliente\"",
+    "ocurrencias": [
+      {
+        "linea": 17,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "MUL",
+    "lexema": "*",
+    "ocurrencias": [
+      {
+        "linea": 25,
+        "columna": 25
+      },
+      {
+        "linea": 28,
+        "columna": 23
+      }
+    ]
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "ocurrencias": [
+      {
+        "linea": 26,
+        "columna": 23
+      },
+      {
+        "linea": 28,
+        "columna": 19
+      },
+      {
+        "linea": 31,
+        "columna": 17
+      }
+    ]
+  },
+  {
+    "tipo": "MENOS",
+    "lexema": "-",
+    "ocurrencias": [
+      {
+        "linea": 26,
+        "columna": 38
+      },
+      {
+        "linea": 38,
+        "columna": 27
+      }
+    ]
+  },
+  {
+    "tipo": "DIV",
+    "lexema": "/",
+    "ocurrencias": [
+      {
+        "linea": 27,
+        "columna": 19
+      },
+      {
+        "linea": 31,
+        "columna": 22
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "2",
+    "ocurrencias": [
+      {
+        "linea": 27,
+        "columna": 21
+      },
+      {
+        "linea": 28,
+        "columna": 21
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "3",
+    "ocurrencias": [
+      {
+        "linea": 28,
+        "columna": 25
+      },
+      {
+        "linea": 31,
+        "columna": 24
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "7",
+    "ocurrencias": [
+      {
+        "linea": 31,
+        "columna": 15
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "8",
+    "ocurrencias": [
+      {
+        "linea": 31,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "SI",
+    "lexema": "si",
+    "ocurrencias": [
+      {
+        "linea": 34,
+        "columna": 5
+      },
+      {
+        "linea": 36,
+        "columna": 9
+      },
+      {
+        "linea": 50,
+        "columna": 5
+      },
+      {
+        "linea": 55,
+        "columna": 5
+      },
+      {
+        "linea": 62,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "MAYOR",
+    "lexema": ">",
+    "ocurrencias": [
+      {
+        "linea": 34,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "ENTONCES",
+    "lexema": "entonces",
+    "ocurrencias": [
+      {
+        "linea": 34,
+        "columna": 23
+      },
+      {
+        "linea": 36,
+        "columna": 35
+      },
+      {
+        "linea": 50,
+        "columna": 22
+      },
+      {
+        "linea": 55,
+        "columna": 21
+      },
+      {
+        "linea": 62,
+        "columna": 26
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Cantidad valida\"",
+    "ocurrencias": [
+      {
+        "linea": 35,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "IGUAL",
+    "lexema": "==",
+    "ocurrencias": [
+      {
+        "linea": 36,
+        "columna": 21
+      },
+      {
+        "linea": 55,
+        "columna": 15
+      },
+      {
+        "linea": 62,
+        "columna": 16
+      }
+    ]
+  },
+  {
+    "tipo": "SINO",
+    "lexema": "sino",
+    "ocurrencias": [
+      {
+        "linea": 39,
+        "columna": 9
+      },
+      {
+        "linea": 43,
+        "columna": 5
+      },
+      {
+        "linea": 57,
+        "columna": 5
+      },
+      {
+        "linea": 64,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Cliente no registrado\"",
+    "ocurrencias": [
+      {
+        "linea": 41,
+        "columna": 23
+      }
+    ]
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
+    "ocurrencias": [
+      {
+        "linea": 42,
+        "columna": 9
+      },
+      {
+        "linea": 47,
+        "columna": 5
+      },
+      {
+        "linea": 52,
+        "columna": 5
+      },
+      {
+        "linea": 59,
+        "columna": 5
+      },
+      {
+        "linea": 66,
+        "columna": 5
+      },
+      {
+        "linea": 79,
+        "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"La cantidad debe ser mayor que cero\"",
+    "ocurrencias": [
+      {
+        "linea": 46,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "MENOR",
+    "lexema": "<",
+    "ocurrencias": [
+      {
+        "linea": 50,
+        "columna": 15
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "100",
+    "ocurrencias": [
+      {
+        "linea": 50,
+        "columna": 17
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Compra menor a cien\"",
+    "ocurrencias": [
+      {
+        "linea": 51,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"No hay importe por pagar\"",
+    "ocurrencias": [
+      {
+        "linea": 56,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Hay un importe pendiente\"",
+    "ocurrencias": [
+      {
+        "linea": 58,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Ana\"",
+    "ocurrencias": [
+      {
+        "linea": 62,
+        "columna": 19
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Hola Ana\"",
+    "ocurrencias": [
+      {
+        "linea": 63,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Gracias por tu visita\"",
+    "ocurrencias": [
+      {
+        "linea": 65,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "1",
+    "ocurrencias": [
+      {
+        "linea": 76,
+        "columna": 14
+      }
+    ]
+  }
+]
