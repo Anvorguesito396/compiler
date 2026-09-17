@@ -36,8 +36,11 @@ class AnalizadorSintactico:
     INICIOS = {'ID', 'LEER', 'IMPRIMIR', 'SI'}
 
     def __init__(self, tokens):
+        # Inicializa el analizador sintáctico con la lista de tokens generada por el analizador léxico
         self.tokens = tokens
+        # Posición del token actual que se está analizando
         self.pos = 0
+        # Lista para ir guardando los errores sintácticos que se encuentren
         self.errores = []
 
     # Las posiciones pertenecen a cada aparición, no al código del lexema.
@@ -51,22 +54,27 @@ class AnalizadorSintactico:
         return self.actual.linea
 
     def sincronizar(self, *tipos):
+        # Función para recuperación de errores: avanza tokens (los ignora) hasta encontrar un token seguro
         # Tokens que inician sentencias nuevas — nunca consumirlos al sincronizar
         while self.tipo_actual() not in set(tipos) | {'EOF'}:
             self.pos += 1
 
     @property
     def actual(self):
+        # Obtiene el token actual asegurando que no se pase del límite de la lista de tokens
         return self.tokens[min(self.pos, len(self.tokens) - 1)]
 
     def error(self, mensaje):
+        # Registra un error sintáctico usando la ubicación del token actual y lanza una excepción
         t = self.actual
         self.errores.append(diagnostico('sintáctico', t.linea, t.columna, mensaje))
         raise ErrorSintactico()
 
     def consumir(self, tipo):
+        # Verifica si el token actual es del tipo esperado. Si lo es, avanza; si no, lanza un error.
         t = self.actual
         if t.tipo != tipo:
+            # Diccionario con mensajes de error amigables y específicos según lo que faltó
             MENSAJES = {
                 "IPAREN": "falta paréntesis de apertura '('",
                 "DPAREN": "falta paréntesis de cierre ')'",
@@ -80,6 +88,7 @@ class AnalizadorSintactico:
             }
             self.error(MENSAJES.get(tipo,
                 f'Se esperaba {tipo}; se encontró {t.lexema or "fin de archivo"!r}.'))
+        # Avanza al siguiente token
         self.pos += 1
         return t
 
@@ -91,23 +100,32 @@ class AnalizadorSintactico:
         return dict(tipo=tipo, **self.ubicacion(t), **campos)
 
     def parsear(self):
+        # Punto de entrada para iniciar el análisis sintáctico
         self.pos = 0
         self.errores.clear()
         try:
+            # Comienza analizando la regla raíz 'programa'
             ast = self.r_programa()
+            # Al finalizar, asegura que se consuma el fin de archivo (EOF)
             self.consumir('EOF')
         except ErrorSintactico:
+            # Si hay un error sintáctico irrecuperable en el nivel más alto, retorna None
             return None
+        # Retorna el AST construido si no hubo errores, de lo contrario None
         return None if self.errores else ast
 
     def r_programa(self):
+        # Analiza la estructura principal: PROGRAMA id DECLARAR ... INICIO ... FIN
         t = self.consumir('PROGRAMA')
         nombre = self.consumir('ID').lexema
         self.consumir('DECLARAR')
+        # Analiza el bloque de declaraciones
         declaraciones = self.r_declaraciones()
         self.consumir('INICIO')
+        # Analiza el bloque de sentencias (código ejecutable)
         sentencias = self.r_sentencias()
         self.consumir('FIN')
+        # Crea y devuelve el nodo raíz 'programa' con sus ramas
         return self.nodo('programa', t, nombre=nombre, declaraciones=declaraciones, sentencias=sentencias)
 
     def r_declaraciones(self):

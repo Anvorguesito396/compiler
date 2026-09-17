@@ -50,36 +50,52 @@ class BaseSemantica:
         self.ast = json.loads(Path(self.ast_file).read_text(encoding='utf-8-sig'))
 
     def analizar(self, ast=None):
+        # Función principal para realizar el análisis semántico sobre el AST
+        # Limpia las estructuras de datos de análisis anteriores
         self.errores.clear()
         self.diagnosticos.clear()
         self.tabla_simbolos.clear()
         self.pila_semantica.clear()
         self.traza_pila.clear()
+        
+        # Carga el árbol sintáctico (AST) desde parámetro o desde archivo
         if ast is not None:
             self.ast = copy.deepcopy(ast)
         elif self.ast_file is not None:
             self.cargar_ast()
+            
+        # Verifica que el AST cargado sea válido
         if not isinstance(self.ast, dict) or self.ast.get('tipo') != 'programa':
             self.error(self.ast, 'El árbol sintáctico del programa es inválido.')
             return self.errores
+            
+        # 1. Fase de recolección: registra todas las variables en la tabla de símbolos
         self.construir_tabla_simbolos()
+        # 2. Fase de comprobación: verifica las sentencias y expresiones
         self.analizar_sentencias(self.ast.get('sentencias'), self.ubicacion(self.ast))
+        
+        # Retorna la lista de errores encontrados
         return self.errores
 
     def construir_tabla_simbolos(self):
+        # Procesa la sección de declaraciones y llena la tabla de símbolos
         declaraciones = self.ast.get('declaraciones')
         if not isinstance(declaraciones, list):
             self.error(self.ast, 'La lista de declaraciones del árbol sintáctico es inválida.')
             return
+            
         # Ámbito global como en el original. Primero registrar todos los nombres.
         for d in declaraciones:
             if not isinstance(d, dict) or not isinstance(d.get('nombre'), str) or d.get('tipo_dato') not in self.TIPOS:
                 self.error(d, 'Se encontró una declaración inválida en el árbol sintáctico.')
                 continue
+                
             nombre = d['nombre']
+            # Verifica que la variable no esté repetida
             if nombre in self.tabla_simbolos:
                 self.error(d, f"Variable '{nombre}' declarada múltiple veces.")
             else:
+                # Agrega la variable y su tipo a la tabla de símbolos
                 self.tabla_simbolos[nombre] = d['tipo_dato']
             d['tipo_inferido'] = d['tipo_dato']
         for d in declaraciones:
@@ -104,8 +120,11 @@ class BaseSemantica:
             self.comparar_asignacion(d, d.get('nombre'), d['tipo_dato'], tipo)
 
     def variable(self, nombre, nodo, padre=None, contexto='uso'):
+        # Busca una variable en la tabla de símbolos y reporta error si no existe
         if isinstance(nombre, str) and nombre in self.tabla_simbolos:
-            return self.tabla_simbolos[nombre]
+            return self.tabla_simbolos[nombre] # Retorna el tipo de la variable
+            
+        # Si la variable no existe, genera un mensaje de error según el contexto (lectura, asignación, etc.)
         if contexto == 'lectura':
             mensaje = f"Variable '{nombre}' no declarada en lectura."
         elif contexto == 'asignacion':
@@ -114,14 +133,17 @@ class BaseSemantica:
             mensaje = f"Uso de variable '{nombre}' no declarada en inicialización."
         else:
             mensaje = f"Uso de variable '{nombre}' no declarada."
+            
         self.error(nodo, mensaje, padre)
         return 'error'
 
     def comparar_asignacion(self, nodo, nombre, destino, origen, padre=None):
+        # Verifica que los tipos coincidan al hacer una asignación (ej. no asignar un string a un entero)
         if 'error' not in (destino, origen) and destino != origen:
             self.error(nodo, f"Incompatibilidad de tipos en asignación a '{nombre}'. No se puede asignar '{origen}' a una variable de tipo '{destino}'.", padre)
 
     def analizar_sentencias(self, sentencias, padre=None):
+        # Recorre la lista de sentencias para verificar la semántica de cada una
         if not isinstance(sentencias, list):
             self.error(None, 'La lista de sentencias del árbol sintáctico es inválida.', padre)
             return
@@ -131,19 +153,27 @@ class BaseSemantica:
                 continue
             pos = self.ubicacion(s, padre)
             tipo = s.get('tipo')
+            
+            # Análisis según el tipo de sentencia
             if tipo == 'asignacion':
+                # Verifica que la variable destino exista y evalúa la expresión a asignar
                 destino = self.variable(s.get('variable'), s, pos, contexto='asignacion')
                 origen, _ = self.evaluar_expresion(s.get('expresion'), pos)
+                # Compara si el tipo de la expresión coincide con el tipo de la variable
                 self.comparar_asignacion(s, s.get('variable'), destino, origen, pos)
                 s['tipo_inferido'] = destino
             elif tipo == 'leer':
+                # Verifica que la variable a leer exista
                 s['tipo_inferido'] = self.variable(s.get('variable'), s, pos, contexto='lectura')
             elif tipo == 'imprimir':
+                # Evalúa la expresión que se va a imprimir
                 s['tipo_inferido'], _ = self.evaluar_expresion(s.get('expresion'), pos)
             elif tipo == 'si':
+                # Evalúa la condición y verifica que sea de tipo booleano
                 cond, _ = self.evaluar_expresion(s.get('condicion'), pos)
                 if cond not in ('bool', 'error'):
                     self.error(s, f"La condición del 'si' debe ser booleana, se encontró '{cond}'.", pos)
+                # Analiza recursivamente los bloques 'entonces' y 'sino'
                 self.analizar_sentencias(s.get('entonces'), pos)
                 self.analizar_sentencias(s.get('sino', []), pos)
             else:
