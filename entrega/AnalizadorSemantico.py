@@ -248,7 +248,7 @@ class BaseSemantica:
 
 
 class AnalizadorSemantico(BaseSemantica):
-    """Reutiliza verificaciones y pila de V2; añade ubicaciones exactas de V2."""
+    """Añade ubicaciones exactas."""
     def variable(self, nombre, nodo, padre=None, contexto='uso'):
         if isinstance(nodo, dict):
             nodo = nodo.get('ubicacion_variable') or nodo.get('ubicacion_valor') or nodo
@@ -269,7 +269,7 @@ class AnalizadorSemantico(BaseSemantica):
                   and all(isinstance(h, str) and h in self.OPERADORES[tipo] for h in hijos[1::2])
                   and (tipo != 'condicion' or len(hijos) == 3))
         if not valido:
-            # Conserva el diagnóstico de AST inválido de V2.
+            # Conserva el diagnóstico de AST inválido.
             return super()._evaluar(nodo, padre)
         self._evaluar(hijos[0], pos)
         posiciones = nodo.get('ubicaciones_operadores', [])
@@ -300,7 +300,7 @@ class AnalizadorSemantico(BaseSemantica):
 
 
 def arbol_texto(ast):
-    """Muestra los mismos nodos y tipos con las líneas de conexión de V1."""
+    """Muestra los mismos nodos y tipos con las líneas de conexión."""
     def preparar(nodo):
         if not isinstance(nodo, dict):
             return str(nodo), []
@@ -389,7 +389,7 @@ def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--fuente', type=Path, default=Path('progfte2.txt'))
+    cli.add_argument('--fuente', type=Path, default=Path('progfte.txt'))
     cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'output')
     args = cli.parse_args()
     if not args.fuente.is_absolute():

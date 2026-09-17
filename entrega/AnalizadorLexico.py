@@ -353,7 +353,7 @@ def analizarArchivoFuente(filename, salida=None):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('fuente', type=Path, nargs='?', default=Path('progfte2.txt'))
+    cli.add_argument('fuente', type=Path, nargs='?', default=Path('progfte.txt'))
     cli.add_argument('--salida', type=Path, default=Path(__file__).parent / 'output')
     args = cli.parse_args()
     datos = analizarArchivoFuente(args.fuente, args.salida)
