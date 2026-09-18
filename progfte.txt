@@ -6,8 +6,6 @@ declarar
 inicio
     x=7+8/8;
     x=x+8;
-    leer(x);
     imprimir(x);
     leer(x);
-    imprimir(x);
 fin
