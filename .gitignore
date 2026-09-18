@@ -7,3 +7,13 @@ progfte.ast.json
 progfte.sem
 __pycache__/
 *.py[cod]
+progfte.sem
+progfte.sem.json
+progfte.tab.json
+progfte.tok.json
+progfte.lex.json
+progfte.sin.json
+comprobaciones_entrega.json
+progfte1.txt
+progfte2_lexico.txt
+progfte2_sintactico.txt
