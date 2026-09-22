@@ -66,6 +66,18 @@
       {
         "linea": 10,
         "columna": 10
+      },
+      {
+        "linea": 11,
+        "columna": 5
+      },
+      {
+        "linea": 11,
+        "columna": 7
+      },
+      {
+        "linea": 12,
+        "columna": 14
       }
     ]
   },
@@ -76,10 +88,6 @@
       {
         "linea": 3,
         "columna": 10
-      },
-      {
-        "linea": 4,
-        "columna": 24
       },
       {
         "linea": 5,
@@ -107,7 +115,7 @@
       },
       {
         "linea": 4,
-        "columna": 29
+        "columna": 24
       },
       {
         "linea": 5,
@@ -128,6 +136,22 @@
       {
         "linea": 10,
         "columna": 12
+      },
+      {
+        "linea": 11,
+        "columna": 14
+      },
+      {
+        "linea": 12,
+        "columna": 16
+      },
+      {
+        "linea": 13,
+        "columna": 13
+      },
+      {
+        "linea": 14,
+        "columna": 17
       }
     ]
   },
@@ -148,6 +172,14 @@
       {
         "linea": 4,
         "columna": 9
+      },
+      {
+        "linea": 13,
+        "columna": 10
+      },
+      {
+        "linea": 14,
+        "columna": 14
       }
     ]
   },
@@ -166,6 +198,10 @@
       {
         "linea": 8,
         "columna": 6
+      },
+      {
+        "linea": 11,
+        "columna": 6
       }
     ]
   },
@@ -176,16 +212,6 @@
       {
         "linea": 4,
         "columna": 12
-      }
-    ]
-  },
-  {
-    "tipo": "ID",
-    "lexema": "iop",
-    "ocurrencias": [
-      {
-        "linea": 4,
-        "columna": 26
       }
     ]
   },
@@ -278,6 +304,10 @@
       {
         "linea": 7,
         "columna": 10
+      },
+      {
+        "linea": 11,
+        "columna": 12
       }
     ]
   },
@@ -287,6 +317,14 @@
     "ocurrencias": [
       {
         "linea": 9,
+        "columna": 5
+      },
+      {
+        "linea": 12,
+        "columna": 5
+      },
+      {
+        "linea": 14,
         "columna": 5
       }
     ]
@@ -302,6 +340,18 @@
       {
         "linea": 10,
         "columna": 9
+      },
+      {
+        "linea": 12,
+        "columna": 13
+      },
+      {
+        "linea": 13,
+        "columna": 9
+      },
+      {
+        "linea": 14,
+        "columna": 13
       }
     ]
   },
@@ -316,6 +366,18 @@
       {
         "linea": 10,
         "columna": 11
+      },
+      {
+        "linea": 12,
+        "columna": 15
+      },
+      {
+        "linea": 13,
+        "columna": 12
+      },
+      {
+        "linea": 14,
+        "columna": 16
       }
     ]
   },
@@ -326,6 +388,40 @@
       {
         "linea": 10,
         "columna": 5
+      },
+      {
+        "linea": 13,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "MUL",
+    "lexema": "*",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 8
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "256",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "4",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 13
       }
     ]
   },
@@ -334,7 +430,7 @@
     "lexema": "fin",
     "ocurrencias": [
       {
-        "linea": 11,
+        "linea": 15,
         "columna": 1
       }
     ]

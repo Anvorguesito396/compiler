@@ -345,8 +345,12 @@ class BaseSemantica:
                 elif op == 'MUL': val *= next_val
                 elif op == 'DIV': 
                     if next_val == 0:
-                        print("Error: División por cero durante la ejecución.")
-                        return 0
+                        pos = self.ubicacion(nodo, padre=None)
+                        prefijo = f"Línea {pos['linea']}" if pos['linea'] else 'Ubicación no disponible'
+                        if pos['columna']:
+                            prefijo += f", columna {pos['columna']} --"
+                        print("--Error: No se puede dividir entre cero. "+prefijo)
+                        sys.exit(1)
                     val //= next_val
                 elif op == 'MAYOR': val = val > next_val
                 elif op == 'MENOR': val = val < next_val
@@ -507,15 +511,15 @@ def main():
     except (OSError, UnicodeError) as e:
         resultado = dict(exito=False, fase='entrada', errores=[diagnostico('entrada', None, None, str(e))],
                          ast=None, tokens=[], tabla_lexica=[], tabla_simbolos={}, traza_pila=[], semantico_obj=None)
-    texto = guardar_resultado(resultado, args.salida)
     if resultado['exito']:
+        if resultado.get('semantico_obj'):
+                    resultado['semantico_obj'].ejecutar()
+                    print('\n  ✓  Ejecución finalizada.\n')
+        texto = guardar_resultado(resultado, args.salida)
         print('\n  ✓  Sin errores semánticos.\n')
         print('── Árbol Semántico Anotado ──\n')
         print(texto)
         print('\n── Ejecución del Programa ──\n')
-        if resultado.get('semantico_obj'):
-            resultado['semantico_obj'].ejecutar()
-            print('\n  ✓  Ejecución finalizada.\n')
     else:
         fase = resultado['fase']
         print(f"\n  ✗  {len(resultado['errores'])} error(es) {fase}(s):\n")

@@ -72,22 +72,10 @@
     "columna": 12
   },
   {
-    "tipo": "COMA",
-    "lexema": ",",
-    "linea": 4,
-    "columna": 24
-  },
-  {
-    "tipo": "ID",
-    "lexema": "iop",
-    "linea": 4,
-    "columna": 26
-  },
-  {
     "tipo": "PYC",
     "lexema": ";",
     "linea": 4,
-    "columna": 29
+    "columna": 24
   },
   {
     "tipo": "TIPO",
@@ -270,15 +258,153 @@
     "columna": 12
   },
   {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 11,
+    "columna": 5
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 11,
+    "columna": 6
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 11,
+    "columna": 7
+  },
+  {
+    "tipo": "MUL",
+    "lexema": "*",
+    "linea": 11,
+    "columna": 8
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "256",
+    "linea": 11,
+    "columna": 9
+  },
+  {
+    "tipo": "DIV",
+    "lexema": "/",
+    "linea": 11,
+    "columna": 12
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "4",
+    "linea": 11,
+    "columna": 13
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 11,
+    "columna": 14
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 12,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 12,
+    "columna": 13
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 12,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 12,
+    "columna": 15
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 12,
+    "columna": 16
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 13,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 13,
+    "columna": 9
+  },
+  {
+    "tipo": "ID",
+    "lexema": "yu",
+    "linea": 13,
+    "columna": 10
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 13,
+    "columna": 12
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 13,
+    "columna": 13
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 14,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 14,
+    "columna": 13
+  },
+  {
+    "tipo": "ID",
+    "lexema": "yu",
+    "linea": 14,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 14,
+    "columna": 16
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 14,
+    "columna": 17
+  },
+  {
     "tipo": "FIN",
     "lexema": "fin",
-    "linea": 11,
+    "linea": 15,
     "columna": 1
   },
   {
     "tipo": "EOF",
     "lexema": "",
-    "linea": 11,
+    "linea": 15,
     "columna": 4
   }
 ]
