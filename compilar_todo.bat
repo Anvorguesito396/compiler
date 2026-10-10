@@ -13,7 +13,7 @@ echo.
 echo =======================================================
 echo Generando Codigo Intermedio (Triplos Indirectos)...
 echo =======================================================
-python codigo3D\Codigo_triplos_indirectos.py --entrada entrega\output\progfte.ast.json --salida codigo3D\triplos_indirectos.txt
+python codigo3D\Codigo_triplos_indirectos.py --entrada entrega\output\progfte.ast.json --salida codigo3D\output
 if %errorlevel% neq 0 (
     echo.
     echo Error al generar codigo intermedio.

@@ -87,14 +87,34 @@ class GeneradorTriplosIndirectos:
             
         return ""
 
-    def guardar_resultado(self, archivo_salida):
+    def guardar_resultado(self, carpeta_salida):
+        # Crear la carpeta de salida si no existe
+        ruta_salida = Path(carpeta_salida)
+        ruta_salida.mkdir(parents=True, exist_ok=True)
+        
         texto = "=== TRIPLOS INDIRECTOS ===\n"
         texto += "PTR\tOP\tARG1\tARG2\n"
+        
+        datos_json = {
+            "fase": "codigo_intermedio",
+            "tipo": "triplos_indirectos",
+            "indirectos": self.indirectos,
+            "triplos": []
+        }
+        
         for i, puntero in enumerate(self.indirectos):
             op, arg1, arg2 = self.triplos[puntero]
             texto += f"{i}\t{op}\t{arg1}\t{arg2}\n"
+            datos_json["triplos"].append({
+                "indice": i,
+                "op": op,
+                "arg1": arg1,
+                "arg2": arg2
+            })
             
-        Path(archivo_salida).write_text(texto, encoding='utf-8')
+        (ruta_salida / 'triplos_indirectos.txt').write_text(texto, encoding='utf-8')
+        (ruta_salida / 'triplos_indirectos.json').write_text(json.dumps(datos_json, indent=2, ensure_ascii=False), encoding='utf-8')
+        
         return texto
 
 def main():
@@ -103,7 +123,7 @@ def main():
         
     cli = argparse.ArgumentParser(description="Generador de Código Intermedio (Triplos Indirectos)")
     cli.add_argument('--entrada', type=Path, default=Path('../entrega/output/progfte.ast.json'), help="Archivo AST de entrada")
-    cli.add_argument('--salida', type=Path, default=Path('triplos_indirectos.txt'), help="Archivo de salida")
+    cli.add_argument('--salida', type=Path, default=Path('output'), help="Carpeta de salida")
     args = cli.parse_args()
     
     if not args.entrada.is_absolute():
