@@ -1,0 +1,15 @@
+=== TRIPLOS ===
+instrucción	op	arg1	arg2
+(0)	DIV	8	8
+(1)	MAS	7	(0)
+(2)	=	x	(1)
+(3)	MAS	x	8
+(4)	=	x	(3)
+(5)	IMPRIMIR	x	
+(6)	LEER	x	
+(7)	MUL	x	256
+(8)	DIV	(7)	4
+(9)	=	x	(8)
+(10)	IMPRIMIR	x	
+(11)	LEER	yu	
+(12)	IMPRIMIR	yu	

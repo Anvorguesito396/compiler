@@ -1,0 +1,25 @@
+=== TRIPLOS ===
+instrucción    op        arg1           arg2           
+-------------------------------------------------------
+(0)            MUL       8              5              
+(1)            MENOS     (0)            4              
+(2)            =         x              (1)            
+(3)            MAS       x              8              
+(4)            =         x              (3)            
+(5)            IMPRIMIR  x                             
+(6)            LEER      x                             
+(7)            MUL       x              256            
+(8)            DIV       (7)            4              
+(9)            =         x              (8)            
+(10)           IMPRIMIR  x                             
+(11)           LEER      yu                            
+(12)           IMPRIMIR  yu                            
+(13)           MAYOR     x              5              
+(14)           JMPF      (13)           (17)           
+(15)           IMPRIMIR  "Es mayor que 5"               
+(16)           JMP                      (18)           
+(17)           IMPRIMIR  "no es mayor que 5"               
+(18)           MENOR     x              5              
+(19)           JMPF      (18)           (21)           
+(20)           IMPRIMIR  "Es mayor que 5"               
+(21)           FIN                                     

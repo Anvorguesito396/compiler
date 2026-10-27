@@ -1,0 +1,99 @@
+{
+  "fase": "codigo_intermedio",
+  "tipo": "triplos",
+  "indirectos": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "triplos": [
+    {
+      "indice": "(0)",
+      "op": "DIV",
+      "arg1": "8",
+      "arg2": "8"
+    },
+    {
+      "indice": "(1)",
+      "op": "MAS",
+      "arg1": "7",
+      "arg2": "(0)"
+    },
+    {
+      "indice": "(2)",
+      "op": "=",
+      "arg1": "x",
+      "arg2": "(1)"
+    },
+    {
+      "indice": "(3)",
+      "op": "MAS",
+      "arg1": "x",
+      "arg2": "8"
+    },
+    {
+      "indice": "(4)",
+      "op": "=",
+      "arg1": "x",
+      "arg2": "(3)"
+    },
+    {
+      "indice": "(5)",
+      "op": "IMPRIMIR",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": "(6)",
+      "op": "LEER",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": "(7)",
+      "op": "MUL",
+      "arg1": "x",
+      "arg2": "256"
+    },
+    {
+      "indice": "(8)",
+      "op": "DIV",
+      "arg1": "(7)",
+      "arg2": "4"
+    },
+    {
+      "indice": "(9)",
+      "op": "=",
+      "arg1": "x",
+      "arg2": "(8)"
+    },
+    {
+      "indice": "(10)",
+      "op": "IMPRIMIR",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": "(11)",
+      "op": "LEER",
+      "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": "(12)",
+      "op": "IMPRIMIR",
+      "arg1": "yu",
+      "arg2": ""
+    }
+  ]
+}

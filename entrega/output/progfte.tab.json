@@ -66,6 +66,26 @@
       {
         "linea": 10,
         "columna": 10
+      },
+      {
+        "linea": 11,
+        "columna": 5
+      },
+      {
+        "linea": 11,
+        "columna": 7
+      },
+      {
+        "linea": 12,
+        "columna": 14
+      },
+      {
+        "linea": 15,
+        "columna": 9
+      },
+      {
+        "linea": 20,
+        "columna": 9
       }
     ]
   },
@@ -76,10 +96,6 @@
       {
         "linea": 3,
         "columna": 10
-      },
-      {
-        "linea": 4,
-        "columna": 24
       },
       {
         "linea": 5,
@@ -107,7 +123,7 @@
       },
       {
         "linea": 4,
-        "columna": 29
+        "columna": 24
       },
       {
         "linea": 5,
@@ -128,6 +144,34 @@
       {
         "linea": 10,
         "columna": 12
+      },
+      {
+        "linea": 11,
+        "columna": 14
+      },
+      {
+        "linea": 12,
+        "columna": 16
+      },
+      {
+        "linea": 13,
+        "columna": 13
+      },
+      {
+        "linea": 14,
+        "columna": 17
+      },
+      {
+        "linea": 16,
+        "columna": 35
+      },
+      {
+        "linea": 18,
+        "columna": 38
+      },
+      {
+        "linea": 21,
+        "columna": 35
       }
     ]
   },
@@ -148,6 +192,14 @@
       {
         "linea": 4,
         "columna": 9
+      },
+      {
+        "linea": 13,
+        "columna": 10
+      },
+      {
+        "linea": 14,
+        "columna": 14
       }
     ]
   },
@@ -166,6 +218,10 @@
       {
         "linea": 8,
         "columna": 6
+      },
+      {
+        "linea": 11,
+        "columna": 6
       }
     ]
   },
@@ -176,16 +232,6 @@
       {
         "linea": 4,
         "columna": 12
-      }
-    ]
-  },
-  {
-    "tipo": "ID",
-    "lexema": "iop",
-    "ocurrencias": [
-      {
-        "linea": 4,
-        "columna": 26
       }
     ]
   },
@@ -231,11 +277,71 @@
   },
   {
     "tipo": "NUMERO",
-    "lexema": "7",
+    "lexema": "8",
     "ocurrencias": [
       {
         "linea": 7,
         "columna": 7
+      },
+      {
+        "linea": 8,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "MUL",
+    "lexema": "*",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 8
+      },
+      {
+        "linea": 11,
+        "columna": 8
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "5",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 9
+      },
+      {
+        "linea": 15,
+        "columna": 11
+      },
+      {
+        "linea": 20,
+        "columna": 11
+      }
+    ]
+  },
+  {
+    "tipo": "MENOS",
+    "lexema": "-",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 10
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "4",
+    "ocurrencias": [
+      {
+        "linea": 7,
+        "columna": 11
+      },
+      {
+        "linea": 11,
+        "columna": 13
       }
     ]
   },
@@ -244,40 +350,8 @@
     "lexema": "+",
     "ocurrencias": [
       {
-        "linea": 7,
-        "columna": 8
-      },
-      {
         "linea": 8,
         "columna": 8
-      }
-    ]
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "8",
-    "ocurrencias": [
-      {
-        "linea": 7,
-        "columna": 9
-      },
-      {
-        "linea": 7,
-        "columna": 11
-      },
-      {
-        "linea": 8,
-        "columna": 9
-      }
-    ]
-  },
-  {
-    "tipo": "DIV",
-    "lexema": "/",
-    "ocurrencias": [
-      {
-        "linea": 7,
-        "columna": 10
       }
     ]
   },
@@ -288,6 +362,26 @@
       {
         "linea": 9,
         "columna": 5
+      },
+      {
+        "linea": 12,
+        "columna": 5
+      },
+      {
+        "linea": 14,
+        "columna": 5
+      },
+      {
+        "linea": 16,
+        "columna": 9
+      },
+      {
+        "linea": 18,
+        "columna": 9
+      },
+      {
+        "linea": 21,
+        "columna": 9
       }
     ]
   },
@@ -302,6 +396,38 @@
       {
         "linea": 10,
         "columna": 9
+      },
+      {
+        "linea": 12,
+        "columna": 13
+      },
+      {
+        "linea": 13,
+        "columna": 9
+      },
+      {
+        "linea": 14,
+        "columna": 13
+      },
+      {
+        "linea": 15,
+        "columna": 8
+      },
+      {
+        "linea": 16,
+        "columna": 17
+      },
+      {
+        "linea": 18,
+        "columna": 17
+      },
+      {
+        "linea": 20,
+        "columna": 8
+      },
+      {
+        "linea": 21,
+        "columna": 17
       }
     ]
   },
@@ -316,6 +442,38 @@
       {
         "linea": 10,
         "columna": 11
+      },
+      {
+        "linea": 12,
+        "columna": 15
+      },
+      {
+        "linea": 13,
+        "columna": 12
+      },
+      {
+        "linea": 14,
+        "columna": 16
+      },
+      {
+        "linea": 15,
+        "columna": 12
+      },
+      {
+        "linea": 16,
+        "columna": 34
+      },
+      {
+        "linea": 18,
+        "columna": 37
+      },
+      {
+        "linea": 20,
+        "columna": 12
+      },
+      {
+        "linea": 21,
+        "columna": 34
       }
     ]
   },
@@ -326,6 +484,102 @@
       {
         "linea": 10,
         "columna": 5
+      },
+      {
+        "linea": 13,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "256",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 9
+      }
+    ]
+  },
+  {
+    "tipo": "DIV",
+    "lexema": "/",
+    "ocurrencias": [
+      {
+        "linea": 11,
+        "columna": 12
+      }
+    ]
+  },
+  {
+    "tipo": "SI",
+    "lexema": "si",
+    "ocurrencias": [
+      {
+        "linea": 15,
+        "columna": 5
+      },
+      {
+        "linea": 20,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "MAYOR",
+    "lexema": ">",
+    "ocurrencias": [
+      {
+        "linea": 15,
+        "columna": 10
+      }
+    ]
+  },
+  {
+    "tipo": "ENTONCES",
+    "lexema": "entonces",
+    "ocurrencias": [
+      {
+        "linea": 15,
+        "columna": 14
+      },
+      {
+        "linea": 20,
+        "columna": 14
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Es mayor que 5\"",
+    "ocurrencias": [
+      {
+        "linea": 16,
+        "columna": 18
+      },
+      {
+        "linea": 21,
+        "columna": 18
+      }
+    ]
+  },
+  {
+    "tipo": "SINO",
+    "lexema": "sino",
+    "ocurrencias": [
+      {
+        "linea": 17,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"no es mayor que 5\"",
+    "ocurrencias": [
+      {
+        "linea": 18,
+        "columna": 18
       }
     ]
   },
@@ -334,8 +588,26 @@
     "lexema": "fin",
     "ocurrencias": [
       {
-        "linea": 11,
+        "linea": 19,
+        "columna": 5
+      },
+      {
+        "linea": 22,
+        "columna": 5
+      },
+      {
+        "linea": 23,
         "columna": 1
+      }
+    ]
+  },
+  {
+    "tipo": "MENOR",
+    "lexema": "<",
+    "ocurrencias": [
+      {
+        "linea": 20,
+        "columna": 10
       }
     ]
   }

@@ -4,7 +4,7 @@ declarar
     cad yu="Hola mundo";
     bool a, b;
 inicio
-    x=7+8/8;
+    x=8*5-4;
     x=x+8;
     imprimir(x);
     leer(x);
@@ -12,4 +12,12 @@ inicio
     imprimir(x);
     leer(yu);
     imprimir(yu);
+    si (x>5) entonces
+        imprimir("Es mayor que 5");
+    sino
+        imprimir("no es mayor que 5");
+    fin 
+    si (x<5) entonces
+        imprimir("Es mayor que 5");
+    fin   
 fin
