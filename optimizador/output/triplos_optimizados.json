@@ -1,0 +1,92 @@
+{
+  "exito": true,
+  "tipo": "triplos_indirectos",
+  "indirectos": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "triplos": [
+    {
+      "indice": 0,
+      "op": "IMPRIMIR",
+      "arg1": "16",
+      "arg2": ""
+    },
+    {
+      "indice": 1,
+      "op": "LEER",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": 2,
+      "op": "MUL",
+      "arg1": "x",
+      "arg2": "256"
+    },
+    {
+      "indice": 3,
+      "op": "DIV",
+      "arg1": "[2]",
+      "arg2": "4"
+    },
+    {
+      "indice": 4,
+      "op": "IMPRIMIR",
+      "arg1": "[3]",
+      "arg2": ""
+    },
+    {
+      "indice": 5,
+      "op": "LEER",
+      "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": 6,
+      "op": "IMPRIMIR",
+      "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": 7,
+      "op": "MAYOR",
+      "arg1": "[3]",
+      "arg2": "5"
+    },
+    {
+      "indice": 8,
+      "op": "JMPF",
+      "arg1": "[7]",
+      "arg2": 11
+    },
+    {
+      "indice": 9,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es mayor que cinco\"",
+      "arg2": ""
+    },
+    {
+      "indice": 10,
+      "op": "JMP",
+      "arg1": "",
+      "arg2": 12
+    },
+    {
+      "indice": 11,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es menor o igual que cinco\"",
+      "arg2": ""
+    }
+  ]
+}

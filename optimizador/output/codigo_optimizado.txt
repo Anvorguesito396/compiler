@@ -1,0 +1,15 @@
+    imprimir 16
+    leer x
+    _t8 = x * 256
+    _t9 = _t8 / 4
+    imprimir _t9
+    leer yu
+    imprimir yu
+    _t14 = _t9 > 5
+    ifFalse _t14 goto L11
+    imprimir "Es mayor que cinco"
+    goto L12
+L11:
+    imprimir "Es menor o igual que cinco"
+L12:
+    fin

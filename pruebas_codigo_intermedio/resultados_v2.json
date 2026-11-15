@@ -1,0 +1,2080 @@
+{
+  "total": 36,
+  "cumplen": 36,
+  "archivos_originales_intactos": true,
+  "resultados": [
+    {
+      "caso": "Fuente actual del usuario",
+      "fuente": "programa Ejemplo2\ndeclarar\n    ent x, javier;\n    cad yu=\"Hola mundo\";\n    bool a, b;\ninicio\n    x=7+8/8;\n    x=x+8;\n    imprimir(x);\n    leer(x);\n    x=x*256/4;\n    imprimir(x);\n    leer(yu);\n    imprimir(yu);\n    si (x > 5) entonces\n        imprimir(\"Es mayor que cinco\");\n    sino\n        imprimir(\"Es menor o igual que cinco\");\n    fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t\"Hola mundo\"\tyu\n1\tDIV\t8\t8\n2\tMAS\t7\t[1]\n3\t=\t[2]\tx\n4\tMAS\tx\t8\n5\t=\t[4]\tx\n6\tIMPRIMIR\tx\t\n7\tLEER\tx\t\n8\tMUL\tx\t256\n9\tDIV\t[8]\t4\n10\t=\t[9]\tx\n11\tIMPRIMIR\tx\t\n12\tLEER\tyu\t\n13\tIMPRIMIR\tyu\t\n14\tMAYOR\tx\t5\n15\tJMPF\t[14]\t18\n16\tIMPRIMIR\t\"Es mayor que cinco\"\t\n17\tJMP\t\t19\n18\tIMPRIMIR\t\"Es menor o igual que cinco\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    yu = \"Hola mundo\"\n    _t1 = 8 / 8\n    _t2 = 7 + _t1\n    x = _t2\n    _t4 = x + 8\n    x = _t4\n    imprimir x\n    leer x\n    _t8 = x * 256\n    _t9 = _t8 / 4\n    x = _t9\n    imprimir x\n    leer yu\n    imprimir yu\n    _t14 = x > 5\n    ifFalse _t14 goto L18\n    imprimir \"Es mayor que cinco\"\n    goto L19\nL18:\n    imprimir \"Es menor o igual que cinco\"\nL19:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "\"Hola mundo\"",
+            "arg2": "yu"
+          },
+          {
+            "indice": 1,
+            "op": "DIV",
+            "arg1": "8",
+            "arg2": "8"
+          },
+          {
+            "indice": 2,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "[1]"
+          },
+          {
+            "indice": 3,
+            "op": "=",
+            "arg1": "[2]",
+            "arg2": "x"
+          },
+          {
+            "indice": 4,
+            "op": "MAS",
+            "arg1": "x",
+            "arg2": "8"
+          },
+          {
+            "indice": 5,
+            "op": "=",
+            "arg1": "[4]",
+            "arg2": "x"
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "LEER",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 8,
+            "op": "MUL",
+            "arg1": "x",
+            "arg2": "256"
+          },
+          {
+            "indice": 9,
+            "op": "DIV",
+            "arg1": "[8]",
+            "arg2": "4"
+          },
+          {
+            "indice": 10,
+            "op": "=",
+            "arg1": "[9]",
+            "arg2": "x"
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 12,
+            "op": "LEER",
+            "arg1": "yu",
+            "arg2": ""
+          },
+          {
+            "indice": 13,
+            "op": "IMPRIMIR",
+            "arg1": "yu",
+            "arg2": ""
+          },
+          {
+            "indice": 14,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 15,
+            "op": "JMPF",
+            "arg1": "[14]",
+            "arg2": 18
+          },
+          {
+            "indice": 16,
+            "op": "IMPRIMIR",
+            "arg1": "\"Es mayor que cinco\"",
+            "arg2": ""
+          },
+          {
+            "indice": 17,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 19
+          },
+          {
+            "indice": 18,
+            "op": "IMPRIMIR",
+            "arg1": "\"Es menor o igual que cinco\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    yu = \"Hola mundo\"\n    _t1 = 8 / 8\n    _t2 = 7 + _t1\n    x = _t2\n    _t4 = x + 8\n    x = _t4\n    imprimir x\n    leer x\n    _t8 = x * 256\n    _t9 = _t8 / 4\n    x = _t9\n    imprimir x\n    leer yu\n    imprimir yu\n    _t14 = x > 5\n    ifFalse _t14 goto L18\n    imprimir \"Es mayor que cinco\"\n    goto L19\nL18:\n    imprimir \"Es menor o igual que cinco\"\nL19:\n    fin\n",
+      "esperado": null,
+      "observado": "compilación",
+      "cumple": true
+    },
+    {
+      "caso": "Precedencia",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=7+8/8; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tDIV\t8\t8\n1\tMAS\t7\t[0]\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = 8 / 8\n    _t1 = 7 + _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "DIV",
+            "arg1": "8",
+            "arg2": "8"
+          },
+          {
+            "indice": 1,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "[0]"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = 8 / 8\n    _t1 = 7 + _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        8
+      ],
+      "esperado": [
+        8
+      ],
+      "observado": [
+        8
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Paréntesis",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=(7+8)*2; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tMAS\t7\t8\n1\tMUL\t[0]\t2\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = 7 + 8\n    _t1 = _t0 * 2\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "8"
+          },
+          {
+            "indice": 1,
+            "op": "MUL",
+            "arg1": "[0]",
+            "arg2": "2"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = 7 + 8\n    _t1 = _t0 * 2\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        30
+      ],
+      "esperado": [
+        30
+      ],
+      "observado": [
+        30
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Resta asociativa",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8-3-1; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tMENOS\t8\t3\n1\tMENOS\t[0]\t1\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = 8 - 3\n    _t1 = _t0 - 1\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "MENOS",
+            "arg1": "8",
+            "arg2": "3"
+          },
+          {
+            "indice": 1,
+            "op": "MENOS",
+            "arg1": "[0]",
+            "arg2": "1"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = 8 - 3\n    _t1 = _t0 - 1\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        4
+      ],
+      "esperado": [
+        4
+      ],
+      "observado": [
+        4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "División asociativa",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=24/3/2; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tDIV\t24\t3\n1\tDIV\t[0]\t2\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = 24 / 3\n    _t1 = _t0 / 2\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "DIV",
+            "arg1": "24",
+            "arg2": "3"
+          },
+          {
+            "indice": 1,
+            "op": "DIV",
+            "arg1": "[0]",
+            "arg2": "2"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = 24 / 3\n    _t1 = _t0 / 2\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        4
+      ],
+      "esperado": [
+        4
+      ],
+      "observado": [
+        4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Copia entre variables",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=7; y=x; imprimir(y);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t7\tx\n1\t=\tx\ty\n2\tIMPRIMIR\ty\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 7\n    y = x\n    imprimir y\nL3:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "7",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "x",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "y",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 7\n    y = x\n    imprimir y\nL3:\n    fin\n",
+      "resultado_tres_direcciones": [
+        7
+      ],
+      "esperado": [
+        7
+      ],
+      "observado": [
+        7
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sino x=2",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=2; si (x>5) entonces imprimir(\"si\"); sino imprimir(\"no\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t5\n3\tIMPRIMIR\t\"si\"\t\n4\tJMP\t\t6\n5\tIMPRIMIR\t\"no\"\t\n6\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 2\n    _t1 = x > 5\n    ifFalse _t1 goto L5\n    imprimir \"si\"\n    goto L6\nL5:\n    imprimir \"no\"\nL6:\n    imprimir \"fin\"\nL7:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 5
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 6
+          },
+          {
+            "indice": 5,
+            "op": "IMPRIMIR",
+            "arg1": "\"no\"",
+            "arg2": ""
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 2\n    _t1 = x > 5\n    ifFalse _t1 goto L5\n    imprimir \"si\"\n    goto L6\nL5:\n    imprimir \"no\"\nL6:\n    imprimir \"fin\"\nL7:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "no",
+        "fin"
+      ],
+      "esperado": [
+        "no",
+        "fin"
+      ],
+      "observado": [
+        "no",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sin sino x=2",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=2; si (x>5) entonces imprimir(\"si\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t4\n3\tIMPRIMIR\t\"si\"\t\n4\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 2\n    _t1 = x > 5\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    imprimir \"fin\"\nL5:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 4
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 2\n    _t1 = x > 5\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    imprimir \"fin\"\nL5:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "fin"
+      ],
+      "esperado": [
+        "fin"
+      ],
+      "observado": [
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sino x=8",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8; si (x>5) entonces imprimir(\"si\"); sino imprimir(\"no\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t8\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t5\n3\tIMPRIMIR\t\"si\"\t\n4\tJMP\t\t6\n5\tIMPRIMIR\t\"no\"\t\n6\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 8\n    _t1 = x > 5\n    ifFalse _t1 goto L5\n    imprimir \"si\"\n    goto L6\nL5:\n    imprimir \"no\"\nL6:\n    imprimir \"fin\"\nL7:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "8",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 5
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 6
+          },
+          {
+            "indice": 5,
+            "op": "IMPRIMIR",
+            "arg1": "\"no\"",
+            "arg2": ""
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 8\n    _t1 = x > 5\n    ifFalse _t1 goto L5\n    imprimir \"si\"\n    goto L6\nL5:\n    imprimir \"no\"\nL6:\n    imprimir \"fin\"\nL7:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "si",
+        "fin"
+      ],
+      "esperado": [
+        "si",
+        "fin"
+      ],
+      "observado": [
+        "si",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sin sino x=8",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8; si (x>5) entonces imprimir(\"si\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t8\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t4\n3\tIMPRIMIR\t\"si\"\t\n4\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 8\n    _t1 = x > 5\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    imprimir \"fin\"\nL5:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "8",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 4
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 8\n    _t1 = x > 5\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    imprimir \"fin\"\nL5:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "si",
+        "fin"
+      ],
+      "esperado": [
+        "si",
+        "fin"
+      ],
+      "observado": [
+        "si",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 0,0",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=0;y=0;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t0\tx\n1\t=\t0\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 0\n    y = 0\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 0\n    y = 0\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "C",
+        "fin"
+      ],
+      "esperado": [
+        "C",
+        "fin"
+      ],
+      "observado": [
+        "C",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 0,2",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=0;y=2;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t0\tx\n1\t=\t2\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 0\n    y = 2\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 0\n    y = 2\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "C",
+        "fin"
+      ],
+      "esperado": [
+        "C",
+        "fin"
+      ],
+      "observado": [
+        "C",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 2,0",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=2;y=0;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\t=\t0\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 2\n    y = 0\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 2\n    y = 0\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "B",
+        "fin"
+      ],
+      "esperado": [
+        "B",
+        "fin"
+      ],
+      "observado": [
+        "B",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 2,2",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=2;y=2;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\t=\t2\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 2\n    y = 2\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 2\n    y = 2\n    _t2 = x > 1\n    ifFalse _t2 goto L10\n    _t4 = y > 1\n    ifFalse _t4 goto L8\n    imprimir \"A\"\n    goto L9\nL8:\n    imprimir \"B\"\nL9:\n    goto L11\nL10:\n    imprimir \"C\"\nL11:\n    imprimir \"fin\"\nL12:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "A",
+        "fin"
+      ],
+      "esperado": [
+        "A",
+        "fin"
+      ],
+      "observado": [
+        "A",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Igualdad de cadenas",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nsi(\"a\"==\"a\") entonces imprimir(\"igual\"); sino imprimir(\"distinto\"); fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tIGUAL\t\"a\"\t\"a\"\n1\tJMPF\t[0]\t4\n2\tIMPRIMIR\t\"igual\"\t\n3\tJMP\t\t5\n4\tIMPRIMIR\t\"distinto\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = \"a\" == \"a\"\n    ifFalse _t0 goto L4\n    imprimir \"igual\"\n    goto L5\nL4:\n    imprimir \"distinto\"\nL5:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IGUAL",
+            "arg1": "\"a\"",
+            "arg2": "\"a\""
+          },
+          {
+            "indice": 1,
+            "op": "JMPF",
+            "arg1": "[0]",
+            "arg2": 4
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "\"igual\"",
+            "arg2": ""
+          },
+          {
+            "indice": 3,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 5
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"distinto\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = \"a\" == \"a\"\n    ifFalse _t0 goto L4\n    imprimir \"igual\"\n    goto L5\nL4:\n    imprimir \"distinto\"\nL5:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "igual"
+      ],
+      "esperado": [
+        "igual"
+      ],
+      "observado": [
+        "igual"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Inicialización entera",
+      "fuente": "programa prueba\ndeclarar\nent x=7;\ninicio\nimprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t7\tx\n1\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 7\n    imprimir x\nL2:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "7",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 7\n    imprimir x\nL2:\n    fin\n",
+      "resultado_tres_direcciones": [
+        7
+      ],
+      "esperado": [
+        7
+      ],
+      "observado": [
+        7
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Inicialización cadena",
+      "fuente": "programa prueba\ndeclarar\ncad texto=\"hola\";\ninicio\nimprimir(texto);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t\"hola\"\ttexto\n1\tIMPRIMIR\ttexto\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    texto = \"hola\"\n    imprimir texto\nL2:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "\"hola\"",
+            "arg2": "texto"
+          },
+          {
+            "indice": 1,
+            "op": "IMPRIMIR",
+            "arg1": "texto",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    texto = \"hola\"\n    imprimir texto\nL2:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "hola"
+      ],
+      "esperado": [
+        "hola"
+      ],
+      "observado": [
+        "hola"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Inicialización booleana",
+      "fuente": "programa prueba\ndeclarar\nbool activo=verdadero;\ninicio\nsi(activo==verdadero) entonces imprimir(\"si\"); fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\tverdadero\tactivo\n1\tIGUAL\tactivo\tverdadero\n2\tJMPF\t[1]\t4\n3\tIMPRIMIR\t\"si\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    activo = verdadero\n    _t1 = activo == verdadero\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "verdadero",
+            "arg2": "activo"
+          },
+          {
+            "indice": 1,
+            "op": "IGUAL",
+            "arg1": "activo",
+            "arg2": "verdadero"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 4
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    activo = verdadero\n    _t1 = activo == verdadero\n    ifFalse _t1 goto L4\n    imprimir \"si\"\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "si"
+      ],
+      "esperado": [
+        "si"
+      ],
+      "observado": [
+        "si"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Ejemplo unario del PDF",
+      "fuente": "programa prueba\ndeclarar\nent a,b,c;\ninicio\nb=2;c=3;a=b*-c+b*-c;imprimir(a);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tb\n1\t=\t3\tc\n2\tNEG\tc\t\n3\tMUL\tb\t[2]\n4\tNEG\tc\t\n5\tMUL\tb\t[4]\n6\tMAS\t[3]\t[5]\n7\t=\t[6]\ta\n8\tIMPRIMIR\ta\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    b = 2\n    c = 3\n    _t2 = -c\n    _t3 = b * _t2\n    _t4 = -c\n    _t5 = b * _t4\n    _t6 = _t3 + _t5\n    a = _t6\n    imprimir a\nL9:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "b"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "3",
+            "arg2": "c"
+          },
+          {
+            "indice": 2,
+            "op": "NEG",
+            "arg1": "c",
+            "arg2": ""
+          },
+          {
+            "indice": 3,
+            "op": "MUL",
+            "arg1": "b",
+            "arg2": "[2]"
+          },
+          {
+            "indice": 4,
+            "op": "NEG",
+            "arg1": "c",
+            "arg2": ""
+          },
+          {
+            "indice": 5,
+            "op": "MUL",
+            "arg1": "b",
+            "arg2": "[4]"
+          },
+          {
+            "indice": 6,
+            "op": "MAS",
+            "arg1": "[3]",
+            "arg2": "[5]"
+          },
+          {
+            "indice": 7,
+            "op": "=",
+            "arg1": "[6]",
+            "arg2": "a"
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "a",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    b = 2\n    c = 3\n    _t2 = -c\n    _t3 = b * _t2\n    _t4 = -c\n    _t5 = b * _t4\n    _t6 = _t3 + _t5\n    a = _t6\n    imprimir a\nL9:\n    fin\n",
+      "resultado_tres_direcciones": [
+        -12
+      ],
+      "esperado": [
+        -12
+      ],
+      "observado": [
+        -12
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Unario agrupado",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=-(2+3)*4;imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tMAS\t2\t3\n1\tNEG\t[0]\t\n2\tMUL\t[1]\t4\n3\t=\t[2]\tx\n4\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = 2 + 3\n    _t1 = -_t0\n    _t2 = _t1 * 4\n    x = _t2\n    imprimir x\nL5:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "MAS",
+            "arg1": "2",
+            "arg2": "3"
+          },
+          {
+            "indice": 1,
+            "op": "NEG",
+            "arg1": "[0]",
+            "arg2": ""
+          },
+          {
+            "indice": 2,
+            "op": "MUL",
+            "arg1": "[1]",
+            "arg2": "4"
+          },
+          {
+            "indice": 3,
+            "op": "=",
+            "arg1": "[2]",
+            "arg2": "x"
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = 2 + 3\n    _t1 = -_t0\n    _t2 = _t1 * 4\n    x = _t2\n    imprimir x\nL5:\n    fin\n",
+      "resultado_tres_direcciones": [
+        -20
+      ],
+      "esperado": [
+        -20
+      ],
+      "observado": [
+        -20
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Unario repetido",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=--3;imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tNEG\t3\t\n1\tNEG\t[0]\t\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = -3\n    _t1 = -_t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "NEG",
+            "arg1": "3",
+            "arg2": ""
+          },
+          {
+            "indice": 1,
+            "op": "NEG",
+            "arg1": "[0]",
+            "arg2": ""
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = -3\n    _t1 = -_t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        3
+      ],
+      "esperado": [
+        3
+      ],
+      "observado": [
+        3
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Resta y unario",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=2--3;imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tNEG\t3\t\n1\tMENOS\t2\t[0]\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = -3\n    _t1 = 2 - _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "NEG",
+            "arg1": "3",
+            "arg2": ""
+          },
+          {
+            "indice": 1,
+            "op": "MENOS",
+            "arg1": "2",
+            "arg2": "[0]"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = -3\n    _t1 = 2 - _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        5
+      ],
+      "esperado": [
+        5
+      ],
+      "observado": [
+        5
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Divisor negativo",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8/-2;imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tNEG\t2\t\n1\tDIV\t8\t[0]\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    _t0 = -2\n    _t1 = 8 / _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "NEG",
+            "arg1": "2",
+            "arg2": ""
+          },
+          {
+            "indice": 1,
+            "op": "DIV",
+            "arg1": "8",
+            "arg2": "[0]"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    _t0 = -2\n    _t1 = 8 / _t0\n    x = _t1\n    imprimir x\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        -4
+      ],
+      "esperado": [
+        -4
+      ],
+      "observado": [
+        -4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Negar cadena",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nimprimir(-\"a\");\nfin",
+      "retorno": 1,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 5,
+          "columna": 10,
+          "mensaje": "El menos unario requiere un operando entero."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'semántico', 'linea': 5, 'columna': 10, 'mensaje': 'El menos unario requiere un operando entero.'}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo semántico",
+      "cumple": true
+    },
+    {
+      "caso": "Negar booleano",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nimprimir(-verdadero);\nfin",
+      "retorno": 1,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 5,
+          "columna": 10,
+          "mensaje": "El menos unario requiere un operando entero."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'semántico', 'linea': 5, 'columna': 10, 'mensaje': 'El menos unario requiere un operando entero.'}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo semántico",
+      "cumple": true
+    },
+    {
+      "caso": "Negar ID no declarado",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nimprimir(-z);\nfin",
+      "retorno": 1,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 5,
+          "columna": 11,
+          "mensaje": "Uso de variable 'z' no declarada."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'semántico', 'linea': 5, 'columna': 11, 'mensaje': \"Uso de variable 'z' no declarada.\"}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo semántico",
+      "cumple": true
+    },
+    {
+      "caso": "Inicialización copiada",
+      "fuente": "programa prueba\ndeclarar\nent x=7,y=x;\ninicio\nimprimir(y);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t7\tx\n1\t=\tx\ty\n2\tIMPRIMIR\ty\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 7\n    y = x\n    imprimir y\nL3:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "7",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "x",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "y",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 7\n    y = x\n    imprimir y\nL3:\n    fin\n",
+      "resultado_tres_direcciones": [
+        7
+      ],
+      "esperado": [
+        7
+      ],
+      "observado": [
+        7
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Inicializador y posterior asignación",
+      "fuente": "programa prueba\ndeclarar\nent x=7;\ninicio\nx=9;imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t7\tx\n1\t=\t9\tx\n2\tIMPRIMIR\tx\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    x = 7\n    x = 9\n    imprimir x\nL3:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "7",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "9",
+            "arg2": "x"
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    x = 7\n    x = 9\n    imprimir x\nL3:\n    fin\n",
+      "resultado_tres_direcciones": [
+        9
+      ],
+      "esperado": [
+        9
+      ],
+      "observado": [
+        9
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Variable T0 sin colisión temporal",
+      "fuente": "programa prueba\ndeclarar\nent T0=3;\ninicio\nT0=T0+1;imprimir(T0);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\t=\t3\tT0\n1\tMAS\tT0\t1\n2\t=\t[1]\tT0\n3\tIMPRIMIR\tT0\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    T0 = 3\n    _t1 = T0 + 1\n    T0 = _t1\n    imprimir T0\nL4:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "3",
+            "arg2": "T0"
+          },
+          {
+            "indice": 1,
+            "op": "MAS",
+            "arg1": "T0",
+            "arg2": "1"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "T0"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "T0",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    T0 = 3\n    _t1 = T0 + 1\n    T0 = _t1\n    imprimir T0\nL4:\n    fin\n",
+      "resultado_tres_direcciones": [
+        4
+      ],
+      "esperado": [
+        4
+      ],
+      "observado": [
+        4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Bloqueo léxico",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\n@\nfin",
+      "retorno": 1,
+      "fase": "léxico",
+      "errores": [
+        {
+          "fase": "léxico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Carácter inválido: '@'."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'léxico', 'linea': 5, 'columna': 1, 'mensaje': \"Carácter inválido: '@'.\"}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo léxico",
+      "cumple": true
+    },
+    {
+      "caso": "Bloqueo sintáctico",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=;\nfin",
+      "retorno": 1,
+      "fase": "sintáctico",
+      "errores": [
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 3,
+          "mensaje": "Factor inválido: ';'."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'sintáctico', 'linea': 5, 'columna': 3, 'mensaje': \"Factor inválido: ';'.\"}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo sintáctico",
+      "cumple": true
+    },
+    {
+      "caso": "Bloqueo semántico",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=\"a\";\nfin",
+      "retorno": 1,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'semántico', 'linea': 5, 'columna': 1, 'mensaje': \"Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.\"}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo semántico",
+      "cumple": true
+    },
+    {
+      "caso": "Salida válida antes de error",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nimprimir(\"anterior\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\nPTR\tOP\tARG1\tARG2\n0\tIMPRIMIR\t\"anterior\"\t\n\n=== CÓDIGO DE TRES DIRECCIONES ===\n    imprimir \"anterior\"\nL1:\n    fin\n\n\nProceso V2 completo. Salidas en codigo3D\\output_v2.\n",
+      "intermedio": {
+        "exito": true,
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "convencion_asignacion": "(=, origen, destino)",
+        "indirectos": [
+          0
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IMPRIMIR",
+            "arg1": "\"anterior\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "codigo_tres_direcciones": "    imprimir \"anterior\"\nL1:\n    fin\n",
+      "resultado_tres_direcciones": [
+        "anterior"
+      ],
+      "esperado": [
+        "anterior"
+      ],
+      "observado": [
+        "anterior"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Error después de éxito",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\n@\nfin",
+      "retorno": 1,
+      "fase": "léxico",
+      "errores": [
+        {
+          "fase": "léxico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Carácter inválido: '@'."
+        }
+      ],
+      "consola": "=======================================================\nAnalisis y codigo intermedio V2\n=======================================================\n{'fase': 'léxico', 'linea': 5, 'columna': 1, 'mensaje': \"Carácter inválido: '@'.\"}\n\nCompilacion detenida. Las salidas V2 han sido invalidadas.\n",
+      "esperado": "rechazo léxico",
+      "cumple": true
+    },
+    {
+      "caso": "Invalidar intermedio después de fallo",
+      "esperado": "salida anterior eliminada o invalidada",
+      "observado": "modificada",
+      "cumple": true
+    },
+    {
+      "caso": "Batch desde otra carpeta",
+      "cumple": true
+    }
+  ]
+}

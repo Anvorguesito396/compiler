@@ -1,0 +1,313 @@
+{
+  "exito": true,
+  "instrucciones": [
+    {
+      "op": "IMPRIMIR",
+      "a": "16",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 6
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "x",
+      "salto": null,
+      "origen": 7
+    },
+    {
+      "op": "MUL",
+      "a": "x",
+      "b": "256",
+      "dest": "@8",
+      "salto": null,
+      "origen": 8
+    },
+    {
+      "op": "DIV",
+      "a": "@8",
+      "b": "4",
+      "dest": "@9",
+      "salto": null,
+      "origen": 9
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "@9",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 11
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "yu",
+      "salto": null,
+      "origen": 12
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "yu",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 13
+    },
+    {
+      "op": "MAYOR",
+      "a": "@9",
+      "b": "5",
+      "dest": "@14",
+      "salto": null,
+      "origen": 14
+    },
+    {
+      "op": "JMPF",
+      "a": "@14",
+      "b": "",
+      "dest": null,
+      "salto": 11,
+      "origen": 15
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Es mayor que cinco\"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 16
+    },
+    {
+      "op": "JMP",
+      "a": "",
+      "b": "",
+      "dest": null,
+      "salto": 12,
+      "origen": 17
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Es menor o igual que cinco\"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 18
+    }
+  ],
+  "resumen": {
+    "antes": 19,
+    "despues": 12,
+    "pasadas": 2,
+    "reduccion_por_fuerza": true
+  },
+  "cambios": [
+    {
+      "pasada": 1,
+      "origen": 1,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "DIV",
+        "a": "8",
+        "b": "8",
+        "dest": "@1",
+        "salto": null,
+        "origen": 1
+      },
+      "despues": {
+        "op": "COPIA",
+        "a": "1",
+        "b": "",
+        "dest": "@1",
+        "salto": null,
+        "origen": 1
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 2,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "MAS",
+        "a": "7",
+        "b": "@1",
+        "dest": "@2",
+        "salto": null,
+        "origen": 2
+      },
+      "despues": {
+        "op": "COPIA",
+        "a": "8",
+        "b": "",
+        "dest": "@2",
+        "salto": null,
+        "origen": 2
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 3,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "=",
+        "a": "@2",
+        "b": "",
+        "dest": "x",
+        "salto": null,
+        "origen": 3
+      },
+      "despues": {
+        "op": "=",
+        "a": "8",
+        "b": "",
+        "dest": "x",
+        "salto": null,
+        "origen": 3
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 4,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "MAS",
+        "a": "x",
+        "b": "8",
+        "dest": "@4",
+        "salto": null,
+        "origen": 4
+      },
+      "despues": {
+        "op": "COPIA",
+        "a": "16",
+        "b": "",
+        "dest": "@4",
+        "salto": null,
+        "origen": 4
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 5,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "=",
+        "a": "@4",
+        "b": "",
+        "dest": "x",
+        "salto": null,
+        "origen": 5
+      },
+      "despues": {
+        "op": "=",
+        "a": "16",
+        "b": "",
+        "dest": "x",
+        "salto": null,
+        "origen": 5
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 6,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "IMPRIMIR",
+        "a": "x",
+        "b": "",
+        "dest": null,
+        "salto": null,
+        "origen": 6
+      },
+      "despues": {
+        "op": "IMPRIMIR",
+        "a": "16",
+        "b": "",
+        "dest": null,
+        "salto": null,
+        "origen": 6
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 11,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "IMPRIMIR",
+        "a": "x",
+        "b": "",
+        "dest": null,
+        "salto": null,
+        "origen": 11
+      },
+      "despues": {
+        "op": "IMPRIMIR",
+        "a": "@9",
+        "b": "",
+        "dest": null,
+        "salto": null,
+        "origen": 11
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 14,
+      "tecnica": "valores, expresiones disponibles o mirilla",
+      "antes": {
+        "op": "MAYOR",
+        "a": "x",
+        "b": "5",
+        "dest": "@14",
+        "salto": null,
+        "origen": 14
+      },
+      "despues": {
+        "op": "MAYOR",
+        "a": "@9",
+        "b": "5",
+        "dest": "@14",
+        "salto": null,
+        "origen": 14
+      }
+    },
+    {
+      "pasada": 1,
+      "origen": 10,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 5,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 4,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 3,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 2,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 1,
+      "tecnica": "código muerto o salto redundante"
+    },
+    {
+      "pasada": 1,
+      "origen": 0,
+      "tecnica": "código muerto o salto redundante"
+    }
+  ],
+  "contrato": "Preservar E/S y errores; memoria final no observada; división entera //."
+}

@@ -1,0 +1,22 @@
+    yu = "Hola mundo"
+    _t1 = 8 / 8
+    _t2 = 7 + _t1
+    x = _t2
+    _t4 = x + 8
+    x = _t4
+    imprimir x
+    leer x
+    _t8 = x * 256
+    _t9 = _t8 / 4
+    x = _t9
+    imprimir x
+    leer yu
+    imprimir yu
+    _t14 = x > 5
+    ifFalse _t14 goto L18
+    imprimir "Es mayor que cinco"
+    goto L19
+L18:
+    imprimir "Es menor o igual que cinco"
+L19:
+    fin

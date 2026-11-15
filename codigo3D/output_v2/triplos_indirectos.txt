@@ -1,0 +1,20 @@
+PTR	OP	ARG1	ARG2
+0	=	"Hola mundo"	yu
+1	DIV	8	8
+2	MAS	7	[1]
+3	=	[2]	x
+4	MAS	x	8
+5	=	[4]	x
+6	IMPRIMIR	x	
+7	LEER	x	
+8	MUL	x	256
+9	DIV	[8]	4
+10	=	[9]	x
+11	IMPRIMIR	x	
+12	LEER	yu	
+13	IMPRIMIR	yu	
+14	MAYOR	x	5
+15	JMPF	[14]	18
+16	IMPRIMIR	"Es mayor que cinco"	
+17	JMP		19
+18	IMPRIMIR	"Es menor o igual que cinco"	

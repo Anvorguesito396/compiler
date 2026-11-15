@@ -1,0 +1,16 @@
+programa reproduccion
+declarar
+    ent a, b, c;
+inicio
+    leer(a);
+    si (a == 0) entonces
+        b = 2;
+    sino
+        b = 6;
+    fin
+    c = -b;
+    si (a < 0) entonces
+        b = 3;
+    fin
+    imprimir(-b);
+fin

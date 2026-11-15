@@ -12,4 +12,9 @@ inicio
     imprimir(x);
     leer(yu);
     imprimir(yu);
+    si (x > 5) entonces
+        imprimir("Es mayor que cinco");
+    sino
+        imprimir("Es menor o igual que cinco");
+    fin
 fin

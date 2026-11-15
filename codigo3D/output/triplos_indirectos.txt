@@ -13,3 +13,8 @@ PTR	OP	ARG1	ARG2
 10	IMPRIMIR	x	
 11	LEER	yu	
 12	IMPRIMIR	yu	
+13	MAYOR	x	5
+14	JMPF	[13]	17
+15	IMPRIMIR	"Es mayor que cinco"	
+16	JMP		18
+17	IMPRIMIR	"Es menor o igual que cinco"	

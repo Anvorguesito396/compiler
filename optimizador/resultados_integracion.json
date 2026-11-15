@@ -1,0 +1,48 @@
+{
+  "total": 9,
+  "aprobadas": 9,
+  "pruebas": [
+    {
+      "prueba": "Batch desde otra carpeta",
+      "cumple": true,
+      "retorno": 0
+    },
+    {
+      "prueba": "Fallo léxico tras éxito",
+      "cumple": true,
+      "retorno": 1
+    },
+    {
+      "prueba": "Nueva compilación válida",
+      "cumple": true,
+      "retorno": 0
+    },
+    {
+      "prueba": "Fallo sintáctico",
+      "cumple": true,
+      "retorno": 1
+    },
+    {
+      "prueba": "Fallo semántico",
+      "cumple": true,
+      "retorno": 1
+    },
+    {
+      "prueba": "Fuente inexistente",
+      "cumple": true,
+      "retorno": 1
+    },
+    {
+      "prueba": "JSON inválido",
+      "cumple": true
+    },
+    {
+      "prueba": "Esquema inválido",
+      "cumple": true
+    },
+    {
+      "prueba": "Ciclo no admitido",
+      "cumple": true
+    }
+  ]
+}

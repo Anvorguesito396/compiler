@@ -14,7 +14,12 @@
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
   ],
   "triplos": [
     {
@@ -93,6 +98,36 @@
       "indice": 12,
       "op": "IMPRIMIR",
       "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": 13,
+      "op": "MAYOR",
+      "arg1": "x",
+      "arg2": "5"
+    },
+    {
+      "indice": 14,
+      "op": "JMPF",
+      "arg1": "[13]",
+      "arg2": 17
+    },
+    {
+      "indice": 15,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es mayor que cinco\"",
+      "arg2": ""
+    },
+    {
+      "indice": 16,
+      "op": "JMP",
+      "arg1": "",
+      "arg2": 18
+    },
+    {
+      "indice": 17,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es menor o igual que cinco\"",
       "arg2": ""
     }
   ]

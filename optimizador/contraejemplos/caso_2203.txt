@@ -1,0 +1,27 @@
+programa reproduccion
+declarar
+    ent a;
+    ent b = 2;
+    ent c = 3;
+inicio
+    leer(a);
+    si (((1)) < ((((((3) + (a))) - (b))))) entonces
+        si (((((((a * b)) * ((a / 1)))))) > ((a))) entonces
+        sino
+            si (((a)) > ((((((1) - (2))) - (((3 / 0))))))) entonces
+                c = ((((c * a))));
+            fin
+        fin
+        si (((3)) < ((-(((3)))))) entonces
+        sino
+            c = ((((((c) - (1)) * a))));
+        fin
+        si (((0)) < ((b))) entonces
+            si (((a)) > ((((((b) - (1))) - (((a) - (b))))))) entonces
+            sino
+                leer(c);
+            fin
+            imprimir(((-(((((c) - (1))))))));
+        fin
+    fin
+fin

@@ -1,0 +1,50 @@
+{
+  "entradas": [
+    -2,
+    6,
+    2,
+    -3,
+    6,
+    2,
+    -4,
+    2,
+    6,
+    -2,
+    -3,
+    1,
+    2,
+    4,
+    -5,
+    -3,
+    -6,
+    4,
+    -6,
+    -3,
+    -2,
+    2,
+    -3,
+    5,
+    6
+  ],
+  "original": [
+    [
+      "leer",
+      "a"
+    ],
+    [
+      "imprimir",
+      -2
+    ]
+  ],
+  "optimizado": [
+    [
+      "leer",
+      "a"
+    ],
+    [
+      "imprimir",
+      7
+    ]
+  ],
+  "codigo_optimizado": "    b = 2\n    leer a\n    _t3 = 0 == a\n    ifFalse _t3 goto L5\n    goto L6\nL5:\n    b = -6\nL6:\n    _t13 = -b\n    _t14 = 0 > _t13\n    ifFalse _t14 goto L9\nL9:\n    _t20 = _t13 - -1\n    imprimir _t20\nL11:\n    fin\n"
+}

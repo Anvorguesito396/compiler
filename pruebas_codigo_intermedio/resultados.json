@@ -1,0 +1,1418 @@
+{
+  "total": 25,
+  "cumplen": 20,
+  "archivos_originales_intactos": true,
+  "resultados": [
+    {
+      "caso": "Fuente actual del usuario",
+      "fuente": "programa Ejemplo2\ndeclarar\n    ent x, javier;\n    cad yu=\"Hola mundo\";\n    bool a, b;\ninicio\n    x=7+8/8;\n    x=x+8;\n    imprimir(x);\n    leer(x);\n    x=x*256/4;\n    imprimir(x);\n    leer(yu);\n    imprimir(yu);\n    si (x > 5) entonces\n        imprimir(\"Es mayor que cinco\");\n    sino\n        imprimir(\"Es menor o igual que cinco\");\n    fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma Ejemplo2\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   ├── declaracion javier [ent]\n│   ├── declaracion yu [cad]\n│   ├── declaracion a [bool]\n│   └── declaracion b [bool]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               ├── termino  [ent]\n    │               │   └── hijos:\n    │               │       └── factor  [ent]\n    │               │           └── hijo:\n    │               │               └── numero 7 [ent]\n    │               ├── MAS\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── numero 8 [ent]\n    │                       ├── DIV\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 8 [ent]\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               ├── termino  [ent]\n    │               │   └── hijos:\n    │               │       └── factor  [ent]\n    │               │           └── hijo:\n    │               │               └── id x [ent]\n    │               ├── MAS\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 8 [ent]\n    ├── imprimir  [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── id x [ent]\n    ├── leer x [ent]\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── id x [ent]\n    │                       ├── MUL\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── numero 256 [ent]\n    │                       ├── DIV\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 4 [ent]\n    ├── imprimir  [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── id x [ent]\n    ├── leer yu [cad]\n    ├── imprimir  [cad]\n    │   └── expresion:\n    │       └── expresion  [cad]\n    │           └── hijos:\n    │               └── termino  [cad]\n    │                   └── hijos:\n    │                       └── factor  [cad]\n    │                           └── hijo:\n    │                               └── id yu [cad]\n    └── si \n        ├── condicion:\n        │   └── condicion  [bool]\n        │       └── hijos:\n        │           ├── expresion  [ent]\n        │           │   └── hijos:\n        │           │       └── termino  [ent]\n        │           │           └── hijos:\n        │           │               └── factor  [ent]\n        │           │                   └── hijo:\n        │           │                       └── id x [ent]\n        │           ├── MAYOR\n        │           └── expresion  [ent]\n        │               └── hijos:\n        │                   └── termino  [ent]\n        │                       └── hijos:\n        │                           └── factor  [ent]\n        │                               └── hijo:\n        │                                   └── numero 5 [ent]\n        ├── entonces:\n        │   └── imprimir  [cad]\n        │       └── expresion:\n        │           └── expresion  [cad]\n        │               └── hijos:\n        │                   └── termino  [cad]\n        │                       └── hijos:\n        │                           └── factor  [cad]\n        │                               └── hijo:\n        │                                   └── cadena \"Es mayor que cinco\" [cad]\n        └── sino:\n            └── imprimir  [cad]\n                └── expresion:\n                    └── expresion  [cad]\n                        └── hijos:\n                            └── termino  [cad]\n                                └── hijos:\n                                    └── factor  [cad]\n                                        └── hijo:\n                                            └── cadena \"Es menor o igual que cinco\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tDIV\t8\t8\n1\tMAS\t7\t[0]\n2\t=\t[1]\tx\n3\tMAS\tx\t8\n4\t=\t[3]\tx\n5\tIMPRIMIR\tx\t\n6\tLEER\tx\t\n7\tMUL\tx\t256\n8\tDIV\t[7]\t4\n9\t=\t[8]\tx\n10\tIMPRIMIR\tx\t\n11\tLEER\tyu\t\n12\tIMPRIMIR\tyu\t\n13\tMAYOR\tx\t5\n14\tJMPF\t[13]\t17\n15\tIMPRIMIR\t\"Es mayor que cinco\"\t\n16\tJMP\t\t18\n17\tIMPRIMIR\t\"Es menor o igual que cinco\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "DIV",
+            "arg1": "8",
+            "arg2": "8"
+          },
+          {
+            "indice": 1,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "[0]"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "MAS",
+            "arg1": "x",
+            "arg2": "8"
+          },
+          {
+            "indice": 4,
+            "op": "=",
+            "arg1": "[3]",
+            "arg2": "x"
+          },
+          {
+            "indice": 5,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 6,
+            "op": "LEER",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "MUL",
+            "arg1": "x",
+            "arg2": "256"
+          },
+          {
+            "indice": 8,
+            "op": "DIV",
+            "arg1": "[7]",
+            "arg2": "4"
+          },
+          {
+            "indice": 9,
+            "op": "=",
+            "arg1": "[8]",
+            "arg2": "x"
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "LEER",
+            "arg1": "yu",
+            "arg2": ""
+          },
+          {
+            "indice": 12,
+            "op": "IMPRIMIR",
+            "arg1": "yu",
+            "arg2": ""
+          },
+          {
+            "indice": 13,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 14,
+            "op": "JMPF",
+            "arg1": "[13]",
+            "arg2": 17
+          },
+          {
+            "indice": 15,
+            "op": "IMPRIMIR",
+            "arg1": "\"Es mayor que cinco\"",
+            "arg2": ""
+          },
+          {
+            "indice": 16,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 18
+          },
+          {
+            "indice": 17,
+            "op": "IMPRIMIR",
+            "arg1": "\"Es menor o igual que cinco\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": null,
+      "observado": "compilación",
+      "cumple": true
+    },
+    {
+      "caso": "Precedencia",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=7+8/8; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               ├── termino  [ent]\n    │               │   └── hijos:\n    │               │       └── factor  [ent]\n    │               │           └── hijo:\n    │               │               └── numero 7 [ent]\n    │               ├── MAS\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── numero 8 [ent]\n    │                       ├── DIV\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 8 [ent]\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id x [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tDIV\t8\t8\n1\tMAS\t7\t[0]\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "DIV",
+            "arg1": "8",
+            "arg2": "8"
+          },
+          {
+            "indice": 1,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "[0]"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        8
+      ],
+      "observado": [
+        8
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Paréntesis",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=(7+8)*2; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── expresion  [ent]\n    │                       │           └── hijos:\n    │                       │               ├── termino  [ent]\n    │                       │               │   └── hijos:\n    │                       │               │       └── factor  [ent]\n    │                       │               │           └── hijo:\n    │                       │               │               └── numero 7 [ent]\n    │                       │               ├── MAS\n    │                       │               └── termino  [ent]\n    │                       │                   └── hijos:\n    │                       │                       └── factor  [ent]\n    │                       │                           └── hijo:\n    │                       │                               └── numero 8 [ent]\n    │                       ├── MUL\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id x [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tMAS\t7\t8\n1\tMUL\t[0]\t2\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "MAS",
+            "arg1": "7",
+            "arg2": "8"
+          },
+          {
+            "indice": 1,
+            "op": "MUL",
+            "arg1": "[0]",
+            "arg2": "2"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        30
+      ],
+      "observado": [
+        30
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Resta asociativa",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8-3-1; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               ├── termino  [ent]\n    │               │   └── hijos:\n    │               │       └── factor  [ent]\n    │               │           └── hijo:\n    │               │               └── numero 8 [ent]\n    │               ├── MENOS\n    │               ├── termino  [ent]\n    │               │   └── hijos:\n    │               │       └── factor  [ent]\n    │               │           └── hijo:\n    │               │               └── numero 3 [ent]\n    │               ├── MENOS\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 1 [ent]\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id x [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tMENOS\t8\t3\n1\tMENOS\t[0]\t1\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "MENOS",
+            "arg1": "8",
+            "arg2": "3"
+          },
+          {
+            "indice": 1,
+            "op": "MENOS",
+            "arg1": "[0]",
+            "arg2": "1"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        4
+      ],
+      "observado": [
+        4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "División asociativa",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=24/3/2; imprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── numero 24 [ent]\n    │                       ├── DIV\n    │                       ├── factor  [ent]\n    │                       │   └── hijo:\n    │                       │       └── numero 3 [ent]\n    │                       ├── DIV\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id x [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tDIV\t24\t3\n1\tDIV\t[0]\t2\n2\t=\t[1]\tx\n3\tIMPRIMIR\tx\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "DIV",
+            "arg1": "24",
+            "arg2": "3"
+          },
+          {
+            "indice": 1,
+            "op": "DIV",
+            "arg1": "[0]",
+            "arg2": "2"
+          },
+          {
+            "indice": 2,
+            "op": "=",
+            "arg1": "[1]",
+            "arg2": "x"
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        4
+      ],
+      "observado": [
+        4
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Copia entre variables",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=7; y=x; imprimir(y);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   └── declaracion y [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 7 [ent]\n    ├── asignacion y [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── id x [ent]\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id y [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t7\tx\n1\t=\tx\ty\n2\tIMPRIMIR\ty\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "7",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "x",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "y",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        7
+      ],
+      "observado": [
+        7
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sino x=2",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=2; si (x>5) entonces imprimir(\"si\"); sino imprimir(\"no\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 5 [ent]\n    │   ├── entonces:\n    │   │   └── imprimir  [cad]\n    │   │       └── expresion:\n    │   │           └── expresion  [cad]\n    │   │               └── hijos:\n    │   │                   └── termino  [cad]\n    │   │                       └── hijos:\n    │   │                           └── factor  [cad]\n    │   │                               └── hijo:\n    │   │                                   └── cadena \"si\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"no\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t5\n3\tIMPRIMIR\t\"si\"\t\n4\tJMP\t\t6\n5\tIMPRIMIR\t\"no\"\t\n6\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 5
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 6
+          },
+          {
+            "indice": 5,
+            "op": "IMPRIMIR",
+            "arg1": "\"no\"",
+            "arg2": ""
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "no",
+        "fin"
+      ],
+      "observado": [
+        "no",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sin sino x=2",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=2; si (x>5) entonces imprimir(\"si\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 5 [ent]\n    │   ├── entonces:\n    │   │   └── imprimir  [cad]\n    │   │       └── expresion:\n    │   │           └── expresion  [cad]\n    │   │               └── hijos:\n    │   │                   └── termino  [cad]\n    │   │                       └── hijos:\n    │   │                           └── factor  [cad]\n    │   │                               └── hijo:\n    │   │                                   └── cadena \"si\" [cad]\n    │   └── sino:\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t4\n3\tIMPRIMIR\t\"si\"\t\n4\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 4
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "fin"
+      ],
+      "observado": [
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sino x=8",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8; si (x>5) entonces imprimir(\"si\"); sino imprimir(\"no\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 8 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 5 [ent]\n    │   ├── entonces:\n    │   │   └── imprimir  [cad]\n    │   │       └── expresion:\n    │   │           └── expresion  [cad]\n    │   │               └── hijos:\n    │   │                   └── termino  [cad]\n    │   │                       └── hijos:\n    │   │                           └── factor  [cad]\n    │   │                               └── hijo:\n    │   │                                   └── cadena \"si\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"no\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t8\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t5\n3\tIMPRIMIR\t\"si\"\t\n4\tJMP\t\t6\n5\tIMPRIMIR\t\"no\"\t\n6\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "8",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 5
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 6
+          },
+          {
+            "indice": 5,
+            "op": "IMPRIMIR",
+            "arg1": "\"no\"",
+            "arg2": ""
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "si",
+        "fin"
+      ],
+      "observado": [
+        "si",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Si sin sino x=8",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=8; si (x>5) entonces imprimir(\"si\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 8 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 5 [ent]\n    │   ├── entonces:\n    │   │   └── imprimir  [cad]\n    │   │       └── expresion:\n    │   │           └── expresion  [cad]\n    │   │               └── hijos:\n    │   │                   └── termino  [cad]\n    │   │                       └── hijos:\n    │   │                           └── factor  [cad]\n    │   │                               └── hijo:\n    │   │                                   └── cadena \"si\" [cad]\n    │   └── sino:\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t8\tx\n1\tMAYOR\tx\t5\n2\tJMPF\t[1]\t4\n3\tIMPRIMIR\t\"si\"\t\n4\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "8",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "5"
+          },
+          {
+            "indice": 2,
+            "op": "JMPF",
+            "arg1": "[1]",
+            "arg2": 4
+          },
+          {
+            "indice": 3,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "si",
+        "fin"
+      ],
+      "observado": [
+        "si",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 0,0",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=0;y=0;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   └── declaracion y [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 0 [ent]\n    ├── asignacion y [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 0 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 1 [ent]\n    │   ├── entonces:\n    │   │   └── si \n    │   │       ├── condicion:\n    │   │       │   └── condicion  [bool]\n    │   │       │       └── hijos:\n    │   │       │           ├── expresion  [ent]\n    │   │       │           │   └── hijos:\n    │   │       │           │       └── termino  [ent]\n    │   │       │           │           └── hijos:\n    │   │       │           │               └── factor  [ent]\n    │   │       │           │                   └── hijo:\n    │   │       │           │                       └── id y [ent]\n    │   │       │           ├── MAYOR\n    │   │       │           └── expresion  [ent]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [ent]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [ent]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── numero 1 [ent]\n    │   │       ├── entonces:\n    │   │       │   └── imprimir  [cad]\n    │   │       │       └── expresion:\n    │   │       │           └── expresion  [cad]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [cad]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [cad]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── cadena \"A\" [cad]\n    │   │       └── sino:\n    │   │           └── imprimir  [cad]\n    │   │               └── expresion:\n    │   │                   └── expresion  [cad]\n    │   │                       └── hijos:\n    │   │                           └── termino  [cad]\n    │   │                               └── hijos:\n    │   │                                   └── factor  [cad]\n    │   │                                       └── hijo:\n    │   │                                           └── cadena \"B\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"C\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t0\tx\n1\t=\t0\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "C",
+        "fin"
+      ],
+      "observado": [
+        "C",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 0,2",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=0;y=2;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   └── declaracion y [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 0 [ent]\n    ├── asignacion y [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 1 [ent]\n    │   ├── entonces:\n    │   │   └── si \n    │   │       ├── condicion:\n    │   │       │   └── condicion  [bool]\n    │   │       │       └── hijos:\n    │   │       │           ├── expresion  [ent]\n    │   │       │           │   └── hijos:\n    │   │       │           │       └── termino  [ent]\n    │   │       │           │           └── hijos:\n    │   │       │           │               └── factor  [ent]\n    │   │       │           │                   └── hijo:\n    │   │       │           │                       └── id y [ent]\n    │   │       │           ├── MAYOR\n    │   │       │           └── expresion  [ent]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [ent]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [ent]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── numero 1 [ent]\n    │   │       ├── entonces:\n    │   │       │   └── imprimir  [cad]\n    │   │       │       └── expresion:\n    │   │       │           └── expresion  [cad]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [cad]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [cad]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── cadena \"A\" [cad]\n    │   │       └── sino:\n    │   │           └── imprimir  [cad]\n    │   │               └── expresion:\n    │   │                   └── expresion  [cad]\n    │   │                       └── hijos:\n    │   │                           └── termino  [cad]\n    │   │                               └── hijos:\n    │   │                                   └── factor  [cad]\n    │   │                                       └── hijo:\n    │   │                                           └── cadena \"B\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"C\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t0\tx\n1\t=\t2\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "C",
+        "fin"
+      ],
+      "observado": [
+        "C",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 2,0",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=2;y=0;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   └── declaracion y [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── asignacion y [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 0 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 1 [ent]\n    │   ├── entonces:\n    │   │   └── si \n    │   │       ├── condicion:\n    │   │       │   └── condicion  [bool]\n    │   │       │       └── hijos:\n    │   │       │           ├── expresion  [ent]\n    │   │       │           │   └── hijos:\n    │   │       │           │       └── termino  [ent]\n    │   │       │           │           └── hijos:\n    │   │       │           │               └── factor  [ent]\n    │   │       │           │                   └── hijo:\n    │   │       │           │                       └── id y [ent]\n    │   │       │           ├── MAYOR\n    │   │       │           └── expresion  [ent]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [ent]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [ent]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── numero 1 [ent]\n    │   │       ├── entonces:\n    │   │       │   └── imprimir  [cad]\n    │   │       │       └── expresion:\n    │   │       │           └── expresion  [cad]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [cad]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [cad]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── cadena \"A\" [cad]\n    │   │       └── sino:\n    │   │           └── imprimir  [cad]\n    │   │               └── expresion:\n    │   │                   └── expresion  [cad]\n    │   │                       └── hijos:\n    │   │                           └── termino  [cad]\n    │   │                               └── hijos:\n    │   │                                   └── factor  [cad]\n    │   │                                       └── hijo:\n    │   │                                           └── cadena \"B\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"C\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\t=\t0\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "0",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "B",
+        "fin"
+      ],
+      "observado": [
+        "B",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Anidamiento 2,2",
+      "fuente": "programa prueba\ndeclarar\nent x,y;\ninicio\nx=2;y=2;si(x>1) entonces si(y>1) entonces imprimir(\"A\"); sino imprimir(\"B\"); fin sino imprimir(\"C\"); fin imprimir(\"fin\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   ├── declaracion x [ent]\n│   └── declaracion y [ent]\n└── sentencias:\n    ├── asignacion x [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── asignacion y [ent]\n    │   └── expresion:\n    │       └── expresion  [ent]\n    │           └── hijos:\n    │               └── termino  [ent]\n    │                   └── hijos:\n    │                       └── factor  [ent]\n    │                           └── hijo:\n    │                               └── numero 2 [ent]\n    ├── si \n    │   ├── condicion:\n    │   │   └── condicion  [bool]\n    │   │       └── hijos:\n    │   │           ├── expresion  [ent]\n    │   │           │   └── hijos:\n    │   │           │       └── termino  [ent]\n    │   │           │           └── hijos:\n    │   │           │               └── factor  [ent]\n    │   │           │                   └── hijo:\n    │   │           │                       └── id x [ent]\n    │   │           ├── MAYOR\n    │   │           └── expresion  [ent]\n    │   │               └── hijos:\n    │   │                   └── termino  [ent]\n    │   │                       └── hijos:\n    │   │                           └── factor  [ent]\n    │   │                               └── hijo:\n    │   │                                   └── numero 1 [ent]\n    │   ├── entonces:\n    │   │   └── si \n    │   │       ├── condicion:\n    │   │       │   └── condicion  [bool]\n    │   │       │       └── hijos:\n    │   │       │           ├── expresion  [ent]\n    │   │       │           │   └── hijos:\n    │   │       │           │       └── termino  [ent]\n    │   │       │           │           └── hijos:\n    │   │       │           │               └── factor  [ent]\n    │   │       │           │                   └── hijo:\n    │   │       │           │                       └── id y [ent]\n    │   │       │           ├── MAYOR\n    │   │       │           └── expresion  [ent]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [ent]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [ent]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── numero 1 [ent]\n    │   │       ├── entonces:\n    │   │       │   └── imprimir  [cad]\n    │   │       │       └── expresion:\n    │   │       │           └── expresion  [cad]\n    │   │       │               └── hijos:\n    │   │       │                   └── termino  [cad]\n    │   │       │                       └── hijos:\n    │   │       │                           └── factor  [cad]\n    │   │       │                               └── hijo:\n    │   │       │                                   └── cadena \"A\" [cad]\n    │   │       └── sino:\n    │   │           └── imprimir  [cad]\n    │   │               └── expresion:\n    │   │                   └── expresion  [cad]\n    │   │                       └── hijos:\n    │   │                           └── termino  [cad]\n    │   │                               └── hijos:\n    │   │                                   └── factor  [cad]\n    │   │                                       └── hijo:\n    │   │                                           └── cadena \"B\" [cad]\n    │   └── sino:\n    │       └── imprimir  [cad]\n    │           └── expresion:\n    │               └── expresion  [cad]\n    │                   └── hijos:\n    │                       └── termino  [cad]\n    │                           └── hijos:\n    │                               └── factor  [cad]\n    │                                   └── hijo:\n    │                                       └── cadena \"C\" [cad]\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"fin\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\t=\t2\tx\n1\t=\t2\ty\n2\tMAYOR\tx\t1\n3\tJMPF\t[2]\t10\n4\tMAYOR\ty\t1\n5\tJMPF\t[4]\t8\n6\tIMPRIMIR\t\"A\"\t\n7\tJMP\t\t9\n8\tIMPRIMIR\t\"B\"\t\n9\tJMP\t\t11\n10\tIMPRIMIR\t\"C\"\t\n11\tIMPRIMIR\t\"fin\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "x"
+          },
+          {
+            "indice": 1,
+            "op": "=",
+            "arg1": "2",
+            "arg2": "y"
+          },
+          {
+            "indice": 2,
+            "op": "MAYOR",
+            "arg1": "x",
+            "arg2": "1"
+          },
+          {
+            "indice": 3,
+            "op": "JMPF",
+            "arg1": "[2]",
+            "arg2": 10
+          },
+          {
+            "indice": 4,
+            "op": "MAYOR",
+            "arg1": "y",
+            "arg2": "1"
+          },
+          {
+            "indice": 5,
+            "op": "JMPF",
+            "arg1": "[4]",
+            "arg2": 8
+          },
+          {
+            "indice": 6,
+            "op": "IMPRIMIR",
+            "arg1": "\"A\"",
+            "arg2": ""
+          },
+          {
+            "indice": 7,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 9
+          },
+          {
+            "indice": 8,
+            "op": "IMPRIMIR",
+            "arg1": "\"B\"",
+            "arg2": ""
+          },
+          {
+            "indice": 9,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 11
+          },
+          {
+            "indice": 10,
+            "op": "IMPRIMIR",
+            "arg1": "\"C\"",
+            "arg2": ""
+          },
+          {
+            "indice": 11,
+            "op": "IMPRIMIR",
+            "arg1": "\"fin\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "A",
+        "fin"
+      ],
+      "observado": [
+        "A",
+        "fin"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Igualdad de cadenas",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nsi(\"a\"==\"a\") entonces imprimir(\"igual\"); sino imprimir(\"distinto\"); fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n└── sentencias:\n    └── si \n        ├── condicion:\n        │   └── condicion  [bool]\n        │       └── hijos:\n        │           ├── expresion  [cad]\n        │           │   └── hijos:\n        │           │       └── termino  [cad]\n        │           │           └── hijos:\n        │           │               └── factor  [cad]\n        │           │                   └── hijo:\n        │           │                       └── cadena \"a\" [cad]\n        │           ├── IGUAL\n        │           └── expresion  [cad]\n        │               └── hijos:\n        │                   └── termino  [cad]\n        │                       └── hijos:\n        │                           └── factor  [cad]\n        │                               └── hijo:\n        │                                   └── cadena \"a\" [cad]\n        ├── entonces:\n        │   └── imprimir  [cad]\n        │       └── expresion:\n        │           └── expresion  [cad]\n        │               └── hijos:\n        │                   └── termino  [cad]\n        │                       └── hijos:\n        │                           └── factor  [cad]\n        │                               └── hijo:\n        │                                   └── cadena \"igual\" [cad]\n        └── sino:\n            └── imprimir  [cad]\n                └── expresion:\n                    └── expresion  [cad]\n                        └── hijos:\n                            └── termino  [cad]\n                                └── hijos:\n                                    └── factor  [cad]\n                                        └── hijo:\n                                            └── cadena \"distinto\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tIGUAL\t\"a\"\t\"a\"\n1\tJMPF\t[0]\t4\n2\tIMPRIMIR\t\"igual\"\t\n3\tJMP\t\t5\n4\tIMPRIMIR\t\"distinto\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IGUAL",
+            "arg1": "\"a\"",
+            "arg2": "\"a\""
+          },
+          {
+            "indice": 1,
+            "op": "JMPF",
+            "arg1": "[0]",
+            "arg2": 4
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "\"igual\"",
+            "arg2": ""
+          },
+          {
+            "indice": 3,
+            "op": "JMP",
+            "arg1": "",
+            "arg2": 5
+          },
+          {
+            "indice": 4,
+            "op": "IMPRIMIR",
+            "arg1": "\"distinto\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "igual"
+      ],
+      "observado": [
+        "igual"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Inicialización entera",
+      "fuente": "programa prueba\ndeclarar\nent x=7;\ninicio\nimprimir(x);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion x [ent]\n└── sentencias:\n    └── imprimir  [ent]\n        └── expresion:\n            └── expresion  [ent]\n                └── hijos:\n                    └── termino  [ent]\n                        └── hijos:\n                            └── factor  [ent]\n                                └── hijo:\n                                    └── id x [ent]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tIMPRIMIR\tx\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IMPRIMIR",
+            "arg1": "x",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        7
+      ],
+      "observado": "Variable sin valor en los triplos: x",
+      "cumple": false
+    },
+    {
+      "caso": "Inicialización cadena",
+      "fuente": "programa prueba\ndeclarar\ncad texto=\"hola\";\ninicio\nimprimir(texto);\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion texto [cad]\n└── sentencias:\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── id texto [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tIMPRIMIR\ttexto\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IMPRIMIR",
+            "arg1": "texto",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "hola"
+      ],
+      "observado": "Variable sin valor en los triplos: texto",
+      "cumple": false
+    },
+    {
+      "caso": "Inicialización booleana",
+      "fuente": "programa prueba\ndeclarar\nbool activo=verdadero;\ninicio\nsi(activo==verdadero) entonces imprimir(\"si\"); fin\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n│   └── declaracion activo [bool]\n└── sentencias:\n    └── si \n        ├── condicion:\n        │   └── condicion  [bool]\n        │       └── hijos:\n        │           ├── expresion  [bool]\n        │           │   └── hijos:\n        │           │       └── termino  [bool]\n        │           │           └── hijos:\n        │           │               └── factor  [bool]\n        │           │                   └── hijo:\n        │           │                       └── id activo [bool]\n        │           ├── IGUAL\n        │           └── expresion  [bool]\n        │               └── hijos:\n        │                   └── termino  [bool]\n        │                       └── hijos:\n        │                           └── factor  [bool]\n        │                               └── hijo:\n        │                                   └── bool verdadero [bool]\n        ├── entonces:\n        │   └── imprimir  [cad]\n        │       └── expresion:\n        │           └── expresion  [cad]\n        │               └── hijos:\n        │                   └── termino  [cad]\n        │                       └── hijos:\n        │                           └── factor  [cad]\n        │                               └── hijo:\n        │                                   └── cadena \"si\" [cad]\n        └── sino:\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tIGUAL\tactivo\tverdadero\n1\tJMPF\t[0]\t3\n2\tIMPRIMIR\t\"si\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0,
+          1,
+          2
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IGUAL",
+            "arg1": "activo",
+            "arg2": "verdadero"
+          },
+          {
+            "indice": 1,
+            "op": "JMPF",
+            "arg1": "[0]",
+            "arg2": 3
+          },
+          {
+            "indice": 2,
+            "op": "IMPRIMIR",
+            "arg1": "\"si\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "si"
+      ],
+      "observado": "Variable sin valor en los triplos: activo",
+      "cumple": false
+    },
+    {
+      "caso": "Ejemplo unario del PDF",
+      "fuente": "programa prueba\ndeclarar\nent a,b,c;\ninicio\nb=2;c=3;a=b*-c+b*-c;imprimir(a);\nfin",
+      "retorno": 1,
+      "fase": "sintáctico",
+      "errores": [
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 13,
+          "mensaje": "Factor inválido: '-'."
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 15,
+          "mensaje": "falta operador de asignación '='"
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 17,
+          "mensaje": "falta operador de asignación '='"
+        },
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 20,
+          "mensaje": "falta operador de asignación '='"
+        }
+      ],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✗  4 error(es) sintáctico(s):\n\n     • Línea 5, columna 13: Error sintáctico: Factor inválido: '-'.\n     • Línea 5, columna 15: Error sintáctico: falta operador de asignación '='\n     • Línea 5, columna 17: Error sintáctico: falta operador de asignación '='\n     • Línea 5, columna 20: Error sintáctico: falta operador de asignación '='\n\n  No se genera árbol semántico anotado debido a los errores.\n\nError durante el analisis semantico. Proceso detenido.\n",
+      "esperado": [
+        -12
+      ],
+      "cumple": false
+    },
+    {
+      "caso": "Bloqueo léxico",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\n@\nfin",
+      "retorno": 1,
+      "fase": "léxico",
+      "errores": [
+        {
+          "fase": "léxico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Carácter inválido: '@'."
+        }
+      ],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✗  1 error(es) léxico(s):\n\n     • Línea 5, columna 1: Error léxico: Carácter inválido: '@'.\n\n  No se genera árbol semántico anotado debido a los errores.\n\nError durante el analisis semantico. Proceso detenido.\n",
+      "esperado": "rechazo léxico",
+      "cumple": true
+    },
+    {
+      "caso": "Bloqueo sintáctico",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=;\nfin",
+      "retorno": 1,
+      "fase": "sintáctico",
+      "errores": [
+        {
+          "fase": "sintáctico",
+          "linea": 5,
+          "columna": 3,
+          "mensaje": "Factor inválido: ';'."
+        }
+      ],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✗  1 error(es) sintáctico(s):\n\n     • Línea 5, columna 3: Error sintáctico: Factor inválido: ';'.\n\n  No se genera árbol semántico anotado debido a los errores.\n\nError durante el analisis semantico. Proceso detenido.\n",
+      "esperado": "rechazo sintáctico",
+      "cumple": true
+    },
+    {
+      "caso": "Bloqueo semántico",
+      "fuente": "programa prueba\ndeclarar\nent x;\ninicio\nx=\"a\";\nfin",
+      "retorno": 1,
+      "fase": "semántico",
+      "errores": [
+        {
+          "fase": "semántico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'."
+        }
+      ],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✗  1 error(es) semántico(s):\n\n     • Línea 5, columna 1: Error semántico: Incompatibilidad de tipos en asignación a 'x'. No se puede asignar 'cad' a una variable de tipo 'ent'.\n\n  No se genera árbol semántico anotado debido a los errores.\n\nError durante el analisis semantico. Proceso detenido.\n",
+      "esperado": "rechazo semántico",
+      "cumple": true
+    },
+    {
+      "caso": "Salida válida antes de error",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\nimprimir(\"anterior\");\nfin",
+      "retorno": 0,
+      "fase": "semántico",
+      "errores": [],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✓  Sin errores semánticos.\n\n── Árbol Semántico Anotado ──\n\nprograma prueba\n├── declaraciones:\n└── sentencias:\n    └── imprimir  [cad]\n        └── expresion:\n            └── expresion  [cad]\n                └── hijos:\n                    └── termino  [cad]\n                        └── hijos:\n                            └── factor  [cad]\n                                └── hijo:\n                                    └── cadena \"anterior\" [cad]\n\n=======================================================\nGenerando Codigo Intermedio (Triplos Indirectos)...\n=======================================================\n✓ Generación de código intermedio exitosa.\n\n=== TRIPLOS INDIRECTOS ===\nPTR\tOP\tARG1\tARG2\n0\tIMPRIMIR\t\"anterior\"\t\n\n\nProceso de compilacion completo.\n",
+      "intermedio": {
+        "fase": "codigo_intermedio",
+        "tipo": "triplos_indirectos",
+        "indirectos": [
+          0
+        ],
+        "triplos": [
+          {
+            "indice": 0,
+            "op": "IMPRIMIR",
+            "arg1": "\"anterior\"",
+            "arg2": ""
+          }
+        ]
+      },
+      "referencias_validas": true,
+      "esperado": [
+        "anterior"
+      ],
+      "observado": [
+        "anterior"
+      ],
+      "cumple": true
+    },
+    {
+      "caso": "Error después de éxito",
+      "fuente": "programa prueba\ndeclarar\n\ninicio\n@\nfin",
+      "retorno": 1,
+      "fase": "léxico",
+      "errores": [
+        {
+          "fase": "léxico",
+          "linea": 5,
+          "columna": 1,
+          "mensaje": "Carácter inválido: '@'."
+        }
+      ],
+      "consola": "=======================================================\nEjecutando Analizador Léxico, Sintáctico y Semántico...\n=======================================================\n\n  ✗  1 error(es) léxico(s):\n\n     • Línea 5, columna 1: Error léxico: Carácter inválido: '@'.\n\n  No se genera árbol semántico anotado debido a los errores.\n\nError durante el analisis semantico. Proceso detenido.\n",
+      "esperado": "rechazo léxico",
+      "cumple": true
+    },
+    {
+      "caso": "Invalidar intermedio después de fallo",
+      "esperado": "salida anterior eliminada o invalidada",
+      "observado": "salida anterior permanece idéntica",
+      "cumple": false
+    }
+  ]
+}

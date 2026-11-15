@@ -1,0 +1,143 @@
+{
+  "exito": true,
+  "fase": "codigo_intermedio",
+  "tipo": "triplos_indirectos",
+  "convencion_asignacion": "(=, origen, destino)",
+  "indirectos": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "triplos": [
+    {
+      "indice": 0,
+      "op": "=",
+      "arg1": "\"Hola mundo\"",
+      "arg2": "yu"
+    },
+    {
+      "indice": 1,
+      "op": "DIV",
+      "arg1": "8",
+      "arg2": "8"
+    },
+    {
+      "indice": 2,
+      "op": "MAS",
+      "arg1": "7",
+      "arg2": "[1]"
+    },
+    {
+      "indice": 3,
+      "op": "=",
+      "arg1": "[2]",
+      "arg2": "x"
+    },
+    {
+      "indice": 4,
+      "op": "MAS",
+      "arg1": "x",
+      "arg2": "8"
+    },
+    {
+      "indice": 5,
+      "op": "=",
+      "arg1": "[4]",
+      "arg2": "x"
+    },
+    {
+      "indice": 6,
+      "op": "IMPRIMIR",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": 7,
+      "op": "LEER",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": 8,
+      "op": "MUL",
+      "arg1": "x",
+      "arg2": "256"
+    },
+    {
+      "indice": 9,
+      "op": "DIV",
+      "arg1": "[8]",
+      "arg2": "4"
+    },
+    {
+      "indice": 10,
+      "op": "=",
+      "arg1": "[9]",
+      "arg2": "x"
+    },
+    {
+      "indice": 11,
+      "op": "IMPRIMIR",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": 12,
+      "op": "LEER",
+      "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": 13,
+      "op": "IMPRIMIR",
+      "arg1": "yu",
+      "arg2": ""
+    },
+    {
+      "indice": 14,
+      "op": "MAYOR",
+      "arg1": "x",
+      "arg2": "5"
+    },
+    {
+      "indice": 15,
+      "op": "JMPF",
+      "arg1": "[14]",
+      "arg2": 18
+    },
+    {
+      "indice": 16,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es mayor que cinco\"",
+      "arg2": ""
+    },
+    {
+      "indice": 17,
+      "op": "JMP",
+      "arg1": "",
+      "arg2": 19
+    },
+    {
+      "indice": 18,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es menor o igual que cinco\"",
+      "arg2": ""
+    }
+  ]
+}
