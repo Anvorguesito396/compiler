@@ -1,0 +1,377 @@
+  1 | ; =========================================================================
+  2 | ; Código objeto generado automáticamente - Arquitectura 8086 (16 bits)
+  3 | ; Compatible con MASM / TASM / EMU8086 (.MODEL SMALL, DOS INT 21h)
+  4 | ; =========================================================================
+  5 | .MODEL SMALL
+  6 | .STACK 100h
+  7 | 
+  8 | .DATA
+  9 |     ; Variables del programa
+ 10 |     var_yu DB 128 DUP(0)
+ 11 |     var_x DW 0
+ 12 |     var_y DW 0
+ 13 |     var_z DW 0
+ 14 |     var_t DW 0
+ 15 |     ; Temporales de triplos
+ 16 |     tmp_5 DW 0
+ 17 |     tmp_6 DW 0
+ 18 |     tmp_11 DW 0
+ 19 |     tmp_14 DW 0
+ 20 |     tmp_15 DW 0
+ 21 |     tmp_16 DW 0
+ 22 |     tmp_17 DW 0
+ 23 |     tmp_19 DW 0
+ 24 |     tmp_24 DW 0
+ 25 |     ; Literales de cadena (ASCIIZ)
+ 26 |     str_0 DB 'Hola mundo', 0
+ 27 |     str_1 DB 'Es mayor que 5', 0
+ 28 |     str_2 DB 'no es mayor que 5', 0
+ 29 |     ; Datos auxiliares de rutinas runtime
+ 30 |     _rt_msg_div0 DB 'Error en tiempo de ejecucion: division entre cero', 0
+ 31 |     _rt_inbuf DB 127, 0, 128 DUP(0)
+ 32 | 
+ 33 | .CODE
+ 34 | MAIN PROC
+ 35 |     MOV AX, @DATA
+ 36 |     MOV DS, AX
+ 37 |     MOV ES, AX
+ 38 | 
+ 39 |     ; [0] yu = "Hola mundo"
+ 40 |     LEA SI, str_0
+ 41 |     LEA DI, var_yu
+ 42 |     CALL _RT_COPY_STR
+ 43 |     ; [1] x = 36
+ 44 |     MOV AX, 36
+ 45 |     MOV var_x, AX
+ 46 |     ; [2] x = 44
+ 47 |     MOV AX, 44
+ 48 |     MOV var_x, AX
+ 49 |     ; [3] imprimir x
+ 50 |     MOV AX, var_x
+ 51 |     CALL _RT_PRINT_INT
+ 52 |     CALL _RT_PRINT_NL
+ 53 |     ; [4] leer x
+ 54 |     CALL _RT_READ_INT
+ 55 |     MOV var_x, AX
+ 56 |     ; [5] [5] = x * 256
+ 57 |     MOV AX, var_x
+ 58 |     MOV BX, 256
+ 59 |     IMUL BX
+ 60 |     MOV tmp_5, AX
+ 61 |     ; [6] [6] = [5] / 4
+ 62 |     MOV AX, tmp_5
+ 63 |     CWD
+ 64 |     MOV BX, 4
+ 65 |     IDIV BX
+ 66 |     MOV tmp_6, AX
+ 67 |     ; [7] x = [6]
+ 68 |     MOV AX, tmp_6
+ 69 |     MOV var_x, AX
+ 70 |     ; [8] imprimir x
+ 71 |     MOV AX, var_x
+ 72 |     CALL _RT_PRINT_INT
+ 73 |     CALL _RT_PRINT_NL
+ 74 |     ; [9] leer yu
+ 75 |     LEA DI, var_yu
+ 76 |     CALL _RT_READ_STR
+ 77 |     ; [10] imprimir yu
+ 78 |     LEA SI, var_yu
+ 79 |     CALL _RT_PRINT_STR
+ 80 |     CALL _RT_PRINT_NL
+ 81 |     ; [11] [11] = y + z
+ 82 |     MOV AX, var_y
+ 83 |     ADD AX, var_z
+ 84 |     MOV tmp_11, AX
+ 85 |     ; [12] x = [11]
+ 86 |     MOV AX, tmp_11
+ 87 |     MOV var_x, AX
+ 88 |     ; [13] t = x
+ 89 |     MOV AX, var_x
+ 90 |     MOV var_t, AX
+ 91 |     ; [14] [14] = 4 * t
+ 92 |     MOV AX, 4
+ 93 |     MOV BX, var_t
+ 94 |     IMUL BX
+ 95 |     MOV tmp_14, AX
+ 96 |     ; [15] [15] = 5 / t
+ 97 |     MOV AX, 5
+ 98 |     CWD
+ 99 |     MOV BX, var_t
+100 |     CMP BX, 0
+101 |     JNE _DIV_OK_15
+102 |     CALL _RT_ERR_DIV0
+103 | _DIV_OK_15:
+104 |     IDIV BX
+105 |     MOV tmp_15, AX
+106 |     ; [16] [16] = [14] - [15]
+107 |     MOV AX, tmp_14
+108 |     SUB AX, tmp_15
+109 |     MOV tmp_16, AX
+110 |     ; [17] [17] = [16] + t
+111 |     MOV AX, tmp_16
+112 |     ADD AX, var_t
+113 |     MOV tmp_17, AX
+114 |     ; [18] z = [17]
+115 |     MOV AX, tmp_17
+116 |     MOV var_z, AX
+117 |     ; [19] [19] = x > 5
+118 |     MOV AX, var_x
+119 |     MOV BX, 5
+120 |     CMP AX, BX
+121 |     MOV AX, 1
+122 |     JG _CMP_T_19
+123 |     XOR AX, AX
+124 | _CMP_T_19:
+125 |     MOV tmp_19, AX
+126 |     ; [20] ifFalse [19] goto L23
+127 |     MOV AX, tmp_19
+128 |     CMP AX, 0
+129 |     JNE _NO_JMPF_20
+130 |     JMP L23
+131 | _NO_JMPF_20:
+132 |     ; [21] imprimir "Es mayor que 5"
+133 |     LEA SI, str_1
+134 |     CALL _RT_PRINT_STR
+135 |     CALL _RT_PRINT_NL
+136 |     ; [22] goto L24
+137 |     JMP L24
+138 | L23:
+139 |     ; [23] imprimir "no es mayor que 5"
+140 |     LEA SI, str_2
+141 |     CALL _RT_PRINT_STR
+142 |     CALL _RT_PRINT_NL
+143 | L24:
+144 |     ; [24] [24] = x < 5
+145 |     MOV AX, var_x
+146 |     MOV BX, 5
+147 |     CMP AX, BX
+148 |     MOV AX, 1
+149 |     JL _CMP_T_24
+150 |     XOR AX, AX
+151 | _CMP_T_24:
+152 |     MOV tmp_24, AX
+153 |     ; [25] ifFalse [24] goto L27
+154 |     MOV AX, tmp_24
+155 |     CMP AX, 0
+156 |     JNE _NO_JMPF_25
+157 |     JMP L27
+158 | _NO_JMPF_25:
+159 |     ; [26] imprimir "Es mayor que 5"
+160 |     LEA SI, str_1
+161 |     CALL _RT_PRINT_STR
+162 |     CALL _RT_PRINT_NL
+163 | L27:
+164 |     ; Fin del programa (DOS INT 21h / AH=4Ch)
+165 |     MOV AX, 4C00h
+166 |     INT 21h
+167 | MAIN ENDP
+168 | 
+169 | ; =========================================================================
+170 | ; Rutinas auxiliares de tiempo de ejecución (8086 puro + DOS INT 21h)
+171 | ; =========================================================================
+172 | _RT_PRINT_NL PROC
+173 |     PUSH AX
+174 |     PUSH DX
+175 |     MOV AH, 02h
+176 |     MOV DL, 0Dh
+177 |     INT 21h
+178 |     MOV AH, 02h
+179 |     MOV DL, 0Ah
+180 |     INT 21h
+181 |     POP DX
+182 |     POP AX
+183 |     RET
+184 | _RT_PRINT_NL ENDP
+185 | 
+186 | _RT_PRINT_STR PROC
+187 |     PUSH AX
+188 |     PUSH DX
+189 |     PUSH SI
+190 | _RT_PSTR_LOOP:
+191 |     MOV DL, [SI]
+192 |     CMP DL, 0
+193 |     JE _RT_PSTR_END
+194 |     MOV AH, 02h
+195 |     INT 21h
+196 |     INC SI
+197 |     JMP _RT_PSTR_LOOP
+198 | _RT_PSTR_END:
+199 |     POP SI
+200 |     POP DX
+201 |     POP AX
+202 |     RET
+203 | _RT_PRINT_STR ENDP
+204 | 
+205 | _RT_PRINT_INT PROC
+206 |     PUSH AX
+207 |     PUSH BX
+208 |     PUSH CX
+209 |     PUSH DX
+210 |     CMP AX, 0
+211 |     JGE _RT_PINT_POS
+212 |     PUSH AX
+213 |     MOV AH, 02h
+214 |     MOV DL, '-'
+215 |     INT 21h
+216 |     POP AX
+217 |     NEG AX
+218 | _RT_PINT_POS:
+219 |     MOV BX, 10
+220 |     XOR CX, CX
+221 | _RT_PINT_DIV:
+222 |     XOR DX, DX
+223 |     DIV BX
+224 |     ADD DL, '0'
+225 |     PUSH DX
+226 |     INC CX
+227 |     CMP AX, 0
+228 |     JNE _RT_PINT_DIV
+229 | _RT_PINT_OUT:
+230 |     POP DX
+231 |     MOV AH, 02h
+232 |     INT 21h
+233 |     LOOP _RT_PINT_OUT
+234 |     POP DX
+235 |     POP CX
+236 |     POP BX
+237 |     POP AX
+238 |     RET
+239 | _RT_PRINT_INT ENDP
+240 | 
+241 | _RT_COPY_STR PROC
+242 |     PUSH AX
+243 |     PUSH CX
+244 |     PUSH SI
+245 |     PUSH DI
+246 |     MOV CX, 127
+247 | _RT_CSTR_LOOP:
+248 |     MOV AL, [SI]
+249 |     MOV [DI], AL
+250 |     CMP AL, 0
+251 |     JE _RT_CSTR_END
+252 |     INC SI
+253 |     INC DI
+254 |     LOOP _RT_CSTR_LOOP
+255 |     MOV BYTE PTR [DI], 0
+256 | _RT_CSTR_END:
+257 |     POP DI
+258 |     POP SI
+259 |     POP CX
+260 |     POP AX
+261 |     RET
+262 | _RT_COPY_STR ENDP
+263 | 
+264 | _RT_READ_STR PROC
+265 |     PUSH AX
+266 |     PUSH CX
+267 |     PUSH DX
+268 |     PUSH SI
+269 |     PUSH DI
+270 |     MOV BYTE PTR _rt_inbuf, 127
+271 |     MOV BYTE PTR _rt_inbuf+1, 0
+272 |     LEA DX, _rt_inbuf
+273 |     MOV AH, 0Ah
+274 |     INT 21h
+275 |     CALL _RT_PRINT_NL
+276 |     XOR CX, CX
+277 |     MOV CL, _rt_inbuf+1
+278 |     LEA SI, _rt_inbuf+2
+279 |     CMP CX, 0
+280 |     JE _RT_RSTR_TERM
+281 | _RT_RSTR_COPY:
+282 |     MOV AL, [SI]
+283 |     MOV [DI], AL
+284 |     INC SI
+285 |     INC DI
+286 |     LOOP _RT_RSTR_COPY
+287 | _RT_RSTR_TERM:
+288 |     MOV BYTE PTR [DI], 0
+289 |     POP DI
+290 |     POP SI
+291 |     POP DX
+292 |     POP CX
+293 |     POP AX
+294 |     RET
+295 | _RT_READ_STR ENDP
+296 | 
+297 | _RT_READ_INT PROC
+298 |     PUSH BX
+299 |     PUSH CX
+300 |     PUSH DX
+301 |     PUSH SI
+302 |     MOV BYTE PTR _rt_inbuf, 127
+303 |     MOV BYTE PTR _rt_inbuf+1, 0
+304 |     LEA DX, _rt_inbuf
+305 |     MOV AH, 0Ah
+306 |     INT 21h
+307 |     CALL _RT_PRINT_NL
+308 |     XOR CX, CX
+309 |     MOV CL, _rt_inbuf+1
+310 |     LEA SI, _rt_inbuf+2
+311 |     XOR AX, AX
+312 |     XOR BX, BX
+313 | _RT_RINT_SKIP:
+314 |     CMP CX, 0
+315 |     JE _RT_RINT_DONE
+316 |     MOV DL, [SI]
+317 |     CMP DL, ' '
+318 |     JE _RT_RINT_ADV
+319 |     CMP DL, 09h
+320 |     JNE _RT_RINT_SIGN
+321 | _RT_RINT_ADV:
+322 |     INC SI
+323 |     DEC CX
+324 |     JMP _RT_RINT_SKIP
+325 | _RT_RINT_SIGN:
+326 |     CMP DL, '-'
+327 |     JNE _RT_RINT_PLUS
+328 |     MOV BL, 1
+329 |     INC SI
+330 |     DEC CX
+331 |     JMP _RT_RINT_LOOP
+332 | _RT_RINT_PLUS:
+333 |     CMP DL, '+'
+334 |     JNE _RT_RINT_LOOP
+335 |     INC SI
+336 |     DEC CX
+337 | _RT_RINT_LOOP:
+338 |     CMP CX, 0
+339 |     JE _RT_RINT_APPLY
+340 |     MOV DL, [SI]
+341 |     CMP DL, '0'
+342 |     JB _RT_RINT_APPLY
+343 |     CMP DL, '9'
+344 |     JA _RT_RINT_APPLY
+345 |     PUSH BX
+346 |     MOV BX, 10
+347 |     PUSH DX
+348 |     MUL BX
+349 |     POP DX
+350 |     SUB DL, '0'
+351 |     XOR DH, DH
+352 |     ADD AX, DX
+353 |     POP BX
+354 |     INC SI
+355 |     DEC CX
+356 |     JMP _RT_RINT_LOOP
+357 | _RT_RINT_APPLY:
+358 |     CMP BL, 0
+359 |     JE _RT_RINT_DONE
+360 |     NEG AX
+361 | _RT_RINT_DONE:
+362 |     POP SI
+363 |     POP DX
+364 |     POP CX
+365 |     POP BX
+366 |     RET
+367 | _RT_READ_INT ENDP
+368 | 
+369 | _RT_ERR_DIV0 PROC
+370 |     LEA SI, _rt_msg_div0
+371 |     CALL _RT_PRINT_STR
+372 |     CALL _RT_PRINT_NL
+373 |     MOV AX, 4C01h
+374 |     INT 21h
+375 | _RT_ERR_DIV0 ENDP
+376 | 
+377 | END MAIN

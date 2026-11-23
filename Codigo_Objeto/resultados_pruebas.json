@@ -1,0 +1,726 @@
+{
+  "total": 144,
+  "aprobadas": 144,
+  "pruebas": [
+    {
+      "caso": "JSON actual optimizador/output/triplos_optimizados.json (sin --simbolos)",
+      "cumple": true,
+      "detalle": "obtenido={'codigo_salida': 1, 'lineas': ['44', '192', 'Hola desde 8086', 'Error en tiempo de ejecucion: division entre cero'], 'pasos': 907}"
+    },
+    {
+      "caso": "Aritmetica basica [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['19', '11', '60', '3']} asm={'codigo_salida': 0, 'lineas': ['19', '11', '60', '3']}"
+    },
+    {
+      "caso": "Aritmetica basica [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['19', '11', '60', '3']} asm={'codigo_salida': 0, 'lineas': ['19', '11', '60', '3']}"
+    },
+    {
+      "caso": "Enteros negativos y menos unario [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-12', '45']} asm={'codigo_salida': 0, 'lineas': ['-12', '45']}"
+    },
+    {
+      "caso": "Enteros negativos y menos unario [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-12', '45']} asm={'codigo_salida': 0, 'lineas': ['-12', '45']}"
+    },
+    {
+      "caso": "Extremo 16 bits -32768 y 32767 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-32768', '32767']} asm={'codigo_salida': 0, 'lineas': ['-32768', '32767']}"
+    },
+    {
+      "caso": "Extremo 16 bits -32768 y 32767 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-32768', '32767']} asm={'codigo_salida': 0, 'lineas': ['-32768', '32767']}"
+    },
+    {
+      "caso": "Cero y suma identidad [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '0']} asm={'codigo_salida': 0, 'lineas': ['0', '0']}"
+    },
+    {
+      "caso": "Cero y suma identidad [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '0']} asm={'codigo_salida': 0, 'lineas': ['0', '0']}"
+    },
+    {
+      "caso": "Division por cero literal [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 1, 'lineas': ['antes', 'Error en tiempo de ejecucion: division entre cero']} asm={'codigo_salida': 1, 'lineas': ['antes', 'Error en tiempo de ejecucion: division entre cero']}"
+    },
+    {
+      "caso": "Division por cero literal [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 1, 'lineas': ['antes', 'Error en tiempo de ejecucion: division entre cero']} asm={'codigo_salida': 1, 'lineas': ['antes', 'Error en tiempo de ejecucion: division entre cero']}"
+    },
+    {
+      "caso": "Division por cero variable [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 1, 'lineas': ['Error en tiempo de ejecucion: division entre cero']} asm={'codigo_salida': 1, 'lineas': ['Error en tiempo de ejecucion: division entre cero']}"
+    },
+    {
+      "caso": "Division por cero variable [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 1, 'lineas': ['Error en tiempo de ejecucion: division entre cero']} asm={'codigo_salida': 1, 'lineas': ['Error en tiempo de ejecucion: division entre cero']}"
+    },
+    {
+      "caso": "Cadenas especiales ($ comilla vacia) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Precio $100', '', \"a'b\"]} asm={'codigo_salida': 0, 'lineas': ['Precio $100', '', \"a'b\"]}"
+    },
+    {
+      "caso": "Cadenas especiales ($ comilla vacia) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Precio $100', '', \"a'b\"]} asm={'codigo_salida': 0, 'lineas': ['Precio $100', '', \"a'b\"]}"
+    },
+    {
+      "caso": "Copia por valor de cadenas [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['uno', 'dos']} asm={'codigo_salida': 0, 'lineas': ['uno', 'dos']}"
+    },
+    {
+      "caso": "Copia por valor de cadenas [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['uno', 'dos']} asm={'codigo_salida': 0, 'lineas': ['uno', 'dos']}"
+    },
+    {
+      "caso": "Igualdad de cadenas (si/no) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['igual']} asm={'codigo_salida': 0, 'lineas': ['igual']}"
+    },
+    {
+      "caso": "Igualdad de cadenas (si/no) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['igual']} asm={'codigo_salida': 0, 'lineas': ['igual']}"
+    },
+    {
+      "caso": "Igualdad de cadenas distinta [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['distinta']} asm={'codigo_salida': 0, 'lineas': ['distinta']}"
+    },
+    {
+      "caso": "Igualdad de cadenas distinta [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['distinta']} asm={'codigo_salida': 0, 'lineas': ['distinta']}"
+    },
+    {
+      "caso": "Booleanos lectura impresion igualdad [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['verdadero', 'falso', 'SI']} asm={'codigo_salida': 0, 'lineas': ['verdadero', 'falso', 'SI']}"
+    },
+    {
+      "caso": "Booleanos lectura impresion igualdad [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['verdadero', 'falso', 'SI']} asm={'codigo_salida': 0, 'lineas': ['verdadero', 'falso', 'SI']}"
+    },
+    {
+      "caso": "Booleanos lectura falso [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['falso']} asm={'codigo_salida': 0, 'lineas': ['falso']}"
+    },
+    {
+      "caso": "Booleanos lectura falso [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['falso']} asm={'codigo_salida': 0, 'lineas': ['falso']}"
+    },
+    {
+      "caso": "Colision con registros y mnemonicos 8086 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '30']} asm={'codigo_salida': 0, 'lineas': ['5', '30']}"
+    },
+    {
+      "caso": "Colision con registros y mnemonicos 8086 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '30']} asm={'codigo_salida': 0, 'lineas': ['5', '30']}"
+    },
+    {
+      "caso": "Bloque SI grande (>127 bytes ASM) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['neg', '-5']} asm={'codigo_salida': 0, 'lineas': ['neg', '-5']}"
+    },
+    {
+      "caso": "Bloque SI grande (>127 bytes ASM) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['neg', '-5']} asm={'codigo_salida': 0, 'lineas': ['neg', '-5']}"
+    },
+    {
+      "caso": "Bloque SI grande rama verdadera [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '7', '11', '16', '22', '29', '37', '46', '56', '67', '79', '92', '106', '121', '137', '154', '172', '191', '211', '232', '254', '277', '301', '301']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '7', '11', '16', '22', '29', '37', '46', '56', '67', '79', '92', '106', '121', '137', '154', '172', '191', '211', '232', '254', '277', '301', '301']}"
+    },
+    {
+      "caso": "Bloque SI grande rama verdadera [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '7', '11', '16', '22', '29', '37', '46', '56', '67', '79', '92', '106', '121', '137', '154', '172', '191', '211', '232', '254', '277', '301', '301']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '7', '11', '16', '22', '29', '37', '46', '56', '67', '79', '92', '106', '121', '137', '154', '172', '191', '211', '232', '254', '277', '301', '301']}"
+    },
+    {
+      "caso": "progfte1.txt (Ana, 3, verdadero) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '3', 'verdadero', '81', '37', '5', 'Compra menor a cien', 'Hay un importe pendiente', 'Hola Ana', 'Cantidad valida', '76', 'verdadero', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '3', 'verdadero', '81', '37', '5', 'Compra menor a cien', 'Hay un importe pendiente', 'Hola Ana', 'Cantidad valida', '76', 'verdadero', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "progfte1.txt (Ana, 3, verdadero) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '3', 'verdadero', '81', '37', '5', 'Compra menor a cien', 'Hay un importe pendiente', 'Hola Ana', 'Cantidad valida', '76', 'verdadero', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '3', 'verdadero', '81', '37', '5', 'Compra menor a cien', 'Hay un importe pendiente', 'Hola Ana', 'Cantidad valida', '76', 'verdadero', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "progfte1.txt (Luis, 10, falso) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Luis', '10', 'falso', '221', '107', '5', 'Hay un importe pendiente', 'Gracias por tu visita', 'Cliente no registrado', '221', 'falso', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Luis', '10', 'falso', '221', '107', '5', 'Hay un importe pendiente', 'Gracias por tu visita', 'Cliente no registrado', '221', 'falso', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "progfte1.txt (Luis, 10, falso) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Luis', '10', 'falso', '221', '107', '5', 'Hay un importe pendiente', 'Gracias por tu visita', 'Cliente no registrado', '221', 'falso', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Luis', '10', 'falso', '221', '107', '5', 'Hay un importe pendiente', 'Gracias por tu visita', 'Cliente no registrado', '221', 'falso', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "progfte1.txt (Ana, 0, verdadero) [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '0', 'verdadero', '21', '7', '5', 'Compra menor a cien', 'No hay importe por pagar', 'Hola Ana', 'La cantidad debe ser mayor que cero', '0', 'falso', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '0', 'verdadero', '21', '7', '5', 'Compra menor a cien', 'No hay importe por pagar', 'Hola Ana', 'La cantidad debe ser mayor que cero', '0', 'falso', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "progfte1.txt (Ana, 0, verdadero) [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '0', 'verdadero', '21', '7', '5', 'Compra menor a cien', 'No hay importe por pagar', 'Hola Ana', 'La cantidad debe ser mayor que cero', '0', 'falso', '1', 'verdadero', 'falso']} asm={'codigo_salida': 0, 'lineas': ['Hola mundo', 'Escribe tu nombre', 'Escribe la cantidad de productos', 'Indica si eres cliente', 'Ana', '0', 'verdadero', '21', '7', '5', 'Compra menor a cien', 'No hay importe por pagar', 'Hola Ana', 'La cantidad debe ser mayor que cero', '0', 'falso', '1', 'verdadero', 'falso']}"
+    },
+    {
+      "caso": "Aleatorio 0 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '-1', '3', '2', '-1']} asm={'codigo_salida': 0, 'lineas': ['4', '-1', '3', '2', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 0 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '-1', '3', '2', '-1']} asm={'codigo_salida': 0, 'lineas': ['4', '-1', '3', '2', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 1 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '-1', '-1', '1', '-2']} asm={'codigo_salida': 0, 'lineas': ['5', '-1', '-1', '1', '-2']}"
+    },
+    {
+      "caso": "Aleatorio 1 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '-1', '-1', '1', '-2']} asm={'codigo_salida': 0, 'lineas': ['5', '-1', '-1', '1', '-2']}"
+    },
+    {
+      "caso": "Aleatorio 2 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '0', '8']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '0', '8']}"
+    },
+    {
+      "caso": "Aleatorio 2 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '0', '8']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '0', '8']}"
+    },
+    {
+      "caso": "Aleatorio 3 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '4', '0', '0', '-1']} asm={'codigo_salida': 0, 'lineas': ['0', '4', '0', '0', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 3 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '4', '0', '0', '-1']} asm={'codigo_salida': 0, 'lineas': ['0', '4', '0', '0', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 4 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '3', '-1', '3', '2']} asm={'codigo_salida': 0, 'lineas': ['5', '3', '-1', '3', '2']}"
+    },
+    {
+      "caso": "Aleatorio 4 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '3', '-1', '3', '2']} asm={'codigo_salida': 0, 'lineas': ['5', '3', '-1', '3', '2']}"
+    },
+    {
+      "caso": "Aleatorio 5 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '-6', '-6', '-6', '-4']} asm={'codigo_salida': 0, 'lineas': ['-2', '-6', '-6', '-6', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 5 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '-6', '-6', '-6', '-4']} asm={'codigo_salida': 0, 'lineas': ['-2', '-6', '-6', '-6', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 6 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '4', '0', '-8', '-4']} asm={'codigo_salida': 0, 'lineas': ['4', '4', '0', '-8', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 6 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '4', '0', '-8', '-4']} asm={'codigo_salida': 0, 'lineas': ['4', '4', '0', '-8', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 7 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-1', '-1', '6', '6']} asm={'codigo_salida': 0, 'lineas': ['-4', '-1', '-1', '6', '6']}"
+    },
+    {
+      "caso": "Aleatorio 7 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-1', '-1', '6', '6']} asm={'codigo_salida': 0, 'lineas': ['-4', '-1', '-1', '6', '6']}"
+    },
+    {
+      "caso": "Aleatorio 8 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '4', '4', '-6', '-1']} asm={'codigo_salida': 0, 'lineas': ['-2', '4', '4', '-6', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 8 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '4', '4', '-6', '-1']} asm={'codigo_salida': 0, 'lineas': ['-2', '4', '4', '-6', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 9 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '0', '-4', '-16', '2']} asm={'codigo_salida': 0, 'lineas': ['-3', '0', '-4', '-16', '2']}"
+    },
+    {
+      "caso": "Aleatorio 9 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '0', '-4', '-16', '2']} asm={'codigo_salida': 0, 'lineas': ['-3', '0', '-4', '-16', '2']}"
+    },
+    {
+      "caso": "Aleatorio 10 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '-3', '1']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '-3', '1']}"
+    },
+    {
+      "caso": "Aleatorio 10 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '-3', '1']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '0', '-3', '1']}"
+    },
+    {
+      "caso": "Aleatorio 11 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '3', '-1', '3', '6']} asm={'codigo_salida': 0, 'lineas': ['-1', '3', '-1', '3', '6']}"
+    },
+    {
+      "caso": "Aleatorio 11 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '3', '-1', '3', '6']} asm={'codigo_salida': 0, 'lineas': ['-1', '3', '-1', '3', '6']}"
+    },
+    {
+      "caso": "Aleatorio 12 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '-5', '-3', '4', '-5']} asm={'codigo_salida': 0, 'lineas': ['-1', '-5', '-3', '4', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 12 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '-5', '-3', '4', '-5']} asm={'codigo_salida': 0, 'lineas': ['-1', '-5', '-3', '4', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 13 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '9', '-3', '1', '-3']} asm={'codigo_salida': 0, 'lineas': ['-1', '9', '-3', '1', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 13 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '9', '-3', '1', '-3']} asm={'codigo_salida': 0, 'lineas': ['-1', '9', '-3', '1', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 14 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '1', '4', '2']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '1', '4', '2']}"
+    },
+    {
+      "caso": "Aleatorio 14 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '1', '4', '2']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '1', '4', '2']}"
+    },
+    {
+      "caso": "Aleatorio 15 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '6', '0', '3', '6']} asm={'codigo_salida': 0, 'lineas': ['-3', '6', '0', '3', '6']}"
+    },
+    {
+      "caso": "Aleatorio 15 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '6', '0', '3', '6']} asm={'codigo_salida': 0, 'lineas': ['-3', '6', '0', '3', '6']}"
+    },
+    {
+      "caso": "Aleatorio 16 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '8', '2', '10', '-6']} asm={'codigo_salida': 0, 'lineas': ['4', '8', '2', '10', '-6']}"
+    },
+    {
+      "caso": "Aleatorio 16 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '8', '2', '10', '-6']} asm={'codigo_salida': 0, 'lineas': ['4', '8', '2', '10', '-6']}"
+    },
+    {
+      "caso": "Aleatorio 17 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-4', '-3', '-7', '0']} asm={'codigo_salida': 0, 'lineas': ['-4', '-4', '-3', '-7', '0']}"
+    },
+    {
+      "caso": "Aleatorio 17 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-4', '-3', '-7', '0']} asm={'codigo_salida': 0, 'lineas': ['-4', '-4', '-3', '-7', '0']}"
+    },
+    {
+      "caso": "Aleatorio 18 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '-24', '-24', '5', '1']} asm={'codigo_salida': 0, 'lineas': ['2', '-24', '-24', '5', '1']}"
+    },
+    {
+      "caso": "Aleatorio 18 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '-24', '-24', '5', '1']} asm={'codigo_salida': 0, 'lineas': ['2', '-24', '-24', '5', '1']}"
+    },
+    {
+      "caso": "Aleatorio 19 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '1', '1', '1', '4']} asm={'codigo_salida': 0, 'lineas': ['-2', '1', '1', '1', '4']}"
+    },
+    {
+      "caso": "Aleatorio 19 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '1', '1', '1', '4']} asm={'codigo_salida': 0, 'lineas': ['-2', '1', '1', '1', '4']}"
+    },
+    {
+      "caso": "Aleatorio 20 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '0', '3', '1', '1']} asm={'codigo_salida': 0, 'lineas': ['5', '0', '3', '1', '1']}"
+    },
+    {
+      "caso": "Aleatorio 20 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['5', '0', '3', '1', '1']} asm={'codigo_salida': 0, 'lineas': ['5', '0', '3', '1', '1']}"
+    },
+    {
+      "caso": "Aleatorio 21 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-1', '3', '-1', '2']} asm={'codigo_salida': 0, 'lineas': ['-4', '-1', '3', '-1', '2']}"
+    },
+    {
+      "caso": "Aleatorio 21 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-4', '-1', '3', '-1', '2']} asm={'codigo_salida': 0, 'lineas': ['-4', '-1', '3', '-1', '2']}"
+    },
+    {
+      "caso": "Aleatorio 22 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '-1', '-1', '1', '4']} asm={'codigo_salida': 0, 'lineas': ['3', '-1', '-1', '1', '4']}"
+    },
+    {
+      "caso": "Aleatorio 22 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '-1', '-1', '1', '4']} asm={'codigo_salida': 0, 'lineas': ['3', '-1', '-1', '1', '4']}"
+    },
+    {
+      "caso": "Aleatorio 23 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['7', '6', '0', '5', '-5']} asm={'codigo_salida': 0, 'lineas': ['7', '6', '0', '5', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 23 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['7', '6', '0', '5', '-5']} asm={'codigo_salida': 0, 'lineas': ['7', '6', '0', '5', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 24 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '1', '7', '0', '2']} asm={'codigo_salida': 0, 'lineas': ['3', '1', '7', '0', '2']}"
+    },
+    {
+      "caso": "Aleatorio 24 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '1', '7', '0', '2']} asm={'codigo_salida': 0, 'lineas': ['3', '1', '7', '0', '2']}"
+    },
+    {
+      "caso": "Aleatorio 25 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '-1', '-4', '-1', '5']} asm={'codigo_salida': 0, 'lineas': ['-1', '-1', '-4', '-1', '5']}"
+    },
+    {
+      "caso": "Aleatorio 25 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '-1', '-4', '-1', '5']} asm={'codigo_salida': 0, 'lineas': ['-1', '-1', '-4', '-1', '5']}"
+    },
+    {
+      "caso": "Aleatorio 26 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '1', '4', '-2', '0']} asm={'codigo_salida': 0, 'lineas': ['1', '1', '4', '-2', '0']}"
+    },
+    {
+      "caso": "Aleatorio 26 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '1', '4', '-2', '0']} asm={'codigo_salida': 0, 'lineas': ['1', '1', '4', '-2', '0']}"
+    },
+    {
+      "caso": "Aleatorio 27 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-2', '-3', '2', '-2']} asm={'codigo_salida': 0, 'lineas': ['0', '-2', '-3', '2', '-2']}"
+    },
+    {
+      "caso": "Aleatorio 27 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-2', '-3', '2', '-2']} asm={'codigo_salida': 0, 'lineas': ['0', '-2', '-3', '2', '-2']}"
+    },
+    {
+      "caso": "Aleatorio 28 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '0', '0', '-2', '0']} asm={'codigo_salida': 0, 'lineas': ['-2', '0', '0', '-2', '0']}"
+    },
+    {
+      "caso": "Aleatorio 28 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-2', '0', '0', '-2', '0']} asm={'codigo_salida': 0, 'lineas': ['-2', '0', '0', '-2', '0']}"
+    },
+    {
+      "caso": "Aleatorio 29 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-2', '0', '7', '-3']} asm={'codigo_salida': 0, 'lineas': ['0', '-2', '0', '7', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 29 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-2', '0', '7', '-3']} asm={'codigo_salida': 0, 'lineas': ['0', '-2', '0', '7', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 30 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '12', '6', '12', '-5']} asm={'codigo_salida': 0, 'lineas': ['1', '12', '6', '12', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 30 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '12', '6', '12', '-5']} asm={'codigo_salida': 0, 'lineas': ['1', '12', '6', '12', '-5']}"
+    },
+    {
+      "caso": "Aleatorio 31 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '9', '9', '5', '3']} asm={'codigo_salida': 0, 'lineas': ['-1', '9', '9', '5', '3']}"
+    },
+    {
+      "caso": "Aleatorio 31 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '9', '9', '5', '3']} asm={'codigo_salida': 0, 'lineas': ['-1', '9', '9', '5', '3']}"
+    },
+    {
+      "caso": "Aleatorio 32 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '5', '5', '5', '0']} asm={'codigo_salida': 0, 'lineas': ['1', '5', '5', '5', '0']}"
+    },
+    {
+      "caso": "Aleatorio 32 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '5', '5', '5', '0']} asm={'codigo_salida': 0, 'lineas': ['1', '5', '5', '5', '0']}"
+    },
+    {
+      "caso": "Aleatorio 33 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['9', '-1', '-1', '-6', '-1']} asm={'codigo_salida': 0, 'lineas': ['9', '-1', '-1', '-6', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 33 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['9', '-1', '-1', '-6', '-1']} asm={'codigo_salida': 0, 'lineas': ['9', '-1', '-1', '-6', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 34 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '-4', '4', '1', '-4']} asm={'codigo_salida': 0, 'lineas': ['1', '-4', '4', '1', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 34 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '-4', '4', '1', '-4']} asm={'codigo_salida': 0, 'lineas': ['1', '-4', '4', '1', '-4']}"
+    },
+    {
+      "caso": "Aleatorio 35 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '-4', '2', '4', '8']} asm={'codigo_salida': 0, 'lineas': ['1', '-4', '2', '4', '8']}"
+    },
+    {
+      "caso": "Aleatorio 35 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '-4', '2', '4', '8']} asm={'codigo_salida': 0, 'lineas': ['1', '-4', '2', '4', '8']}"
+    },
+    {
+      "caso": "Aleatorio 36 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['7', '-9', '4', '-3', '-9']} asm={'codigo_salida': 0, 'lineas': ['7', '-9', '4', '-3', '-9']}"
+    },
+    {
+      "caso": "Aleatorio 36 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['7', '-9', '4', '-3', '-9']} asm={'codigo_salida': 0, 'lineas': ['7', '-9', '4', '-3', '-9']}"
+    },
+    {
+      "caso": "Aleatorio 37 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-9', '6', '6', '-2', '21']} asm={'codigo_salida': 0, 'lineas': ['-9', '6', '6', '-2', '21']}"
+    },
+    {
+      "caso": "Aleatorio 37 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-9', '6', '6', '-2', '21']} asm={'codigo_salida': 0, 'lineas': ['-9', '6', '6', '-2', '21']}"
+    },
+    {
+      "caso": "Aleatorio 38 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['6', '3', '6', '6', '12']} asm={'codigo_salida': 0, 'lineas': ['6', '3', '6', '6', '12']}"
+    },
+    {
+      "caso": "Aleatorio 38 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['6', '3', '6', '6', '12']} asm={'codigo_salida': 0, 'lineas': ['6', '3', '6', '6', '12']}"
+    },
+    {
+      "caso": "Aleatorio 39 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '2', '2', '6', '-3']} asm={'codigo_salida': 0, 'lineas': ['0', '2', '2', '6', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 39 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '2', '2', '6', '-3']} asm={'codigo_salida': 0, 'lineas': ['0', '2', '2', '6', '-3']}"
+    },
+    {
+      "caso": "Aleatorio 40 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '0', '-1', '-5', '6']} asm={'codigo_salida': 0, 'lineas': ['4', '0', '-1', '-5', '6']}"
+    },
+    {
+      "caso": "Aleatorio 40 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '0', '-1', '-5', '6']} asm={'codigo_salida': 0, 'lineas': ['4', '0', '-1', '-5', '6']}"
+    },
+    {
+      "caso": "Aleatorio 41 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '3', '-5', '1', '3']} asm={'codigo_salida': 0, 'lineas': ['1', '3', '-5', '1', '3']}"
+    },
+    {
+      "caso": "Aleatorio 41 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['1', '3', '-5', '1', '3']} asm={'codigo_salida': 0, 'lineas': ['1', '3', '-5', '1', '3']}"
+    },
+    {
+      "caso": "Aleatorio 42 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '1', '5', '5']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '1', '5', '5']}"
+    },
+    {
+      "caso": "Aleatorio 42 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['2', '4', '1', '5', '5']} asm={'codigo_salida': 0, 'lineas': ['2', '4', '1', '5', '5']}"
+    },
+    {
+      "caso": "Aleatorio 43 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '3', '1', '4', '8']} asm={'codigo_salida': 0, 'lineas': ['-3', '3', '1', '4', '8']}"
+    },
+    {
+      "caso": "Aleatorio 43 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-3', '3', '1', '4', '8']} asm={'codigo_salida': 0, 'lineas': ['-3', '3', '1', '4', '8']}"
+    },
+    {
+      "caso": "Aleatorio 44 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '10', '6', '-5', '2']} asm={'codigo_salida': 0, 'lineas': ['3', '10', '6', '-5', '2']}"
+    },
+    {
+      "caso": "Aleatorio 44 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['3', '10', '6', '-5', '2']} asm={'codigo_salida': 0, 'lineas': ['3', '10', '6', '-5', '2']}"
+    },
+    {
+      "caso": "Aleatorio 45 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['6', '-18', '-1', '-10', '-9']} asm={'codigo_salida': 0, 'lineas': ['6', '-18', '-1', '-10', '-9']}"
+    },
+    {
+      "caso": "Aleatorio 45 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['6', '-18', '-1', '-10', '-9']} asm={'codigo_salida': 0, 'lineas': ['6', '-18', '-1', '-10', '-9']}"
+    },
+    {
+      "caso": "Aleatorio 46 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '5', '7', '9', '-1']} asm={'codigo_salida': 0, 'lineas': ['-1', '5', '7', '9', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 46 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '5', '7', '9', '-1']} asm={'codigo_salida': 0, 'lineas': ['-1', '5', '7', '9', '-1']}"
+    },
+    {
+      "caso": "Aleatorio 47 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '3', '6', '2']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '3', '6', '2']}"
+    },
+    {
+      "caso": "Aleatorio 47 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['-1', '0', '3', '6', '2']} asm={'codigo_salida': 0, 'lineas': ['-1', '0', '3', '6', '2']}"
+    },
+    {
+      "caso": "Aleatorio 48 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '1', '2', '-6', '0']} asm={'codigo_salida': 0, 'lineas': ['4', '1', '2', '-6', '0']}"
+    },
+    {
+      "caso": "Aleatorio 48 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['4', '1', '2', '-6', '0']} asm={'codigo_salida': 0, 'lineas': ['4', '1', '2', '-6', '0']}"
+    },
+    {
+      "caso": "Aleatorio 49 [con_simbolos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-4', '0', '5', '-6']} asm={'codigo_salida': 0, 'lineas': ['0', '-4', '0', '5', '-6']}"
+    },
+    {
+      "caso": "Aleatorio 49 [solo_triplos]",
+      "cumple": true,
+      "detalle": "ref={'codigo_salida': 0, 'lineas': ['0', '-4', '0', '5', '-6']} asm={'codigo_salida': 0, 'lineas': ['0', '-4', '0', '5', '-6']}"
+    },
+    {
+      "caso": "Rechazo entrada inválida: exito=false",
+      "cumple": true,
+      "detalle": "Rechazada correctamente"
+    },
+    {
+      "caso": "Rechazo entrada inválida: indirectos rotos",
+      "cumple": true,
+      "detalle": "Rechazada correctamente"
+    },
+    {
+      "caso": "Rechazo entrada inválida: entero fuera de 16 bits",
+      "cumple": true,
+      "detalle": "Rechazada correctamente"
+    },
+    {
+      "caso": "Rechazo entrada inválida: salto fuera de rango",
+      "cumple": true,
+      "detalle": "Rechazada correctamente"
+    },
+    {
+      "caso": "Rechazo entrada inválida: conflicto de tipos",
+      "cumple": true,
+      "detalle": "Rechazada correctamente"
+    },
+    {
+      "caso": "Pipeline completo CompilarObjeto.py con progfte1.txt",
+      "cumple": true,
+      "detalle": "rc=0 exit=0"
+    },
+    {
+      "caso": "Invalidación en error semántico (progfte2.txt)",
+      "cumple": true,
+      "detalle": "rc=1 rep={'exito': False, 'error': 'No hay código objeto válido de esta compilación.'}"
+    }
+  ]
+}
