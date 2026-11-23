@@ -13,79 +13,184 @@
     8,
     9,
     10,
-    11
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
   ],
   "triplos": [
     {
       "indice": 0,
-      "op": "IMPRIMIR",
-      "arg1": "16",
-      "arg2": ""
+      "op": "=",
+      "arg1": "\"Hola mundo\"",
+      "arg2": "yu"
     },
     {
       "indice": 1,
+      "op": "=",
+      "arg1": "36",
+      "arg2": "x"
+    },
+    {
+      "indice": 2,
+      "op": "=",
+      "arg1": "44",
+      "arg2": "x"
+    },
+    {
+      "indice": 3,
+      "op": "IMPRIMIR",
+      "arg1": "x",
+      "arg2": ""
+    },
+    {
+      "indice": 4,
       "op": "LEER",
       "arg1": "x",
       "arg2": ""
     },
     {
-      "indice": 2,
+      "indice": 5,
       "op": "MUL",
       "arg1": "x",
       "arg2": "256"
     },
     {
-      "indice": 3,
+      "indice": 6,
       "op": "DIV",
-      "arg1": "[2]",
+      "arg1": "[5]",
       "arg2": "4"
     },
     {
-      "indice": 4,
+      "indice": 7,
+      "op": "=",
+      "arg1": "[6]",
+      "arg2": "x"
+    },
+    {
+      "indice": 8,
       "op": "IMPRIMIR",
-      "arg1": "[3]",
+      "arg1": "x",
       "arg2": ""
     },
     {
-      "indice": 5,
+      "indice": 9,
       "op": "LEER",
       "arg1": "yu",
       "arg2": ""
     },
     {
-      "indice": 6,
+      "indice": 10,
       "op": "IMPRIMIR",
       "arg1": "yu",
       "arg2": ""
     },
     {
-      "indice": 7,
+      "indice": 11,
+      "op": "MAS",
+      "arg1": "y",
+      "arg2": "z"
+    },
+    {
+      "indice": 12,
+      "op": "=",
+      "arg1": "[11]",
+      "arg2": "x"
+    },
+    {
+      "indice": 13,
+      "op": "=",
+      "arg1": "x",
+      "arg2": "t"
+    },
+    {
+      "indice": 14,
+      "op": "MUL",
+      "arg1": "4",
+      "arg2": "t"
+    },
+    {
+      "indice": 15,
+      "op": "DIV",
+      "arg1": "5",
+      "arg2": "t"
+    },
+    {
+      "indice": 16,
+      "op": "MENOS",
+      "arg1": "[14]",
+      "arg2": "[15]"
+    },
+    {
+      "indice": 17,
+      "op": "MAS",
+      "arg1": "[16]",
+      "arg2": "t"
+    },
+    {
+      "indice": 18,
+      "op": "=",
+      "arg1": "[17]",
+      "arg2": "z"
+    },
+    {
+      "indice": 19,
       "op": "MAYOR",
-      "arg1": "[3]",
+      "arg1": "x",
       "arg2": "5"
     },
     {
-      "indice": 8,
+      "indice": 20,
       "op": "JMPF",
-      "arg1": "[7]",
-      "arg2": 11
+      "arg1": "[19]",
+      "arg2": 23
     },
     {
-      "indice": 9,
+      "indice": 21,
       "op": "IMPRIMIR",
-      "arg1": "\"Es mayor que cinco\"",
+      "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     },
     {
-      "indice": 10,
+      "indice": 22,
       "op": "JMP",
       "arg1": "",
-      "arg2": 12
+      "arg2": 24
     },
     {
-      "indice": 11,
+      "indice": 23,
       "op": "IMPRIMIR",
-      "arg1": "\"Es menor o igual que cinco\"",
+      "arg1": "\"no es mayor que 5\"",
+      "arg2": ""
+    },
+    {
+      "indice": 24,
+      "op": "MENOR",
+      "arg1": "x",
+      "arg2": "5"
+    },
+    {
+      "indice": 25,
+      "op": "JMPF",
+      "arg1": "[24]",
+      "arg2": 27
+    },
+    {
+      "indice": 26,
+      "op": "IMPRIMIR",
+      "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     }
   ]

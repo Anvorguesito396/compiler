@@ -1,15 +1,31 @@
-    imprimir 16
-    leer x
-    _t8 = x * 256
-    _t9 = _t8 / 4
-    imprimir _t9
-    leer yu
-    imprimir yu
-    _t14 = _t9 > 5
-    ifFalse _t14 goto L11
-    imprimir "Es mayor que cinco"
-    goto L12
-L11:
-    imprimir "Es menor o igual que cinco"
-L12:
-    fin
+ 1 |     yu = "Hola mundo"
+ 2 |     x = 36
+ 3 |     x = 44
+ 4 |     imprimir x
+ 5 |     leer x
+ 6 |     t8 = x * 256
+ 7 |     t9 = t8 / 4
+ 8 |     x = t9
+ 9 |     imprimir x
+10 |     leer yu
+11 |     imprimir yu
+12 |     t14 = y + z
+13 |     x = t14
+14 |     t = x
+15 |     t19 = 4 * t
+16 |     t21 = 5 / t
+17 |     t22 = t19 - t21
+18 |     t24 = t22 + t
+19 |     z = t24
+20 |     t26 = x > 5
+21 |     ifFalse t26 goto L23
+22 |     imprimir "Es mayor que 5"
+23 |     goto L24
+24 | L23:
+25 |     imprimir "no es mayor que 5"
+26 | L24:
+27 |     t31 = x < 5
+28 |     ifFalse t31 goto L27
+29 |     imprimir "Es mayor que 5"
+30 | L27:
+31 |     fin

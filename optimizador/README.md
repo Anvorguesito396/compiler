@@ -19,8 +19,10 @@ La ejecución independiente del optimizador lee `codigo3D/output_v2/triplos_indi
 
 En `optimizador/output`:
 
-- `codigo_optimizado.txt`: código de tres direcciones con temporales y etiquetas.
-- `triplos_optimizados.json`: triplos con referencias y destinos recalculados.
+- `codigo_optimizado.txt`: código de tres direcciones numerado, con temporales `tN` y etiquetas.
+- `codigo_optimizado.json`: código optimizado en líneas numeradas y total de líneas.
+- `triplos_optimizados.txt`: tabla de triplos alineada, con referencias entre paréntesis y fila `FIN`.
+- `triplos_optimizados.json`: triplos con referencias y destinos recalculados, en formato apto para reoptimizar.
 - `optimizacion.json`: instrucciones internas, cambios por pasada y cantidades antes/después.
 
 La generación original continúa en `codigo3D/output_v2`, permitiendo comparar. Una compilación fallida invalida los productos optimizados de esa ejecución antes de terminar. Los códigos de salida son 0 al completar y distintos de 0 ante errores.
@@ -33,6 +35,7 @@ La generación original continúa en `codigo3D/output_v2`, permitiendo comparar.
 | Identidades algebraicas, páginas 3 y 17 | Simplifica x+0, 0+x, x-0, x*1, 1*x y x/1. |
 | Reducción por fuerza, páginas 4 y 18 | Sustituye 2*x y x*2 por x+x. Es opcional mediante `--sin-reduccion-fuerza`. No se promete una mejora de tiempo en una CPU concreta. |
 | Números de valor y subexpresiones comunes, páginas 2, 3 y 11 | Identifica valores por definición y reutiliza cálculos disponibles sin cambios en los operandos. Funciona dentro y entre bloques cuando la información coincide en todas las rutas. No genera una imagen del DAG. |
+| Equivalencia u = v (conmutatividad) | Para `+`, `*` y `==` se normaliza el orden de los operandos: `x=y+z; t=z+y;` reutiliza el primer cálculo y `t` queda como copia de `x`. No se aplica a `-` ni a `/`. |
 | Propagación de copias, página 13 | Sustituye usos por un representante del mismo valor; las asignaciones y LEER producen nuevas definiciones. |
 | Variables vivas y código muerto, páginas 13 y 24 | Analiza hacia atrás, une necesidades de sucesores y elimina definiciones no utilizadas únicamente cuando no pueden ocultar errores. |
 | Código inalcanzable, páginas 15 y 16 | Simplifica condiciones constantes y elimina instrucciones sin una ruta desde la entrada. |

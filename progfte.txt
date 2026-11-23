@@ -2,7 +2,8 @@ programa Ejemplo2
 declarar
     ent x, javier;
     cad yu="Hola mundo";
-    bool a, b;
+    bool a;
+    ent y,z,c,t,b;
 inicio
     x=8*5-4;
     x=x+8;
@@ -12,6 +13,9 @@ inicio
     imprimir(x);
     leer(yu);
     imprimir(yu);
+    x=y+z;
+    t=z+y;
+    z=4*(y+z)-5/(z+y)+(y+z);
     si (x>5) entonces
         imprimir("Es mayor que 5");
     sino

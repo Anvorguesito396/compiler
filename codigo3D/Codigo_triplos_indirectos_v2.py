@@ -79,30 +79,90 @@ class GeneradorTriplosIndirectosV2(GeneradorBase):
         self.procesar_sentencias(ast['sentencias'])
         return True
 
+    def procesar_sentencias(self, sentencias):
+        for sentencia in sentencias:
+            tipo = sentencia.get('tipo')
+            if tipo == 'asignacion':
+                valor = self.procesar_expresion(sentencia.get('expresion'))
+                self.agregar_triplo('=', valor, sentencia.get('variable'))
+            elif tipo == 'leer':
+                self.agregar_triplo('LEER', sentencia.get('variable'), '')
+            elif tipo == 'imprimir':
+                valor = self.procesar_expresion(sentencia.get('expresion'))
+                self.agregar_triplo('IMPRIMIR', valor, '')
+            elif tipo == 'si':
+                condicion = self.procesar_expresion(sentencia.get('condicion'))
+                salto_falso = self.agregar_triplo('JMPF', condicion, '?')
+                self.procesar_sentencias(sentencia.get('entonces', []))
+                sino = sentencia.get('sino', [])
+                if sino:
+                    salto_fin = self.agregar_triplo('JMP', '', '?')
+                    self.triplos[salto_falso] = ('JMPF', condicion, len(self.triplos))
+                    self.procesar_sentencias(sino)
+                    self.triplos[salto_fin] = ('JMP', '', len(self.triplos))
+                else:
+                    self.triplos[salto_falso] = ('JMPF', condicion, len(self.triplos))
+
     def procesar_expresion(self, nodo):
+        if not isinstance(nodo, dict):
+            return str(nodo)
+        tipo = nodo.get('tipo')
         if isinstance(nodo, dict) and nodo.get('tipo') == 'unario':
             valor = self.procesar_expresion(nodo['hijo'])
             indice = self.agregar_triplo('NEG', valor, '')
             return f'[{indice}]'
-        return super().procesar_expresion(nodo)
+        if tipo in ('numero', 'cadena', 'bool'):
+            return str(nodo.get('valor'))
+        if tipo == 'id':
+            return str(nodo.get('nombre'))
+        if tipo == 'factor':
+            return self.procesar_expresion(nodo.get('hijo'))
+        if tipo in ('expresion', 'termino', 'condicion'):
+            hijos = nodo.get('hijos', [])
+            if not hijos:
+                return ''
+            resultado = self.procesar_expresion(hijos[0])
+            for i in range(1, len(hijos), 2):
+                derecho = self.procesar_expresion(hijos[i + 1])
+                indice = self.agregar_triplo(hijos[i], resultado, derecho)
+                resultado = f'[{indice}]'
+            return resultado
+        return ''
 
     def codigo_tres_direcciones(self):
         simbolos = dict(MAS='+', MENOS='-', MUL='*', DIV='/',
                         MAYOR='>', MENOR='<', IGUAL='==')
         destinos = {b for op, a, b in self.triplos if op in ('JMP', 'JMPF')}
         lineas = []
+        reservados = set()
+        for op, a, b in self.triplos:
+            valores = [b, a] if op == '=' else [a] if op == 'LEER' else [a, b]
+            reservados.update(valor for valor in valores
+                              if isinstance(valor, str) and valor.isalnum() and valor[0].isalpha())
+        temporales = {}
+        for i, (op, a, b) in enumerate(self.triplos):
+            if op in simbolos or op == 'NEG':
+                base = f't{i}'
+                nombre = base
+                sufijo = 1
+                while nombre in reservados:
+                    nombre = f'{base}x{sufijo}'
+                    sufijo += 1
+                temporales[i] = nombre
+                reservados.add(nombre)
 
         def operando(arg):
-            # _t no colisiona con identificadores del lenguaje (no admiten _).
-            return '_t' + arg[1:-1] if isinstance(arg, str) and arg.startswith('[') else str(arg)
+            if isinstance(arg, str) and arg.startswith('['):
+                return temporales[int(arg[1:-1])]
+            return str(arg)
 
         for i, (op, a, b) in enumerate(self.triplos):
             if i in destinos:
                 lineas.append(f'L{i}:')
             if op in simbolos:
-                texto = f'_t{i} = {operando(a)} {simbolos[op]} {operando(b)}'
+                texto = f'{temporales[i]} = {operando(a)} {simbolos[op]} {operando(b)}'
             elif op == 'NEG':
-                texto = f'_t{i} = -{operando(a)}'
+                texto = f'{temporales[i]} = -{operando(a)}'
             elif op == '=':
                 texto = f'{b} = {operando(a)}'
             elif op == 'JMPF':

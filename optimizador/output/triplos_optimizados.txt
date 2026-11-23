@@ -1,0 +1,30 @@
+instrucción    op        arg1           arg2           
+-------------------------------------------------------
+(0)            =         yu             "Hola mundo"   
+(1)            =         x              36             
+(2)            =         x              44             
+(3)            IMPRIMIR  x                             
+(4)            LEER      x                             
+(5)            MUL       x              256            
+(6)            DIV       (5)            4              
+(7)            =         x              (6)            
+(8)            IMPRIMIR  x                             
+(9)            LEER      yu                            
+(10)           IMPRIMIR  yu                            
+(11)           MAS       y              z              
+(12)           =         x              (11)           
+(13)           =         t              x              
+(14)           MUL       4              t              
+(15)           DIV       5              t              
+(16)           MENOS     (14)           (15)           
+(17)           MAS       (16)           t              
+(18)           =         z              (17)           
+(19)           MAYOR     x              5              
+(20)           JMPF      (19)           (23)           
+(21)           IMPRIMIR  "Es mayor que 5"               
+(22)           JMP                      (24)           
+(23)           IMPRIMIR  "no es mayor que 5"               
+(24)           MENOR     x              5              
+(25)           JMPF      (24)           (27)           
+(26)           IMPRIMIR  "Es mayor que 5"               
+(27)           FIN                                     

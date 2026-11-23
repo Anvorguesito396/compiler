@@ -23,7 +23,19 @@
     18,
     19,
     20,
-    21
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
   ],
   "triplos": [
     {
@@ -106,54 +118,126 @@
     },
     {
       "indice": "(13)",
+      "op": "MAS",
+      "arg1": "y",
+      "arg2": "z"
+    },
+    {
+      "indice": "(14)",
+      "op": "=",
+      "arg1": "x",
+      "arg2": "(13)"
+    },
+    {
+      "indice": "(15)",
+      "op": "MAS",
+      "arg1": "z",
+      "arg2": "y"
+    },
+    {
+      "indice": "(16)",
+      "op": "=",
+      "arg1": "t",
+      "arg2": "(15)"
+    },
+    {
+      "indice": "(17)",
+      "op": "MAS",
+      "arg1": "y",
+      "arg2": "z"
+    },
+    {
+      "indice": "(18)",
+      "op": "MUL",
+      "arg1": "4",
+      "arg2": "(17)"
+    },
+    {
+      "indice": "(19)",
+      "op": "MAS",
+      "arg1": "z",
+      "arg2": "y"
+    },
+    {
+      "indice": "(20)",
+      "op": "DIV",
+      "arg1": "5",
+      "arg2": "(19)"
+    },
+    {
+      "indice": "(21)",
+      "op": "MENOS",
+      "arg1": "(18)",
+      "arg2": "(20)"
+    },
+    {
+      "indice": "(22)",
+      "op": "MAS",
+      "arg1": "y",
+      "arg2": "z"
+    },
+    {
+      "indice": "(23)",
+      "op": "MAS",
+      "arg1": "(21)",
+      "arg2": "(22)"
+    },
+    {
+      "indice": "(24)",
+      "op": "=",
+      "arg1": "z",
+      "arg2": "(23)"
+    },
+    {
+      "indice": "(25)",
       "op": "MAYOR",
       "arg1": "x",
       "arg2": "5"
     },
     {
-      "indice": "(14)",
+      "indice": "(26)",
       "op": "JMPF",
-      "arg1": "(13)",
-      "arg2": "(17)"
+      "arg1": "(25)",
+      "arg2": "(29)"
     },
     {
-      "indice": "(15)",
+      "indice": "(27)",
       "op": "IMPRIMIR",
       "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     },
     {
-      "indice": "(16)",
+      "indice": "(28)",
       "op": "JMP",
       "arg1": "",
-      "arg2": "(18)"
+      "arg2": "(30)"
     },
     {
-      "indice": "(17)",
+      "indice": "(29)",
       "op": "IMPRIMIR",
       "arg1": "\"no es mayor que 5\"",
       "arg2": ""
     },
     {
-      "indice": "(18)",
+      "indice": "(30)",
       "op": "MENOR",
       "arg1": "x",
       "arg2": "5"
     },
     {
-      "indice": "(19)",
+      "indice": "(31)",
       "op": "JMPF",
-      "arg1": "(18)",
-      "arg2": "(21)"
+      "arg1": "(30)",
+      "arg2": "(33)"
     },
     {
-      "indice": "(20)",
+      "indice": "(32)",
       "op": "IMPRIMIR",
       "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     },
     {
-      "indice": "(21)",
+      "indice": "(33)",
       "op": "FIN",
       "arg1": "",
       "arg2": ""

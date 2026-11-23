@@ -70,6 +70,7 @@ def main():
                                    antes=len(original['triplos']),despues=len(exportado['triplos']),
                                    eventos_originales=antes,eventos_optimizados=despues))
     casos=[
+        ('Referencias y asignación V2','ent x;','x=8*5-4;imprimir(x);',(),[('imprimir',36)]),
         ('Constantes','ent x;','x=7+8/8;x=x+8;imprimir(x);',(),[('imprimir',16)]),
         ('Copias con redefinición','ent x=2,y;','y=x;x=3;imprimir(y);imprimir(x);',(),None),
         ('Expresiones disponibles','ent x,a,b;','leer(x);a=x+3;b=x+3;imprimir(a);imprimir(b);',(4,),None),
@@ -86,6 +87,10 @@ def main():
         ('Copias encadenadas','ent x,y,z;','leer(x);y=x;z=y;x=9;y=8;imprimir(z);',(7,),None),
         ('Igualdad booleana','bool x=verdadero;','si(x==verdadero) entonces imprimir("si"); sino imprimir("no"); fin',(),None),
         ('Temporal congelado','ent x=2;','x=x+(x*3);imprimir(x);',(),[('imprimir',8)]),
+        ('Suma conmutativa u=v','ent x,t,y,z;','leer(y);leer(z);x=y+z;t=z+y;imprimir(x);imprimir(t);',(3,4),None),
+        ('Multiplicación conmutativa u=v','ent x,t,y,z;','leer(y);leer(z);x=y*z;t=z*y;imprimir(x);imprimir(t);',(3,4),None),
+        ('Resta no conmutativa','ent x,t,y,z;','leer(y);leer(z);x=y-z;t=z-y;imprimir(x);imprimir(t);',(3,4),None),
+        ('Conmutativa sin valor','ent x,t,y,z;','x=y+z;t=z+y;imprimir(\"fin\");',(),None),
     ]
     for nombre,d,c,e,esperado in casos: caso(nombre,programa(d,c),e,esperado)
     for x in (-3,0,2,9):

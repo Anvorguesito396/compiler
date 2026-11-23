@@ -36,6 +36,10 @@
       {
         "linea": 3,
         "columna": 5
+      },
+      {
+        "linea": 6,
+        "columna": 5
       }
     ]
   },
@@ -48,43 +52,47 @@
         "columna": 9
       },
       {
-        "linea": 7,
-        "columna": 5
-      },
-      {
         "linea": 8,
         "columna": 5
-      },
-      {
-        "linea": 8,
-        "columna": 7
       },
       {
         "linea": 9,
-        "columna": 14
-      },
-      {
-        "linea": 10,
-        "columna": 10
-      },
-      {
-        "linea": 11,
         "columna": 5
       },
       {
-        "linea": 11,
+        "linea": 9,
         "columna": 7
       },
       {
-        "linea": 12,
+        "linea": 10,
         "columna": 14
       },
       {
-        "linea": 15,
+        "linea": 11,
+        "columna": 10
+      },
+      {
+        "linea": 12,
+        "columna": 5
+      },
+      {
+        "linea": 12,
+        "columna": 7
+      },
+      {
+        "linea": 13,
+        "columna": 14
+      },
+      {
+        "linea": 16,
+        "columna": 5
+      },
+      {
+        "linea": 19,
         "columna": 9
       },
       {
-        "linea": 20,
+        "linea": 24,
         "columna": 9
       }
     ]
@@ -98,8 +106,20 @@
         "columna": 10
       },
       {
-        "linea": 5,
-        "columna": 11
+        "linea": 6,
+        "columna": 10
+      },
+      {
+        "linea": 6,
+        "columna": 12
+      },
+      {
+        "linea": 6,
+        "columna": 14
+      },
+      {
+        "linea": 6,
+        "columna": 16
       }
     ]
   },
@@ -127,50 +147,66 @@
       },
       {
         "linea": 5,
-        "columna": 14
+        "columna": 11
       },
       {
-        "linea": 7,
-        "columna": 12
+        "linea": 6,
+        "columna": 18
       },
       {
         "linea": 8,
-        "columna": 10
-      },
-      {
-        "linea": 9,
-        "columna": 16
-      },
-      {
-        "linea": 10,
         "columna": 12
       },
       {
-        "linea": 11,
-        "columna": 14
+        "linea": 9,
+        "columna": 10
       },
       {
-        "linea": 12,
+        "linea": 10,
         "columna": 16
       },
       {
+        "linea": 11,
+        "columna": 12
+      },
+      {
+        "linea": 12,
+        "columna": 14
+      },
+      {
         "linea": 13,
-        "columna": 13
+        "columna": 16
       },
       {
         "linea": 14,
+        "columna": 13
+      },
+      {
+        "linea": 15,
         "columna": 17
       },
       {
         "linea": 16,
-        "columna": 35
+        "columna": 10
+      },
+      {
+        "linea": 17,
+        "columna": 10
       },
       {
         "linea": 18,
+        "columna": 28
+      },
+      {
+        "linea": 20,
+        "columna": 35
+      },
+      {
+        "linea": 22,
         "columna": 38
       },
       {
-        "linea": 21,
+        "linea": 25,
         "columna": 35
       }
     ]
@@ -194,11 +230,11 @@
         "columna": 9
       },
       {
-        "linea": 13,
+        "linea": 14,
         "columna": 10
       },
       {
-        "linea": 14,
+        "linea": 15,
         "columna": 14
       }
     ]
@@ -212,15 +248,27 @@
         "columna": 11
       },
       {
-        "linea": 7,
-        "columna": 6
-      },
-      {
         "linea": 8,
         "columna": 6
       },
       {
-        "linea": 11,
+        "linea": 9,
+        "columna": 6
+      },
+      {
+        "linea": 12,
+        "columna": 6
+      },
+      {
+        "linea": 16,
+        "columna": 6
+      },
+      {
+        "linea": 17,
+        "columna": 6
+      },
+      {
+        "linea": 18,
         "columna": 6
       }
     ]
@@ -257,11 +305,99 @@
   },
   {
     "tipo": "ID",
+    "lexema": "y",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 9
+      },
+      {
+        "linea": 16,
+        "columna": 7
+      },
+      {
+        "linea": 17,
+        "columna": 9
+      },
+      {
+        "linea": 18,
+        "columna": 10
+      },
+      {
+        "linea": 18,
+        "columna": 20
+      },
+      {
+        "linea": 18,
+        "columna": 24
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "z",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 11
+      },
+      {
+        "linea": 16,
+        "columna": 9
+      },
+      {
+        "linea": 17,
+        "columna": 7
+      },
+      {
+        "linea": 18,
+        "columna": 5
+      },
+      {
+        "linea": 18,
+        "columna": 12
+      },
+      {
+        "linea": 18,
+        "columna": 18
+      },
+      {
+        "linea": 18,
+        "columna": 26
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "c",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 13
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
+    "lexema": "t",
+    "ocurrencias": [
+      {
+        "linea": 6,
+        "columna": 15
+      },
+      {
+        "linea": 17,
+        "columna": 5
+      }
+    ]
+  },
+  {
+    "tipo": "ID",
     "lexema": "b",
     "ocurrencias": [
       {
-        "linea": 5,
-        "columna": 13
+        "linea": 6,
+        "columna": 17
       }
     ]
   },
@@ -270,7 +406,7 @@
     "lexema": "inicio",
     "ocurrencias": [
       {
-        "linea": 6,
+        "linea": 7,
         "columna": 1
       }
     ]
@@ -280,11 +416,11 @@
     "lexema": "8",
     "ocurrencias": [
       {
-        "linea": 7,
+        "linea": 8,
         "columna": 7
       },
       {
-        "linea": 8,
+        "linea": 9,
         "columna": 9
       }
     ]
@@ -294,11 +430,15 @@
     "lexema": "*",
     "ocurrencias": [
       {
-        "linea": 7,
+        "linea": 8,
         "columna": 8
       },
       {
-        "linea": 11,
+        "linea": 12,
+        "columna": 8
+      },
+      {
+        "linea": 18,
         "columna": 8
       }
     ]
@@ -308,15 +448,19 @@
     "lexema": "5",
     "ocurrencias": [
       {
-        "linea": 7,
+        "linea": 8,
         "columna": 9
       },
       {
-        "linea": 15,
+        "linea": 18,
+        "columna": 15
+      },
+      {
+        "linea": 19,
         "columna": 11
       },
       {
-        "linea": 20,
+        "linea": 24,
         "columna": 11
       }
     ]
@@ -326,8 +470,12 @@
     "lexema": "-",
     "ocurrencias": [
       {
-        "linea": 7,
+        "linea": 8,
         "columna": 10
+      },
+      {
+        "linea": 18,
+        "columna": 14
       }
     ]
   },
@@ -336,12 +484,16 @@
     "lexema": "4",
     "ocurrencias": [
       {
-        "linea": 7,
+        "linea": 8,
         "columna": 11
       },
       {
-        "linea": 11,
+        "linea": 12,
         "columna": 13
+      },
+      {
+        "linea": 18,
+        "columna": 7
       }
     ]
   },
@@ -350,8 +502,32 @@
     "lexema": "+",
     "ocurrencias": [
       {
-        "linea": 8,
+        "linea": 9,
         "columna": 8
+      },
+      {
+        "linea": 16,
+        "columna": 8
+      },
+      {
+        "linea": 17,
+        "columna": 8
+      },
+      {
+        "linea": 18,
+        "columna": 11
+      },
+      {
+        "linea": 18,
+        "columna": 19
+      },
+      {
+        "linea": 18,
+        "columna": 22
+      },
+      {
+        "linea": 18,
+        "columna": 25
       }
     ]
   },
@@ -360,27 +536,27 @@
     "lexema": "imprimir",
     "ocurrencias": [
       {
-        "linea": 9,
+        "linea": 10,
         "columna": 5
       },
       {
-        "linea": 12,
+        "linea": 13,
         "columna": 5
       },
       {
-        "linea": 14,
+        "linea": 15,
         "columna": 5
       },
       {
-        "linea": 16,
+        "linea": 20,
         "columna": 9
       },
       {
-        "linea": 18,
+        "linea": 22,
         "columna": 9
       },
       {
-        "linea": 21,
+        "linea": 25,
         "columna": 9
       }
     ]
@@ -390,43 +566,55 @@
     "lexema": "(",
     "ocurrencias": [
       {
-        "linea": 9,
-        "columna": 13
-      },
-      {
         "linea": 10,
-        "columna": 9
+        "columna": 13
       },
       {
-        "linea": 12,
-        "columna": 13
+        "linea": 11,
+        "columna": 9
       },
       {
         "linea": 13,
-        "columna": 9
-      },
-      {
-        "linea": 14,
         "columna": 13
       },
       {
-        "linea": 15,
-        "columna": 8
+        "linea": 14,
+        "columna": 9
       },
       {
-        "linea": 16,
-        "columna": 17
+        "linea": 15,
+        "columna": 13
+      },
+      {
+        "linea": 18,
+        "columna": 9
       },
       {
         "linea": 18,
         "columna": 17
       },
       {
-        "linea": 20,
+        "linea": 18,
+        "columna": 23
+      },
+      {
+        "linea": 19,
         "columna": 8
       },
       {
-        "linea": 21,
+        "linea": 20,
+        "columna": 17
+      },
+      {
+        "linea": 22,
+        "columna": 17
+      },
+      {
+        "linea": 24,
+        "columna": 8
+      },
+      {
+        "linea": 25,
         "columna": 17
       }
     ]
@@ -436,43 +624,55 @@
     "lexema": ")",
     "ocurrencias": [
       {
-        "linea": 9,
+        "linea": 10,
         "columna": 15
       },
       {
-        "linea": 10,
+        "linea": 11,
         "columna": 11
       },
       {
-        "linea": 12,
+        "linea": 13,
         "columna": 15
       },
       {
-        "linea": 13,
-        "columna": 12
-      },
-      {
         "linea": 14,
-        "columna": 16
+        "columna": 12
       },
       {
         "linea": 15,
-        "columna": 12
-      },
-      {
-        "linea": 16,
-        "columna": 34
+        "columna": 16
       },
       {
         "linea": 18,
-        "columna": 37
+        "columna": 13
       },
       {
-        "linea": 20,
+        "linea": 18,
+        "columna": 21
+      },
+      {
+        "linea": 18,
+        "columna": 27
+      },
+      {
+        "linea": 19,
         "columna": 12
       },
       {
-        "linea": 21,
+        "linea": 20,
+        "columna": 34
+      },
+      {
+        "linea": 22,
+        "columna": 37
+      },
+      {
+        "linea": 24,
+        "columna": 12
+      },
+      {
+        "linea": 25,
         "columna": 34
       }
     ]
@@ -482,11 +682,11 @@
     "lexema": "leer",
     "ocurrencias": [
       {
-        "linea": 10,
+        "linea": 11,
         "columna": 5
       },
       {
-        "linea": 13,
+        "linea": 14,
         "columna": 5
       }
     ]
@@ -496,7 +696,7 @@
     "lexema": "256",
     "ocurrencias": [
       {
-        "linea": 11,
+        "linea": 12,
         "columna": 9
       }
     ]
@@ -506,8 +706,12 @@
     "lexema": "/",
     "ocurrencias": [
       {
-        "linea": 11,
+        "linea": 12,
         "columna": 12
+      },
+      {
+        "linea": 18,
+        "columna": 16
       }
     ]
   },
@@ -516,11 +720,11 @@
     "lexema": "si",
     "ocurrencias": [
       {
-        "linea": 15,
+        "linea": 19,
         "columna": 5
       },
       {
-        "linea": 20,
+        "linea": 24,
         "columna": 5
       }
     ]
@@ -530,7 +734,7 @@
     "lexema": ">",
     "ocurrencias": [
       {
-        "linea": 15,
+        "linea": 19,
         "columna": 10
       }
     ]
@@ -540,11 +744,11 @@
     "lexema": "entonces",
     "ocurrencias": [
       {
-        "linea": 15,
+        "linea": 19,
         "columna": 14
       },
       {
-        "linea": 20,
+        "linea": 24,
         "columna": 14
       }
     ]
@@ -554,11 +758,11 @@
     "lexema": "\"Es mayor que 5\"",
     "ocurrencias": [
       {
-        "linea": 16,
+        "linea": 20,
         "columna": 18
       },
       {
-        "linea": 21,
+        "linea": 25,
         "columna": 18
       }
     ]
@@ -568,7 +772,7 @@
     "lexema": "sino",
     "ocurrencias": [
       {
-        "linea": 17,
+        "linea": 21,
         "columna": 5
       }
     ]
@@ -578,7 +782,7 @@
     "lexema": "\"no es mayor que 5\"",
     "ocurrencias": [
       {
-        "linea": 18,
+        "linea": 22,
         "columna": 18
       }
     ]
@@ -588,15 +792,15 @@
     "lexema": "fin",
     "ocurrencias": [
       {
-        "linea": 19,
-        "columna": 5
-      },
-      {
-        "linea": 22,
-        "columna": 5
-      },
-      {
         "linea": 23,
+        "columna": 5
+      },
+      {
+        "linea": 26,
+        "columna": 5
+      },
+      {
+        "linea": 27,
         "columna": 1
       }
     ]
@@ -606,7 +810,7 @@
     "lexema": "<",
     "ocurrencias": [
       {
-        "linea": 20,
+        "linea": 24,
         "columna": 10
       }
     ]

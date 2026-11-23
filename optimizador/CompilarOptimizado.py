@@ -22,8 +22,13 @@ def main():
             setattr(args,campo,RAIZ/ruta)
     invalidar(args.salida,'No hay optimización válida de esta compilación.')
     p=subprocess.run([sys.executable,'-B',str(RAIZ/'codigo3D/Codigo_triplos_indirectos_v2.py'),
-                      '--fuente',str(args.fuente),'--salida',str(args.intermedio)])
+                      '--fuente',str(args.fuente),'--salida',str(args.intermedio)],
+                     capture_output=True,text=True,encoding='utf-8')
     if p.returncode:
+        if p.stdout:
+            print(p.stdout,end='')
+        if p.stderr:
+            print(p.stderr,end='',file=sys.stderr)
         return p.returncode
     comando=[sys.executable,'-B',str(RAIZ/'optimizador/Optimizador.py'),
              '--entrada',str(args.intermedio/'triplos_indirectos.json'),'--salida',str(args.salida)]

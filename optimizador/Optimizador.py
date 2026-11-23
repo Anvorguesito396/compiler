@@ -13,6 +13,7 @@ import sys
 RAIZ = Path(__file__).resolve().parents[1]
 BINARIOS = {'MAS', 'MENOS', 'MUL', 'DIV', 'MAYOR', 'MENOR', 'IGUAL'}
 CALCULOS = BINARIOS | {'NEG', 'COPIA'}
+CONMUTATIVOS = {'MAS', 'MUL', 'IGUAL'}
 
 
 def literal(s):
@@ -158,16 +159,21 @@ def optimizar(datos, reducir_fuerza=True):
                 if v[0]=='const':
                     return v[1]
                 candidatos = [k for k,t in env.items() if t==v]
-                # Preferir temporales inmutables; después orden estable de nombres.
-                return min(candidatos, key=lambda k:(not k.startswith('@'),k)) if candidatos else s
+                # Conservar la variable escrita si sigue vigente; si no, preferir
+                # otra variable con el mismo valor (t = x en lugar de t = t14) y
+                # al final el temporal más antiguo.
+                if s in candidatos and not s.startswith('@'):
+                    return s
+                return min(candidatos, key=lambda k:(1,int(k[1:]),'') if k.startswith('@') else (0,0,k)) if candidatos else s
             if ins['op'] in BINARIOS:
                 ins['a'],ins['b'] = reemplazar(ins['a']),reemplazar(ins['b'])
-            elif ins['op'] in {'NEG','COPIA','=','IMPRIMIR','JMPF'}:
+            elif ins['op'] in {'NEG','COPIA','=','JMPF'}:
+                ins['a'] = reemplazar(ins['a'])
+            elif ins['op'] == 'IMPRIMIR' and ins['a'].startswith('@'):
+                # Las impresiones conservan la variable escrita en el fuente;
+                # solo un temporal se sustituye por su representante.
                 ins['a'] = reemplazar(ins['a'])
             op,a,b = ins['op'],ins['a'],ins['b']
-            seguro = all(literal(s) or s in env for s in usos(ins))
-            if op == 'DIV':
-                seguro &= literal(b) and type(valor(b)) is int and valor(b)!=0
             if op in CALCULOS and all(literal(s) for s in usos(ins)):
                 try:
                     ins.update(op='COPIA', a=calcular(op,a,b), b='')
@@ -185,7 +191,11 @@ def optimizar(datos, reducir_fuerza=True):
                     oper = b if a=='2' else a
                     ins.update(op='MAS', a=oper, b=oper)
             if ins['op'] in BINARIOS | {'NEG'}:
-                clave = (ins['op'], *(numero(s) for s in usos(ins)))
+                operandos = [numero(s) for s in usos(ins)]
+                if ins['op'] in CONMUTATIVOS:
+                    # u = v: a+b equivale a b+a y a*b a b*a; se normaliza el orden.
+                    operandos.sort(key=repr)
+                clave = (ins['op'], *operandos)
                 if clave in disponibles and disponibles[clave] in env:
                     ins.update(op='COPIA', a=disponibles[clave], b='')
                 else:
@@ -195,6 +205,11 @@ def optimizar(datos, reducir_fuerza=True):
                     ins.update(op='JMP',a='')
                 else:
                     ins.update(op='NOP',a='',salto=None)
+            # Se evalúa sobre la instrucción ya simplificada: una copia de un
+            # cálculo disponible es segura aunque el cálculo original no lo sea.
+            seguro = all(literal(s) or s in env for s in usos(ins))
+            if ins['op'] == 'DIV':
+                seguro &= literal(ins['b']) and type(valor(ins['b'])) is int and valor(ins['b'])!=0
             if ins['dest']:
                 v = numero(ins['a']) if ins['op'] in {'COPIA','='} else ('def',i)
                 # Copiar un desconocido no convierte el origen en inicializado.
@@ -216,7 +231,10 @@ def optimizar(datos, reducir_fuerza=True):
                 continue
             ins = instrucciones[i]
             salida = set().union(*(vivos[s] for s in sucesores(i,ins,n)))
-            quitar = ins['op']=='NOP' or (i in seguros and ins['dest'] not in salida)
+            quitar = ins['op']=='NOP' or (i in seguros and ins['dest'] not in salida
+                                          and ins['dest'].startswith('@'))
+            # Las asignaciones a variables del programa (x = t14) se conservan;
+            # solo se eliminan temporales sin uso.
             if ins['op']=='JMP' and ins['salto']==i+1:
                 quitar = True
             if quitar:
@@ -245,8 +263,24 @@ def optimizar(datos, reducir_fuerza=True):
 
 def tres_direcciones(ins):
     simbolos=dict(MAS='+',MENOS='-',MUL='*',DIV='/',MAYOR='>',MENOR='<',IGUAL='==')
+    reservados={t['dest'] for t in ins if t['dest'] and not t['dest'].startswith('@')}
+    for instruccion in ins:
+        reservados.update(s for s in usos(instruccion)
+                          if isinstance(s,str) and not s.startswith('@') and not literal(s))
+    temporales={}
+    for instruccion in ins:
+        destino=instruccion['dest']
+        if destino and destino.startswith('@') and destino not in temporales:
+            base='t'+destino[1:]
+            nombre=base
+            sufijo=1
+            while nombre in reservados:
+                nombre=f'{base}x{sufijo}'
+                sufijo+=1
+            temporales[destino]=nombre
+            reservados.add(nombre)
     def nombre(s):
-        return '_t'+s[1:] if isinstance(s,str) and s.startswith('@') else s
+        return temporales.get(s,s)
     destinos={i['salto'] for i in ins if i['salto'] is not None}
     texto=[]
     for i,t in enumerate(ins):
@@ -264,6 +298,14 @@ def tres_direcciones(ins):
     return '\n'.join(texto+[f'L{len(ins)}:', '    fin'])+'\n'
 
 
+def codigo_numerado(texto):
+    lineas=texto.rstrip('\n').splitlines()
+    ancho=len(str(len(lineas)))
+    datos=[dict(linea=i,codigo=linea.strip()) for i,linea in enumerate(lineas,1)]
+    numerado='\n'.join(f'{i:>{ancho}} | {linea}' for i,linea in enumerate(lineas,1))+'\n'
+    return numerado,datos
+
+
 def triplos(ins):
     mapa={t['dest']:i for i,t in enumerate(ins) if t['dest'] and t['dest'].startswith('@')}
     def ref(s):
@@ -278,11 +320,28 @@ def triplos(ins):
     return dict(exito=True,tipo='triplos_indirectos',indirectos=list(range(len(ins))),triplos=salida)
 
 
+def tabla_triplos(datos):
+    filas=[f"{'instrucción':<15}{'op':<10}{'arg1':<15}{'arg2':<15}", '-'*55]
+    for triplo in datos['triplos']:
+        indice,op,a,b=triplo['indice'],triplo['op'],triplo['arg1'],triplo['arg2']
+        if op == '=':
+            a,b=b,a
+        a=re.sub(r'\[([0-9]+)\]',r'(\1)',str(a))
+        b=re.sub(r'\[([0-9]+)\]',r'(\1)',str(b))
+        if op in {'JMP','JMPF'}:
+            b=f'({b})'
+        filas.append(f'{f"({indice})":<15}{op:<10}{str(a):<15}{str(b):<15}')
+    indice=len(datos['triplos'])
+    filas.append(f'{f"({indice})":<15}{"FIN":<10}{"":<15}{"":<15}')
+    return '\n'.join(filas)+'\n'
+
+
 def invalidar(carpeta, mensaje):
     carpeta.mkdir(parents=True,exist_ok=True)
-    for nombre in ('optimizacion.json','triplos_optimizados.json'):
+    for nombre in ('optimizacion.json','triplos_optimizados.json','codigo_optimizado.json'):
         (carpeta/nombre).write_text(json.dumps(dict(exito=False,error=mensaje)),encoding='utf-8')
     (carpeta/'codigo_optimizado.txt').write_text(mensaje+'\n',encoding='utf-8')
+    (carpeta/'triplos_optimizados.txt').write_text(mensaje+'\n',encoding='utf-8')
 
 
 def main():
@@ -297,9 +356,18 @@ def main():
         datos=json.loads(entrada.read_text(encoding='utf-8-sig'))
         invalidar(salida,'Optimización pendiente')
         r=optimizar(datos,not args.sin_reduccion_fuerza)
+        triplos_salida=triplos(r['instrucciones'])
+        codigo,codigo_lineas=codigo_numerado(tres_direcciones(r['instrucciones']))
         (salida/'optimizacion.json').write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf-8')
-        (salida/'triplos_optimizados.json').write_text(json.dumps(triplos(r['instrucciones']),ensure_ascii=False,indent=2),encoding='utf-8')
-        (salida/'codigo_optimizado.txt').write_text(tres_direcciones(r['instrucciones']),encoding='utf-8')
+        (salida/'triplos_optimizados.json').write_text(json.dumps(triplos_salida,ensure_ascii=False,indent=2),encoding='utf-8')
+        (salida/'triplos_optimizados.txt').write_text(tabla_triplos(triplos_salida),encoding='utf-8')
+        (salida/'codigo_optimizado.txt').write_text(codigo,encoding='utf-8')
+        (salida/'codigo_optimizado.json').write_text(json.dumps(
+            dict(exito=True,total_lineas=len(codigo_lineas),codigo_optimizado=codigo_lineas),
+            ensure_ascii=False,indent=2),encoding='utf-8')
+        print(tabla_triplos(triplos_salida),end='')
+        print('\n=== CÓDIGO OPTIMIZADO ===')
+        print(codigo,end='')
         print(f"Instrucciones: {r['resumen']['antes']} -> {r['resumen']['despues']}")
         return 0
     except (OSError,ValueError,TypeError,KeyError,IndexError) as e:

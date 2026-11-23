@@ -4,7 +4,11 @@ programa Ejemplo2
 │   ├── declaracion javier [ent]
 │   ├── declaracion yu [cad]
 │   ├── declaracion a [bool]
-│   └── declaracion b [bool]
+│   ├── declaracion y [ent]
+│   ├── declaracion z [ent]
+│   ├── declaracion c [ent]
+│   ├── declaracion t [ent]
+│   └── declaracion b [ent]
 └── sentencias:
     ├── asignacion x [ent]
     │   └── expresion:
@@ -12,19 +16,19 @@ programa Ejemplo2
     │           └── hijos:
     │               ├── termino  [ent]
     │               │   └── hijos:
+    │               │       ├── factor  [ent]
+    │               │       │   └── hijo:
+    │               │       │       └── numero 8 [ent]
+    │               │       ├── MUL
     │               │       └── factor  [ent]
     │               │           └── hijo:
-    │               │               └── numero 7 [ent]
-    │               ├── MAS
+    │               │               └── numero 5 [ent]
+    │               ├── MENOS
     │               └── termino  [ent]
     │                   └── hijos:
-    │                       ├── factor  [ent]
-    │                       │   └── hijo:
-    │                       │       └── numero 8 [ent]
-    │                       ├── DIV
     │                       └── factor  [ent]
     │                           └── hijo:
-    │                               └── numero 8 [ent]
+    │                               └── numero 4 [ent]
     ├── asignacion x [ent]
     │   └── expresion:
     │       └── expresion  [ent]
@@ -86,6 +90,140 @@ programa Ejemplo2
     │                       └── factor  [cad]
     │                           └── hijo:
     │                               └── id yu [cad]
+    ├── asignacion x [ent]
+    │   └── expresion:
+    │       └── expresion  [ent]
+    │           └── hijos:
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── id y [ent]
+    │               ├── MAS
+    │               └── termino  [ent]
+    │                   └── hijos:
+    │                       └── factor  [ent]
+    │                           └── hijo:
+    │                               └── id z [ent]
+    ├── asignacion t [ent]
+    │   └── expresion:
+    │       └── expresion  [ent]
+    │           └── hijos:
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── id z [ent]
+    │               ├── MAS
+    │               └── termino  [ent]
+    │                   └── hijos:
+    │                       └── factor  [ent]
+    │                           └── hijo:
+    │                               └── id y [ent]
+    ├── asignacion z [ent]
+    │   └── expresion:
+    │       └── expresion  [ent]
+    │           └── hijos:
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       ├── factor  [ent]
+    │               │       │   └── hijo:
+    │               │       │       └── numero 4 [ent]
+    │               │       ├── MUL
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── expresion  [ent]
+    │               │                   └── hijos:
+    │               │                       ├── termino  [ent]
+    │               │                       │   └── hijos:
+    │               │                       │       └── factor  [ent]
+    │               │                       │           └── hijo:
+    │               │                       │               └── id y [ent]
+    │               │                       ├── MAS
+    │               │                       └── termino  [ent]
+    │               │                           └── hijos:
+    │               │                               └── factor  [ent]
+    │               │                                   └── hijo:
+    │               │                                       └── id z [ent]
+    │               ├── MENOS
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       ├── factor  [ent]
+    │               │       │   └── hijo:
+    │               │       │       └── numero 5 [ent]
+    │               │       ├── DIV
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── expresion  [ent]
+    │               │                   └── hijos:
+    │               │                       ├── termino  [ent]
+    │               │                       │   └── hijos:
+    │               │                       │       └── factor  [ent]
+    │               │                       │           └── hijo:
+    │               │                       │               └── id z [ent]
+    │               │                       ├── MAS
+    │               │                       └── termino  [ent]
+    │               │                           └── hijos:
+    │               │                               └── factor  [ent]
+    │               │                                   └── hijo:
+    │               │                                       └── id y [ent]
+    │               ├── MAS
+    │               └── termino  [ent]
+    │                   └── hijos:
+    │                       └── factor  [ent]
+    │                           └── hijo:
+    │                               └── expresion  [ent]
+    │                                   └── hijos:
+    │                                       ├── termino  [ent]
+    │                                       │   └── hijos:
+    │                                       │       └── factor  [ent]
+    │                                       │           └── hijo:
+    │                                       │               └── id y [ent]
+    │                                       ├── MAS
+    │                                       └── termino  [ent]
+    │                                           └── hijos:
+    │                                               └── factor  [ent]
+    │                                                   └── hijo:
+    │                                                       └── id z [ent]
+    ├── si 
+    │   ├── condicion:
+    │   │   └── condicion  [bool]
+    │   │       └── hijos:
+    │   │           ├── expresion  [ent]
+    │   │           │   └── hijos:
+    │   │           │       └── termino  [ent]
+    │   │           │           └── hijos:
+    │   │           │               └── factor  [ent]
+    │   │           │                   └── hijo:
+    │   │           │                       └── id x [ent]
+    │   │           ├── MAYOR
+    │   │           └── expresion  [ent]
+    │   │               └── hijos:
+    │   │                   └── termino  [ent]
+    │   │                       └── hijos:
+    │   │                           └── factor  [ent]
+    │   │                               └── hijo:
+    │   │                                   └── numero 5 [ent]
+    │   ├── entonces:
+    │   │   └── imprimir  [cad]
+    │   │       └── expresion:
+    │   │           └── expresion  [cad]
+    │   │               └── hijos:
+    │   │                   └── termino  [cad]
+    │   │                       └── hijos:
+    │   │                           └── factor  [cad]
+    │   │                               └── hijo:
+    │   │                                   └── cadena "Es mayor que 5" [cad]
+    │   └── sino:
+    │       └── imprimir  [cad]
+    │           └── expresion:
+    │               └── expresion  [cad]
+    │                   └── hijos:
+    │                       └── termino  [cad]
+    │                           └── hijos:
+    │                               └── factor  [cad]
+    │                                   └── hijo:
+    │                                       └── cadena "no es mayor que 5" [cad]
     └── si 
         ├── condicion:
         │   └── condicion  [bool]
@@ -97,7 +235,7 @@ programa Ejemplo2
         │           │               └── factor  [ent]
         │           │                   └── hijo:
         │           │                       └── id x [ent]
-        │           ├── MAYOR
+        │           ├── MENOR
         │           └── expresion  [ent]
         │               └── hijos:
         │                   └── termino  [ent]
@@ -114,14 +252,5 @@ programa Ejemplo2
         │                       └── hijos:
         │                           └── factor  [cad]
         │                               └── hijo:
-        │                                   └── cadena "Es mayor que cinco" [cad]
+        │                                   └── cadena "Es mayor que 5" [cad]
         └── sino:
-            └── imprimir  [cad]
-                └── expresion:
-                    └── expresion  [cad]
-                        └── hijos:
-                            └── termino  [cad]
-                                └── hijos:
-                                    └── factor  [cad]
-                                        └── hijo:
-                                            └── cadena "Es menor o igual que cinco" [cad]
