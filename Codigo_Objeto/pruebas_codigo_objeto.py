@@ -779,7 +779,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         p_ok = subprocess.run(
-            [sys.executable, '-B', str(RAIZ / 'Codigo_Objeto/CompilarObjeto.py'),
+            [sys.executable, '-X', 'utf8', '-B', str(RAIZ / 'Codigo_Objeto/CompilarObjeto.py'),
              '--fuente', str(RAIZ / 'progfte1.txt'),
              '--intermedio', str(tmp / 'inter'),
              '--optimizado', str(tmp / 'opt'),
@@ -796,7 +796,7 @@ def main():
         )
 
         p_err = subprocess.run(
-            [sys.executable, '-B', str(RAIZ / 'Codigo_Objeto/CompilarObjeto.py'),
+            [sys.executable, '-X', 'utf8', '-B', str(RAIZ / 'Codigo_Objeto/CompilarObjeto.py'),
              '--fuente', str(RAIZ / 'progfte2.txt'),
              '--intermedio', str(tmp / 'inter'),
              '--optimizado', str(tmp / 'opt'),

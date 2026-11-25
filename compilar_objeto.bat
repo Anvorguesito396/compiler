@@ -1,4 +1,6 @@
 @echo off
 setlocal
-python -B "%~dp0Codigo_Objeto\CompilarObjeto.py" %*
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
+python -X utf8 -B "%~dp0Codigo_Objeto\CompilarObjeto.py" %*
 exit /b %errorlevel%

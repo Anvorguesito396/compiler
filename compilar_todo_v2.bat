@@ -1,9 +1,11 @@
 @echo off
 setlocal
+set "PYTHONUTF8=1"
+set "PYTHONIOENCODING=utf-8"
 echo =======================================================
 echo Analisis y codigo intermedio V2
 echo =======================================================
-python -B "%~dp0codigo3D\Codigo_triplos_indirectos_v2.py" %*
+python -X utf8 -B "%~dp0codigo3D\Codigo_triplos_indirectos_v2.py" %*
 set "resultado=%errorlevel%"
 if not "%resultado%"=="0" (
     echo.

@@ -33,7 +33,7 @@ def main():
 
     # 1. Análisis léxico, sintáctico, semántico y triplos indirectos V2
     p1 = subprocess.run(
-        [sys.executable, '-B', str(RAIZ / 'codigo3D/Codigo_triplos_indirectos_v2.py'),
+        [sys.executable, '-X', 'utf8', '-B', str(RAIZ / 'codigo3D/Codigo_triplos_indirectos_v2.py'),
          '--fuente', str(args.fuente), '--salida', str(args.intermedio)],
         capture_output=True, text=True, encoding='utf-8',
     )
@@ -46,7 +46,7 @@ def main():
 
     # 2. Optimización de código intermedio
     cmd_opt = [
-        sys.executable, '-B', str(RAIZ / 'optimizador/Optimizador.py'),
+        sys.executable, '-X', 'utf8', '-B', str(RAIZ / 'optimizador/Optimizador.py'),
         '--entrada', str(args.intermedio / 'triplos_indirectos.json'),
         '--salida', str(args.optimizado),
     ]
@@ -62,7 +62,7 @@ def main():
 
     # 3. Generación de código objeto 8086 a partir de triplos_optimizados.json
     cmd_obj = [
-        sys.executable, '-B', str(RAIZ / 'Codigo_Objeto/GeneradorCodigoObjeto.py'),
+        sys.executable, '-X', 'utf8', '-B', str(RAIZ / 'Codigo_Objeto/GeneradorCodigoObjeto.py'),
         '--entrada', str(args.optimizado / 'triplos_optimizados.json'),
         '--simbolos', str(args.intermedio / 'analisis.json'),
         '--salida', str(args.salida),

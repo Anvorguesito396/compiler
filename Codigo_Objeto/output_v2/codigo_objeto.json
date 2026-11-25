@@ -1,0 +1,830 @@
+{
+  "exito": true,
+  "version": "v2_sin_rutinas_embebidas",
+  "arquitectura": "8086 (MASM/TASM/EMU8086, .MODEL SMALL)",
+  "entrada": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\optimizador\\output\\triplos_optimizados.json",
+  "simbolos": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\codigo3D\\output_v2\\analisis.json",
+  "archivo_rutinas_externo": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\Codigo_Objeto\\rutinas_8086.txt",
+  "resumen": {
+    "triplos_entrada": 27,
+    "variables": 5,
+    "temporales": 9,
+    "literales_cadena": 3,
+    "instrucciones_main": 92,
+    "total_lineas_asm": 169,
+    "rutinas_externas_requeridas": [
+      "_RT_PRINT_NL",
+      "_RT_PRINT_STR",
+      "_RT_PRINT_INT",
+      "_RT_COPY_STR",
+      "_RT_READ_STR",
+      "_RT_READ_INT",
+      "_RT_ERR_DIV0"
+    ]
+  },
+  "tabla_datos": [
+    {
+      "categoria": "variable",
+      "fuente": "yu",
+      "simbolo_asm": "var_yu",
+      "tipo": "cad",
+      "bytes": 128
+    },
+    {
+      "categoria": "variable",
+      "fuente": "x",
+      "simbolo_asm": "var_x",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "variable",
+      "fuente": "y",
+      "simbolo_asm": "var_y",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "variable",
+      "fuente": "z",
+      "simbolo_asm": "var_z",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "variable",
+      "fuente": "t",
+      "simbolo_asm": "var_t",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[5]",
+      "simbolo_asm": "tmp_5",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[6]",
+      "simbolo_asm": "tmp_6",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[11]",
+      "simbolo_asm": "tmp_11",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[14]",
+      "simbolo_asm": "tmp_14",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[15]",
+      "simbolo_asm": "tmp_15",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[16]",
+      "simbolo_asm": "tmp_16",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[17]",
+      "simbolo_asm": "tmp_17",
+      "tipo": "ent",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[19]",
+      "simbolo_asm": "tmp_19",
+      "tipo": "bool",
+      "bytes": 2
+    },
+    {
+      "categoria": "temporal",
+      "fuente": "[24]",
+      "simbolo_asm": "tmp_24",
+      "tipo": "bool",
+      "bytes": 2
+    },
+    {
+      "categoria": "literal_cadena",
+      "fuente": "\"Hola mundo\"",
+      "simbolo_asm": "str_0",
+      "tipo": "cad",
+      "bytes": 11
+    },
+    {
+      "categoria": "literal_cadena",
+      "fuente": "\"Es mayor que 5\"",
+      "simbolo_asm": "str_1",
+      "tipo": "cad",
+      "bytes": 15
+    },
+    {
+      "categoria": "literal_cadena",
+      "fuente": "\"no es mayor que 5\"",
+      "simbolo_asm": "str_2",
+      "tipo": "cad",
+      "bytes": 18
+    }
+  ],
+  "etiquetas": [
+    "L23",
+    "L24",
+    "L27"
+  ],
+  "advertencias": [],
+  "codigo_objeto": [
+    {
+      "linea": 1,
+      "codigo": "; ========================================================================="
+    },
+    {
+      "linea": 2,
+      "codigo": "; Código objeto 8086 (V2) - Traducción directa de triplos optimizados"
+    },
+    {
+      "linea": 3,
+      "codigo": "; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)"
+    },
+    {
+      "linea": 4,
+      "codigo": "; ========================================================================="
+    },
+    {
+      "linea": 5,
+      "codigo": ".MODEL SMALL"
+    },
+    {
+      "linea": 6,
+      "codigo": ".STACK 100h"
+    },
+    {
+      "linea": 7,
+      "codigo": ""
+    },
+    {
+      "linea": 8,
+      "codigo": ".DATA"
+    },
+    {
+      "linea": 9,
+      "codigo": "    ; Variables del programa"
+    },
+    {
+      "linea": 10,
+      "codigo": "    var_yu DB 128 DUP(0)"
+    },
+    {
+      "linea": 11,
+      "codigo": "    var_x DW 0"
+    },
+    {
+      "linea": 12,
+      "codigo": "    var_y DW 0"
+    },
+    {
+      "linea": 13,
+      "codigo": "    var_z DW 0"
+    },
+    {
+      "linea": 14,
+      "codigo": "    var_t DW 0"
+    },
+    {
+      "linea": 15,
+      "codigo": "    ; Temporales de triplos"
+    },
+    {
+      "linea": 16,
+      "codigo": "    tmp_5 DW 0"
+    },
+    {
+      "linea": 17,
+      "codigo": "    tmp_6 DW 0"
+    },
+    {
+      "linea": 18,
+      "codigo": "    tmp_11 DW 0"
+    },
+    {
+      "linea": 19,
+      "codigo": "    tmp_14 DW 0"
+    },
+    {
+      "linea": 20,
+      "codigo": "    tmp_15 DW 0"
+    },
+    {
+      "linea": 21,
+      "codigo": "    tmp_16 DW 0"
+    },
+    {
+      "linea": 22,
+      "codigo": "    tmp_17 DW 0"
+    },
+    {
+      "linea": 23,
+      "codigo": "    tmp_19 DW 0"
+    },
+    {
+      "linea": 24,
+      "codigo": "    tmp_24 DW 0"
+    },
+    {
+      "linea": 25,
+      "codigo": "    ; Literales de cadena (ASCIIZ)"
+    },
+    {
+      "linea": 26,
+      "codigo": "    str_0 DB 'Hola mundo', 0"
+    },
+    {
+      "linea": 27,
+      "codigo": "    str_1 DB 'Es mayor que 5', 0"
+    },
+    {
+      "linea": 28,
+      "codigo": "    str_2 DB 'no es mayor que 5', 0"
+    },
+    {
+      "linea": 29,
+      "codigo": "    ; [Pegar aquí las variables auxiliares .DATA de rutinas_usadas.txt]"
+    },
+    {
+      "linea": 30,
+      "codigo": ""
+    },
+    {
+      "linea": 31,
+      "codigo": ".CODE"
+    },
+    {
+      "linea": 32,
+      "codigo": "MAIN PROC"
+    },
+    {
+      "linea": 33,
+      "codigo": "    MOV AX, @DATA"
+    },
+    {
+      "linea": 34,
+      "codigo": "    MOV DS, AX"
+    },
+    {
+      "linea": 35,
+      "codigo": "    MOV ES, AX"
+    },
+    {
+      "linea": 36,
+      "codigo": ""
+    },
+    {
+      "linea": 37,
+      "codigo": "    ; [0] yu = \"Hola mundo\""
+    },
+    {
+      "linea": 38,
+      "codigo": "    LEA SI, str_0"
+    },
+    {
+      "linea": 39,
+      "codigo": "    LEA DI, var_yu"
+    },
+    {
+      "linea": 40,
+      "codigo": "    CALL _RT_COPY_STR"
+    },
+    {
+      "linea": 41,
+      "codigo": "    ; [1] x = 36"
+    },
+    {
+      "linea": 42,
+      "codigo": "    MOV AX, 36"
+    },
+    {
+      "linea": 43,
+      "codigo": "    MOV var_x, AX"
+    },
+    {
+      "linea": 44,
+      "codigo": "    ; [2] x = 44"
+    },
+    {
+      "linea": 45,
+      "codigo": "    MOV AX, 44"
+    },
+    {
+      "linea": 46,
+      "codigo": "    MOV var_x, AX"
+    },
+    {
+      "linea": 47,
+      "codigo": "    ; [3] imprimir x"
+    },
+    {
+      "linea": 48,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 49,
+      "codigo": "    CALL _RT_PRINT_INT"
+    },
+    {
+      "linea": 50,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 51,
+      "codigo": "    ; [4] leer x"
+    },
+    {
+      "linea": 52,
+      "codigo": "    CALL _RT_READ_INT"
+    },
+    {
+      "linea": 53,
+      "codigo": "    MOV var_x, AX"
+    },
+    {
+      "linea": 54,
+      "codigo": "    ; [5] [5] = x * 256"
+    },
+    {
+      "linea": 55,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 56,
+      "codigo": "    MOV BX, 256"
+    },
+    {
+      "linea": 57,
+      "codigo": "    IMUL BX"
+    },
+    {
+      "linea": 58,
+      "codigo": "    MOV tmp_5, AX"
+    },
+    {
+      "linea": 59,
+      "codigo": "    ; [6] [6] = [5] / 4"
+    },
+    {
+      "linea": 60,
+      "codigo": "    MOV AX, tmp_5"
+    },
+    {
+      "linea": 61,
+      "codigo": "    CWD"
+    },
+    {
+      "linea": 62,
+      "codigo": "    MOV BX, 4"
+    },
+    {
+      "linea": 63,
+      "codigo": "    IDIV BX"
+    },
+    {
+      "linea": 64,
+      "codigo": "    MOV tmp_6, AX"
+    },
+    {
+      "linea": 65,
+      "codigo": "    ; [7] x = [6]"
+    },
+    {
+      "linea": 66,
+      "codigo": "    MOV AX, tmp_6"
+    },
+    {
+      "linea": 67,
+      "codigo": "    MOV var_x, AX"
+    },
+    {
+      "linea": 68,
+      "codigo": "    ; [8] imprimir x"
+    },
+    {
+      "linea": 69,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 70,
+      "codigo": "    CALL _RT_PRINT_INT"
+    },
+    {
+      "linea": 71,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 72,
+      "codigo": "    ; [9] leer yu"
+    },
+    {
+      "linea": 73,
+      "codigo": "    LEA DI, var_yu"
+    },
+    {
+      "linea": 74,
+      "codigo": "    CALL _RT_READ_STR"
+    },
+    {
+      "linea": 75,
+      "codigo": "    ; [10] imprimir yu"
+    },
+    {
+      "linea": 76,
+      "codigo": "    LEA SI, var_yu"
+    },
+    {
+      "linea": 77,
+      "codigo": "    CALL _RT_PRINT_STR"
+    },
+    {
+      "linea": 78,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 79,
+      "codigo": "    ; [11] [11] = y + z"
+    },
+    {
+      "linea": 80,
+      "codigo": "    MOV AX, var_y"
+    },
+    {
+      "linea": 81,
+      "codigo": "    ADD AX, var_z"
+    },
+    {
+      "linea": 82,
+      "codigo": "    MOV tmp_11, AX"
+    },
+    {
+      "linea": 83,
+      "codigo": "    ; [12] x = [11]"
+    },
+    {
+      "linea": 84,
+      "codigo": "    MOV AX, tmp_11"
+    },
+    {
+      "linea": 85,
+      "codigo": "    MOV var_x, AX"
+    },
+    {
+      "linea": 86,
+      "codigo": "    ; [13] t = x"
+    },
+    {
+      "linea": 87,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 88,
+      "codigo": "    MOV var_t, AX"
+    },
+    {
+      "linea": 89,
+      "codigo": "    ; [14] [14] = 4 * t"
+    },
+    {
+      "linea": 90,
+      "codigo": "    MOV AX, 4"
+    },
+    {
+      "linea": 91,
+      "codigo": "    MOV BX, var_t"
+    },
+    {
+      "linea": 92,
+      "codigo": "    IMUL BX"
+    },
+    {
+      "linea": 93,
+      "codigo": "    MOV tmp_14, AX"
+    },
+    {
+      "linea": 94,
+      "codigo": "    ; [15] [15] = 5 / t"
+    },
+    {
+      "linea": 95,
+      "codigo": "    MOV AX, 5"
+    },
+    {
+      "linea": 96,
+      "codigo": "    CWD"
+    },
+    {
+      "linea": 97,
+      "codigo": "    MOV BX, var_t"
+    },
+    {
+      "linea": 98,
+      "codigo": "    CMP BX, 0"
+    },
+    {
+      "linea": 99,
+      "codigo": "    JNE _DIV_OK_15"
+    },
+    {
+      "linea": 100,
+      "codigo": "    CALL _RT_ERR_DIV0"
+    },
+    {
+      "linea": 101,
+      "codigo": "_DIV_OK_15:"
+    },
+    {
+      "linea": 102,
+      "codigo": "    IDIV BX"
+    },
+    {
+      "linea": 103,
+      "codigo": "    MOV tmp_15, AX"
+    },
+    {
+      "linea": 104,
+      "codigo": "    ; [16] [16] = [14] - [15]"
+    },
+    {
+      "linea": 105,
+      "codigo": "    MOV AX, tmp_14"
+    },
+    {
+      "linea": 106,
+      "codigo": "    SUB AX, tmp_15"
+    },
+    {
+      "linea": 107,
+      "codigo": "    MOV tmp_16, AX"
+    },
+    {
+      "linea": 108,
+      "codigo": "    ; [17] [17] = [16] + t"
+    },
+    {
+      "linea": 109,
+      "codigo": "    MOV AX, tmp_16"
+    },
+    {
+      "linea": 110,
+      "codigo": "    ADD AX, var_t"
+    },
+    {
+      "linea": 111,
+      "codigo": "    MOV tmp_17, AX"
+    },
+    {
+      "linea": 112,
+      "codigo": "    ; [18] z = [17]"
+    },
+    {
+      "linea": 113,
+      "codigo": "    MOV AX, tmp_17"
+    },
+    {
+      "linea": 114,
+      "codigo": "    MOV var_z, AX"
+    },
+    {
+      "linea": 115,
+      "codigo": "    ; [19] [19] = x > 5"
+    },
+    {
+      "linea": 116,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 117,
+      "codigo": "    MOV BX, 5"
+    },
+    {
+      "linea": 118,
+      "codigo": "    CMP AX, BX"
+    },
+    {
+      "linea": 119,
+      "codigo": "    MOV AX, 1"
+    },
+    {
+      "linea": 120,
+      "codigo": "    JG _CMP_T_19"
+    },
+    {
+      "linea": 121,
+      "codigo": "    XOR AX, AX"
+    },
+    {
+      "linea": 122,
+      "codigo": "_CMP_T_19:"
+    },
+    {
+      "linea": 123,
+      "codigo": "    MOV tmp_19, AX"
+    },
+    {
+      "linea": 124,
+      "codigo": "    ; [20] ifFalse [19] goto L23"
+    },
+    {
+      "linea": 125,
+      "codigo": "    MOV AX, tmp_19"
+    },
+    {
+      "linea": 126,
+      "codigo": "    CMP AX, 0"
+    },
+    {
+      "linea": 127,
+      "codigo": "    JNE _NO_JMPF_20"
+    },
+    {
+      "linea": 128,
+      "codigo": "    JMP L23"
+    },
+    {
+      "linea": 129,
+      "codigo": "_NO_JMPF_20:"
+    },
+    {
+      "linea": 130,
+      "codigo": "    ; [21] imprimir \"Es mayor que 5\""
+    },
+    {
+      "linea": 131,
+      "codigo": "    LEA SI, str_1"
+    },
+    {
+      "linea": 132,
+      "codigo": "    CALL _RT_PRINT_STR"
+    },
+    {
+      "linea": 133,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 134,
+      "codigo": "    ; [22] goto L24"
+    },
+    {
+      "linea": 135,
+      "codigo": "    JMP L24"
+    },
+    {
+      "linea": 136,
+      "codigo": "L23:"
+    },
+    {
+      "linea": 137,
+      "codigo": "    ; [23] imprimir \"no es mayor que 5\""
+    },
+    {
+      "linea": 138,
+      "codigo": "    LEA SI, str_2"
+    },
+    {
+      "linea": 139,
+      "codigo": "    CALL _RT_PRINT_STR"
+    },
+    {
+      "linea": 140,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 141,
+      "codigo": "L24:"
+    },
+    {
+      "linea": 142,
+      "codigo": "    ; [24] [24] = x < 5"
+    },
+    {
+      "linea": 143,
+      "codigo": "    MOV AX, var_x"
+    },
+    {
+      "linea": 144,
+      "codigo": "    MOV BX, 5"
+    },
+    {
+      "linea": 145,
+      "codigo": "    CMP AX, BX"
+    },
+    {
+      "linea": 146,
+      "codigo": "    MOV AX, 1"
+    },
+    {
+      "linea": 147,
+      "codigo": "    JL _CMP_T_24"
+    },
+    {
+      "linea": 148,
+      "codigo": "    XOR AX, AX"
+    },
+    {
+      "linea": 149,
+      "codigo": "_CMP_T_24:"
+    },
+    {
+      "linea": 150,
+      "codigo": "    MOV tmp_24, AX"
+    },
+    {
+      "linea": 151,
+      "codigo": "    ; [25] ifFalse [24] goto L27"
+    },
+    {
+      "linea": 152,
+      "codigo": "    MOV AX, tmp_24"
+    },
+    {
+      "linea": 153,
+      "codigo": "    CMP AX, 0"
+    },
+    {
+      "linea": 154,
+      "codigo": "    JNE _NO_JMPF_25"
+    },
+    {
+      "linea": 155,
+      "codigo": "    JMP L27"
+    },
+    {
+      "linea": 156,
+      "codigo": "_NO_JMPF_25:"
+    },
+    {
+      "linea": 157,
+      "codigo": "    ; [26] imprimir \"Es mayor que 5\""
+    },
+    {
+      "linea": 158,
+      "codigo": "    LEA SI, str_1"
+    },
+    {
+      "linea": 159,
+      "codigo": "    CALL _RT_PRINT_STR"
+    },
+    {
+      "linea": 160,
+      "codigo": "    CALL _RT_PRINT_NL"
+    },
+    {
+      "linea": 161,
+      "codigo": "L27:"
+    },
+    {
+      "linea": 162,
+      "codigo": "    ; Fin del programa (DOS INT 21h / AH=4Ch)"
+    },
+    {
+      "linea": 163,
+      "codigo": "    MOV AX, 4C00h"
+    },
+    {
+      "linea": 164,
+      "codigo": "    INT 21h"
+    },
+    {
+      "linea": 165,
+      "codigo": "MAIN ENDP"
+    },
+    {
+      "linea": 166,
+      "codigo": ""
+    },
+    {
+      "linea": 167,
+      "codigo": "; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_PRINT_INT, _RT_COPY_STR, _RT_READ_STR, _RT_READ_INT, _RT_ERR_DIV0]"
+    },
+    {
+      "linea": 168,
+      "codigo": ""
+    },
+    {
+      "linea": 169,
+      "codigo": "END MAIN"
+    }
+  ]
+}
