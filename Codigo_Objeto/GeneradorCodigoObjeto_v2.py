@@ -30,6 +30,7 @@ from Codigo_Objeto.GeneradorCodigoObjeto import (
     numerar_codigo,
     validar_triplos,
 )
+from Codigo_Objeto.CostosCodigoObjeto import analizar_costos_objeto, formatear_reporte_costos_txt
 
 RUTA_RUTINAS_TXT = Path(__file__).resolve().parent / 'rutinas_8086.txt'
 macros = "Macros.inc"
@@ -198,7 +199,7 @@ class GeneradorCodigoObjeto8086V2:
 
     def generar(self, datos, tabla_simbolos=None):
         # Verificar que el archivo externo de rutinas exista y sea válido.
-        cargar_biblioteca_rutinas(self.ruta_rutinas_txt)
+        _, procs_lib = cargar_biblioteca_rutinas(self.ruta_rutinas_txt)
 
         triplos = validar_triplos(datos)
         tipos, variables, temporales, advertencias = inferir_tipos(triplos, tabla_simbolos)
@@ -471,6 +472,13 @@ class GeneradorCodigoObjeto8086V2:
 
         texto_asm = '\n'.join(lineas_asm)
         rutinas_txt = construir_txt_rutinas_usadas(self.rutinas, self.ruta_rutinas_txt)
+        costos = analizar_costos_objeto(
+            asm_texto=texto_asm,
+            tabla_datos=tabla_datos,
+            rutinas_requeridas=rutinas_lista,
+            procs_externos=procs_lib,
+        )
+        costos_txt = formatear_reporte_costos_txt(costos)
 
         instrucciones_codigo = [
             linea.strip() for linea in cuerpo
@@ -490,15 +498,21 @@ class GeneradorCodigoObjeto8086V2:
                 variables=len(variables),
                 temporales=len(temporales),
                 literales_cadena=len(self.orden_cadenas),
-                instrucciones_main=len(instrucciones_codigo),
+                instrucciones_main=costos['total_codigo_objeto']['instrucciones'],
                 total_lineas_asm=len(texto_asm.splitlines()),
                 rutinas_externas_requeridas=rutinas_lista,
+                costo_total_dragon=costos['total_codigo_objeto']['costo_dragon'],
+                costo_total_ciclos_8086=costos['total_codigo_objeto']['ciclos_8086'],
+                costo_codigo_bytes=costos['total_codigo_objeto']['bytes_8086'],
+                costo_memoria_total_bytes=costos['subcostos_memoria']['total_imagen_programa_bytes'],
             ),
+            costos=costos,
             tabla_datos=tabla_datos,
             etiquetas=etiquetas,
             advertencias=self.advertencias,
             asm=texto_asm,
             rutinas_usadas_txt=rutinas_txt,
+            costos_txt=costos_txt,
         )
 
 
@@ -512,6 +526,7 @@ def invalidar_v2(carpeta, mensaje):
     (carpeta / 'codigo_objeto.asm').write_text(f'; {mensaje}\n', encoding='utf-8')
     (carpeta / 'codigo_objeto.txt').write_text(f'{mensaje}\n', encoding='utf-8')
     (carpeta / 'rutinas_usadas.txt').write_text(f'; {mensaje}\n', encoding='utf-8')
+    (carpeta / 'costos_codigo_objeto.txt').write_text(f'{mensaje}\n', encoding='utf-8')
 
 
 def generar_codigo_objeto_v2(datos, tabla_simbolos=None, ruta_rutinas_txt=RUTA_RUTINAS_TXT):
@@ -556,6 +571,7 @@ def main():
             simbolos=str(ruta_simbolos) if ruta_simbolos else None,
             archivo_rutinas_externo=resultado['archivo_rutinas_externo'],
             resumen=resultado['resumen'],
+            costos=resultado['costos'],
             tabla_datos=resultado['tabla_datos'],
             etiquetas=resultado['etiquetas'],
             advertencias=resultado['advertencias'],
@@ -565,6 +581,7 @@ def main():
         (salida / 'codigo_objeto.asm').write_text(asm_texto, encoding='utf-8')
         (salida / 'codigo_objeto.txt').write_text(numerado, encoding='utf-8')
         (salida / 'rutinas_usadas.txt').write_text(resultado['rutinas_usadas_txt'], encoding='utf-8')
+        (salida / 'costos_codigo_objeto.txt').write_text(resultado['costos_txt'], encoding='utf-8')
         (salida / 'codigo_objeto.json').write_text(
             json.dumps(reporte, ensure_ascii=False, indent=2),
             encoding='utf-8',
@@ -575,8 +592,10 @@ def main():
         r = resultado['resumen']
         print(
             f"Triplos: {r['triplos_entrada']} | Instrucciones MAIN: {r['instrucciones_main']} | "
-            f"Líneas ASM: {r['total_lineas_asm']} | Rutinas externas en: {salida / 'rutinas_usadas.txt'}"
+            f"Costo Dragón: {r['costo_total_dragon']} | Ciclos 8086 est.: {r['costo_total_ciclos_8086']} | "
+            f"Código: {r['costo_codigo_bytes']} B | Memoria total: {r['costo_memoria_total_bytes']} B"
         )
+        print(f"Reporte detallado de costos en: {salida / 'costos_codigo_objeto.txt'}")
         for adv in resultado['advertencias']:
             print(f'Advertencia: {adv}')
         return 0

@@ -148,6 +148,8 @@ class Simulador8086:
                 continue
 
             arriba = linea.upper()
+            if arriba.startswith('INCLUDE '):
+                continue
             if arriba == '.MODEL SMALL':
                 vio_model = True
                 continue

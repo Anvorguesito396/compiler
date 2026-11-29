@@ -2,6 +2,8 @@
 ; Código objeto 8086 (V2) - Traducción directa de triplos optimizados
 ; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)
 ; =========================================================================
+INCLUDE Macros.inc
+
 .MODEL SMALL
 .STACK 100h
 
