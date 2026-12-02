@@ -1,0 +1,105 @@
+=================================================================================
+              REPORTE DE COSTOS Y SUBCOSTOS DEL CÓDIGO OBJETO (8086)             
+=================================================================================
+
+MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO):
+  1) Costo Teórico (Libro del Dragón - Aho, Sethi, Ullman):
+     - Base por instrucción = 1 unidad
+     - Operando en registro = +0 unidades
+     - Operando en memoria, inmediato o etiqueta = +1 unidad
+  2) Costo Arquitectónico Intel 8086:
+     - Tamaño de código máquina estimado (bytes) y ciclos base + EA (T-states)
+     - Promedios estáticos en saltos condicionales (10), IMUL (141) e IDIV (175)
+
+---------------------------------------------------------------------------------
+ 1. COSTO TOTAL GENERAL DEL CÓDIGO OBJETO (MAIN PROC + MEMORIA DEL PROGRAMA)
+---------------------------------------------------------------------------------
+  Total de instrucciones 8086 (MAIN)  : 95 instrucciones
+  COSTO TOTAL (Libro del Dragón)      : 178 unidades
+  COSTO TOTAL DE TIEMPO (8086 est.)   : 1607 ciclos (T-states)
+  Tamaño del código máquina (.CODE)   : 277 bytes
+  Tamaño de datos del programa (.DATA): 198 bytes
+  Tamaño de pila reservada (.STACK)   : 256 bytes
+  COSTO TOTAL DE MEMORIA              : 731 bytes
+
+---------------------------------------------------------------------------------
+ 2. SUBCOSTOS POR CATEGORÍA DE INSTRUCCIÓN (DESGLOSE DE MAIN PROC)
+---------------------------------------------------------------------------------
+Categoría                                      Instr   Dragón   %Drag  Bytes   Ciclos
+---------------------------------------------------------------------------------
+Inicialización y salida DOS (segmentos/INT)        5        8    4.5%     12       63
+Transferencia y direccionamiento (MOV, LEA)       50      100   56.2%    159      434
+Aritmética y lógica (ADD, SUB, IMUL, IDIV...)     11       14    7.9%     26      693
+Comparaciones y saltos (CMP, Jcc, JMP, LOOP)      13       24   13.5%     32      113
+Llamadas a rutinas y E/S (CALL, INT)              16       32   18.0%     48      304
+---------------------------------------------------------------------------------
+SUMA TOTAL (MAIN PROC)                            95      178  100.0%    277     1607
+
+---------------------------------------------------------------------------------
+ 3. SUBCOSTOS DE MEMORIA ESTÁTICA (.DATA Y .STACK)
+---------------------------------------------------------------------------------
+Segmento / Categoría                              Elementos     Tamaño (bytes)
+---------------------------------------------------------------------------------
+Variables del programa (.DATA)                            5                136
+Temporales de triplos (.DATA)                             9                 18
+Literales de cadena ASCIIZ (.DATA)                        3                 44
+---------------------------------------------------------------------------------
+Subtotal segmento .DATA del programa                                       198
+Segmento .CODE (MAIN PROC)                               95                277
+Segmento .STACK (100h)                                    1                256
+---------------------------------------------------------------------------------
+COSTO TOTAL DE MEMORIA DEL PROGRAMA                                        731
+
+---------------------------------------------------------------------------------
+ 4. SUBCOSTOS POR TRIPLO OPTIMIZADO TRADUCIDO
+---------------------------------------------------------------------------------
+Bloque / Triplo                                Instr   Dragón   Bytes     Ciclos
+---------------------------------------------------------------------------------
+Prólogo (inicialización DS/ES)                     3        4       7          8
+[0] yu = "Hola mundo"                              3        6      11         35
+[1] x = 36                                         2        4       6         14
+[2] x = 44                                         2        4       6         14
+[3] imprimir x                                     3        6       9         48
+[4] leer x                                         2        4       6         29
+[5] [5] = x * 256                                  4        7      11        165
+[6] [6] = [5] / 4                                  5        8      12        204
+[7] x = [6]                                        2        4       6         20
+[8] imprimir x                                     3        6       9         48
+[9] leer yu                                        2        4       7         27
+[10] imprimir yu                                   3        6      10         46
+[11] [11] = y + z                                  3        6      10         35
+[12] x = [11]                                      2        4       6         20
+[13] t = x                                         2        4       6         20
+[14] [14] = 4 * t                                  4        7      12        169
+[15] [15] = 5 / t                                  8       14      21        241
+[16] [16] = [14] - [15]                            3        6      10         35
+[17] [17] = [16] + t                               3        6      10         35
+[18] z = [17]                                      2        4       6         20
+[19] [19] = x > 5                                  7       12      18         44
+[20] ifFalse [19] goto L23                         4        8      11         39
+[21] imprimir "Es mayor que 5"                     3        6      10         46
+[22] goto L24                                      1        2       3         15
+[23] imprimir "no es mayor que 5"                  3        6      10         46
+[24] [24] = x < 5                                  7       12      18         44
+[25] ifFalse [24] goto L27                         4        8      11         39
+[26] imprimir "Es mayor que 5"                     3        6      10         46
+Epílogo (salida DOS INT 21h)                       2        4       5         55
+---------------------------------------------------------------------------------
+TOTAL ACUMULADO POR BLOQUES                       95      178     277       1607
+
+---------------------------------------------------------------------------------
+ 5. COSTO ADICIONAL OPCIONAL: RUTINAS EXTERNAS REQUERIDAS (rutinas_usadas.txt)
+---------------------------------------------------------------------------------
+Procedimiento externo                          Instr   Dragón   Bytes     Ciclos
+---------------------------------------------------------------------------------
+_RT_PRINT_NL                                      11       17      17        164
+_RT_PRINT_STR                                     14       20      22        164
+_RT_PRINT_INT                                     30       42      50        447
+_RT_COPY_STR                                      18       26      27        159
+_RT_READ_STR                                      28       45      58        313
+_RT_READ_INT                                      62       98     130        627
+_RT_ERR_DIV0                                       5       10      15        101
+---------------------------------------------------------------------------------
+Subtotal rutinas externas (.CODE)                168      258     319       1975
+TOTAL GLOBAL SI SE ENLAZAN RUTINAS (MAIN+RT)     263      436     596       3582
+=================================================================================

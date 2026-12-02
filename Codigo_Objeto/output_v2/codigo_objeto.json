@@ -96,7 +96,7 @@
     },
     {
       "linea": 11,
-      "codigo": "    var_x DW 0"
+      "codigo": "    ; Variables del programa"
     },
     {
       "linea": 12,

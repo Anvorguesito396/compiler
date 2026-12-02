@@ -29,4 +29,5 @@ python -X utf8 -B Codigo_Objeto/pruebas_codigo_objeto.py
 - `Codigo_Objeto/output_v2/codigo_objeto.asm`: ensamblador limpio obtenido directamente de los triplos optimizados (sin rutinas embebidas).
 - `Codigo_Objeto/output_v2/rutinas_usadas.txt`: extracto de `rutinas_8086.txt` con solo lo que llama `codigo_objeto.asm`, listo para copiar/pegar en `.DATA` y antes de `END MAIN`.
 - `Codigo_Objeto/output_v2/codigo_objeto.txt`: listado numerado del `.asm`.
-- `Codigo_Objeto/output_v2/codigo_objeto.json`: reporte estructurado de la traducción.
+- `Codigo_Objeto/output_v2/costos_codigo_objeto.txt`: reporte detallado del costo total y subcostos bajo el modelo del Libro del Dragón y el modelo arquitectónico Intel 8086 (bytes y ciclos).
+- `Codigo_Objeto/output_v2/codigo_objeto.json`: reporte estructurado de la traducción y costos.

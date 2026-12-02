@@ -53,6 +53,23 @@ def unir_asm_con_rutinas_txt(asm_limpio, rutinas_usadas_txt):
     return ensamblado
 
 
+def verificar_consistencia_costos(gen):
+    """Comprueba que la suma de todos los subcostos coincida exactamente con el costo total."""
+    c = gen['costos']
+    tm = c['total_codigo_objeto']
+    cats = c['subcostos_por_categoria']
+    bloques = c['subcostos_por_triplo']
+    mem = c['subcostos_memoria']
+
+    for campo in ('instrucciones', 'costo_dragon', 'bytes_8086', 'ciclos_8086'):
+        assert sum(x[campo] for x in cats) == tm[campo], f'Descuadre en categorías para {campo}'
+        assert sum(x[campo] for x in bloques) == tm[campo], f'Descuadre en bloques/triplos para {campo}'
+
+    assert mem['variables_bytes'] + mem['temporales_bytes'] + mem['literales_cadena_bytes'] == mem['total_data_programa_bytes']
+    assert tm['bytes_8086'] + mem['total_data_programa_bytes'] + mem['stack_bytes'] == mem['total_imagen_programa_bytes']
+    assert 'COSTO TOTAL (Libro del Dragón)' in gen['costos_txt']
+
+
 def verificar_asm_limpio(asm_texto):
     """Comprueba que el .asm de V2 solo tenga MAIN PROC y ningún _RT_* PROC ni _rt_* en .DATA."""
     procs = re.findall(r'^([A-Za-z_][A-Za-z0-9_]*)\s+PROC\b', asm_texto, flags=re.MULTILINE)
@@ -84,6 +101,7 @@ def main():
     datos_opt = json.loads((RAIZ / 'optimizador/output/triplos_optimizados.json').read_text(encoding='utf-8-sig'))
     gen_actual = generar_codigo_objeto_v2(datos_opt)
     verificar_asm_limpio(gen_actual['asm'])
+    verificar_consistencia_costos(gen_actual)
     asm_unido = unir_asm_con_rutinas_txt(gen_actual['asm'], gen_actual['rutinas_usadas_txt'])
     eje_actual = Simulador8086(asm_unido).ejecutar(('3', 'Hola V2'))
     esperado = ['44', '192', 'Hola V2', 'Error en tiempo de ejecucion: division entre cero']
@@ -115,6 +133,7 @@ def main():
         ref = ejecutar_referencia_16bit(t_opt, r['tabla_simbolos'], ent)
         gen = generar_codigo_objeto_v2(t_opt, tabla_simbolos=r['tabla_simbolos'])
         verificar_asm_limpio(gen['asm'])
+        verificar_consistencia_costos(gen)
         unido = unir_asm_con_rutinas_txt(gen['asm'], gen['rutinas_usadas_txt'])
         eje = Simulador8086(unido).ejecutar(ent)
         registrar(
