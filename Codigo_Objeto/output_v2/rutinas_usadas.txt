@@ -3,7 +3,6 @@
 ; =========================================================================
 
 ; 1) Pegar al final de la sección .DATA en codigo_objeto.asm:
-    _rt_msg_div0  DB 'Error en tiempo de ejecucion: division entre cero', 0
     _rt_inbuf     DB 127, 0, 128 DUP(0)
 
 ; 2) Pegar después de MAIN ENDP y antes de END MAIN en codigo_objeto.asm:
@@ -40,98 +39,6 @@ _RT_PSTR_END:
     POP AX
     RET
 _RT_PRINT_STR ENDP
-
-_RT_PRINT_INT PROC
-    PUSH AX
-    PUSH BX
-    PUSH CX
-    PUSH DX
-    CMP AX, 0
-    JGE _RT_PINT_POS
-    PUSH AX
-    MOV AH, 02h
-    MOV DL, '-'
-    INT 21h
-    POP AX
-    NEG AX
-_RT_PINT_POS:
-    MOV BX, 10
-    XOR CX, CX
-_RT_PINT_DIV:
-    XOR DX, DX
-    DIV BX
-    ADD DL, '0'
-    PUSH DX
-    INC CX
-    CMP AX, 0
-    JNE _RT_PINT_DIV
-_RT_PINT_OUT:
-    POP DX
-    MOV AH, 02h
-    INT 21h
-    LOOP _RT_PINT_OUT
-    POP DX
-    POP CX
-    POP BX
-    POP AX
-    RET
-_RT_PRINT_INT ENDP
-
-_RT_COPY_STR PROC
-    PUSH AX
-    PUSH CX
-    PUSH SI
-    PUSH DI
-    MOV CX, 127
-_RT_CSTR_LOOP:
-    MOV AL, [SI]
-    MOV [DI], AL
-    CMP AL, 0
-    JE _RT_CSTR_END
-    INC SI
-    INC DI
-    LOOP _RT_CSTR_LOOP
-    MOV BYTE PTR [DI], 0
-_RT_CSTR_END:
-    POP DI
-    POP SI
-    POP CX
-    POP AX
-    RET
-_RT_COPY_STR ENDP
-
-_RT_READ_STR PROC
-    PUSH AX
-    PUSH CX
-    PUSH DX
-    PUSH SI
-    PUSH DI
-    MOV BYTE PTR _rt_inbuf, 127
-    MOV BYTE PTR _rt_inbuf+1, 0
-    LEA DX, _rt_inbuf
-    MOV AH, 0Ah
-    INT 21h
-    CALL _RT_PRINT_NL
-    XOR CX, CX
-    MOV CL, _rt_inbuf+1
-    LEA SI, _rt_inbuf+2
-    CMP CX, 0
-    JE _RT_RSTR_TERM
-_RT_RSTR_COPY:
-    MOV AL, [SI]
-    MOV [DI], AL
-    INC SI
-    INC DI
-    LOOP _RT_RSTR_COPY
-_RT_RSTR_TERM:
-    MOV BYTE PTR [DI], 0
-    POP DI
-    POP SI
-    POP DX
-    POP CX
-    POP AX
-    RET
-_RT_READ_STR ENDP
 
 _RT_READ_INT PROC
     PUSH BX
@@ -204,11 +111,3 @@ _RT_RINT_DONE:
     POP BX
     RET
 _RT_READ_INT ENDP
-
-_RT_ERR_DIV0 PROC
-    LEA SI, _rt_msg_div0
-    CALL _RT_PRINT_STR
-    CALL _RT_PRINT_NL
-    MOV AX, 4C01h
-    INT 21h
-_RT_ERR_DIV0 ENDP

@@ -32,7 +32,7 @@ from Codigo_Objeto.GeneradorCodigoObjeto import (
 )
 
 RUTA_RUTINAS_TXT = Path(__file__).resolve().parent / 'rutinas_8086.txt'
-macros = "Macros.inc"
+macros = "libreria.inc"
 
 ORDEN_RUTINAS = [
     '_RT_PRINT_NL',
@@ -441,7 +441,6 @@ class GeneradorCodigoObjeto8086V2:
             '; Código objeto 8086 (V2) - Traducción directa de triplos optimizados',
             '; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)',
             '; =========================================================================',
-            f'INCLUDE {macros}',
             '',
             '.MODEL SMALL',
             '.STACK 100h',
@@ -462,6 +461,7 @@ class GeneradorCodigoObjeto8086V2:
         ])
         lineas_asm.extend(cuerpo)
         lineas_asm.append('MAIN ENDP')
+        lineas_asm.append(f'INCLUDE {macros}')
         if rutinas_lista:
             lineas_asm.extend([
                 '',

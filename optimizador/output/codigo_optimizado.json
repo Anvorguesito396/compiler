@@ -1,129 +1,41 @@
 {
   "exito": true,
-  "total_lineas": 31,
+  "total_lineas": 9,
   "codigo_optimizado": [
     {
       "linea": 1,
-      "codigo": "yu = \"Hola mundo\""
-    },
-    {
-      "linea": 2,
-      "codigo": "x = 36"
-    },
-    {
-      "linea": 3,
-      "codigo": "x = 44"
-    },
-    {
-      "linea": 4,
-      "codigo": "imprimir x"
-    },
-    {
-      "linea": 5,
       "codigo": "leer x"
     },
     {
+      "linea": 2,
+      "codigo": "t1 = x > 5"
+    },
+    {
+      "linea": 3,
+      "codigo": "ifFalse t1 goto L5"
+    },
+    {
+      "linea": 4,
+      "codigo": "imprimir \"Es mayor que 5\""
+    },
+    {
+      "linea": 5,
+      "codigo": "goto L6"
+    },
+    {
       "linea": 6,
-      "codigo": "t8 = x * 256"
+      "codigo": "L5:"
     },
     {
       "linea": 7,
-      "codigo": "t9 = t8 / 4"
-    },
-    {
-      "linea": 8,
-      "codigo": "x = t9"
-    },
-    {
-      "linea": 9,
-      "codigo": "imprimir x"
-    },
-    {
-      "linea": 10,
-      "codigo": "leer yu"
-    },
-    {
-      "linea": 11,
-      "codigo": "imprimir yu"
-    },
-    {
-      "linea": 12,
-      "codigo": "t14 = y + z"
-    },
-    {
-      "linea": 13,
-      "codigo": "x = t14"
-    },
-    {
-      "linea": 14,
-      "codigo": "t = x"
-    },
-    {
-      "linea": 15,
-      "codigo": "t19 = 4 * t"
-    },
-    {
-      "linea": 16,
-      "codigo": "t21 = 5 / t"
-    },
-    {
-      "linea": 17,
-      "codigo": "t22 = t19 - t21"
-    },
-    {
-      "linea": 18,
-      "codigo": "t24 = t22 + t"
-    },
-    {
-      "linea": 19,
-      "codigo": "z = t24"
-    },
-    {
-      "linea": 20,
-      "codigo": "t26 = x > 5"
-    },
-    {
-      "linea": 21,
-      "codigo": "ifFalse t26 goto L23"
-    },
-    {
-      "linea": 22,
-      "codigo": "imprimir \"Es mayor que 5\""
-    },
-    {
-      "linea": 23,
-      "codigo": "goto L24"
-    },
-    {
-      "linea": 24,
-      "codigo": "L23:"
-    },
-    {
-      "linea": 25,
       "codigo": "imprimir \"no es mayor que 5\""
     },
     {
-      "linea": 26,
-      "codigo": "L24:"
+      "linea": 8,
+      "codigo": "L6:"
     },
     {
-      "linea": 27,
-      "codigo": "t31 = x < 5"
-    },
-    {
-      "linea": 28,
-      "codigo": "ifFalse t31 goto L27"
-    },
-    {
-      "linea": 29,
-      "codigo": "imprimir \"Es mayor que 5\""
-    },
-    {
-      "linea": 30,
-      "codigo": "L27:"
-    },
-    {
-      "linea": 31,
+      "linea": 9,
       "codigo": "fin"
     }
   ]

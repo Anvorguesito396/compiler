@@ -1,31 +1,9 @@
- 1 |     yu = "Hola mundo"
- 2 |     x = 36
- 3 |     x = 44
- 4 |     imprimir x
- 5 |     leer x
- 6 |     t8 = x * 256
- 7 |     t9 = t8 / 4
- 8 |     x = t9
- 9 |     imprimir x
-10 |     leer yu
-11 |     imprimir yu
-12 |     t14 = y + z
-13 |     x = t14
-14 |     t = x
-15 |     t19 = 4 * t
-16 |     t21 = 5 / t
-17 |     t22 = t19 - t21
-18 |     t24 = t22 + t
-19 |     z = t24
-20 |     t26 = x > 5
-21 |     ifFalse t26 goto L23
-22 |     imprimir "Es mayor que 5"
-23 |     goto L24
-24 | L23:
-25 |     imprimir "no es mayor que 5"
-26 | L24:
-27 |     t31 = x < 5
-28 |     ifFalse t31 goto L27
-29 |     imprimir "Es mayor que 5"
-30 | L27:
-31 |     fin
+1 |     leer x
+2 |     t1 = x > 5
+3 |     ifFalse t1 goto L5
+4 |     imprimir "Es mayor que 5"
+5 |     goto L6
+6 | L5:
+7 |     imprimir "no es mayor que 5"
+8 | L6:
+9 |     fin

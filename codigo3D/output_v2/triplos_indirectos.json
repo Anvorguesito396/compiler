@@ -9,239 +9,43 @@
     2,
     3,
     4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33
+    5
   ],
   "triplos": [
     {
       "indice": 0,
-      "op": "=",
-      "arg1": "\"Hola mundo\"",
-      "arg2": "yu"
+      "op": "LEER",
+      "arg1": "x",
+      "arg2": ""
     },
     {
       "indice": 1,
-      "op": "MUL",
-      "arg1": "8",
-      "arg2": "5"
-    },
-    {
-      "indice": 2,
-      "op": "MENOS",
-      "arg1": "[1]",
-      "arg2": "4"
-    },
-    {
-      "indice": 3,
-      "op": "=",
-      "arg1": "[2]",
-      "arg2": "x"
-    },
-    {
-      "indice": 4,
-      "op": "MAS",
-      "arg1": "x",
-      "arg2": "8"
-    },
-    {
-      "indice": 5,
-      "op": "=",
-      "arg1": "[4]",
-      "arg2": "x"
-    },
-    {
-      "indice": 6,
-      "op": "IMPRIMIR",
-      "arg1": "x",
-      "arg2": ""
-    },
-    {
-      "indice": 7,
-      "op": "LEER",
-      "arg1": "x",
-      "arg2": ""
-    },
-    {
-      "indice": 8,
-      "op": "MUL",
-      "arg1": "x",
-      "arg2": "256"
-    },
-    {
-      "indice": 9,
-      "op": "DIV",
-      "arg1": "[8]",
-      "arg2": "4"
-    },
-    {
-      "indice": 10,
-      "op": "=",
-      "arg1": "[9]",
-      "arg2": "x"
-    },
-    {
-      "indice": 11,
-      "op": "IMPRIMIR",
-      "arg1": "x",
-      "arg2": ""
-    },
-    {
-      "indice": 12,
-      "op": "LEER",
-      "arg1": "yu",
-      "arg2": ""
-    },
-    {
-      "indice": 13,
-      "op": "IMPRIMIR",
-      "arg1": "yu",
-      "arg2": ""
-    },
-    {
-      "indice": 14,
-      "op": "MAS",
-      "arg1": "y",
-      "arg2": "z"
-    },
-    {
-      "indice": 15,
-      "op": "=",
-      "arg1": "[14]",
-      "arg2": "x"
-    },
-    {
-      "indice": 16,
-      "op": "MAS",
-      "arg1": "z",
-      "arg2": "y"
-    },
-    {
-      "indice": 17,
-      "op": "=",
-      "arg1": "[16]",
-      "arg2": "t"
-    },
-    {
-      "indice": 18,
-      "op": "MAS",
-      "arg1": "y",
-      "arg2": "z"
-    },
-    {
-      "indice": 19,
-      "op": "MUL",
-      "arg1": "4",
-      "arg2": "[18]"
-    },
-    {
-      "indice": 20,
-      "op": "MAS",
-      "arg1": "z",
-      "arg2": "y"
-    },
-    {
-      "indice": 21,
-      "op": "DIV",
-      "arg1": "5",
-      "arg2": "[20]"
-    },
-    {
-      "indice": 22,
-      "op": "MENOS",
-      "arg1": "[19]",
-      "arg2": "[21]"
-    },
-    {
-      "indice": 23,
-      "op": "MAS",
-      "arg1": "y",
-      "arg2": "z"
-    },
-    {
-      "indice": 24,
-      "op": "MAS",
-      "arg1": "[22]",
-      "arg2": "[23]"
-    },
-    {
-      "indice": 25,
-      "op": "=",
-      "arg1": "[24]",
-      "arg2": "z"
-    },
-    {
-      "indice": 26,
       "op": "MAYOR",
       "arg1": "x",
       "arg2": "5"
     },
     {
-      "indice": 27,
+      "indice": 2,
       "op": "JMPF",
-      "arg1": "[26]",
-      "arg2": 30
+      "arg1": "[1]",
+      "arg2": 5
     },
     {
-      "indice": 28,
+      "indice": 3,
       "op": "IMPRIMIR",
       "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     },
     {
-      "indice": 29,
+      "indice": 4,
       "op": "JMP",
       "arg1": "",
-      "arg2": 31
+      "arg2": 6
     },
     {
-      "indice": 30,
+      "indice": 5,
       "op": "IMPRIMIR",
       "arg1": "\"no es mayor que 5\"",
-      "arg2": ""
-    },
-    {
-      "indice": 31,
-      "op": "MENOR",
-      "arg1": "x",
-      "arg2": "5"
-    },
-    {
-      "indice": 32,
-      "op": "JMPF",
-      "arg1": "[31]",
-      "arg2": 34
-    },
-    {
-      "indice": 33,
-      "op": "IMPRIMIR",
-      "arg1": "\"Es mayor que 5\"",
       "arg2": ""
     }
   ]
