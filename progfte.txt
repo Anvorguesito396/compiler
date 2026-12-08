@@ -8,7 +8,7 @@ inicio
     leer(cal2);
     imprimir("Ingrese la calificicacion 3: ");
     leer(cal3);
-    imprimir("Ingrese la calificicacion : ");
+    imprimir("Ingrese la calificicacion 4: ");
     leer(cal4);
     x=cal1+cal2+cal3+cal4;
     x=x/4;
