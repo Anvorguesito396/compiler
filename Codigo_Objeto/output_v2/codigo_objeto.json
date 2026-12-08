@@ -2,9 +2,9 @@
   "exito": true,
   "version": "v2_sin_rutinas_embebidas",
   "arquitectura": "8086 (MASM/TASM/EMU8086, .MODEL SMALL)",
-  "entrada": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\optimizador\\output\\triplos_optimizados.json",
-  "simbolos": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\codigo3D\\output_v2\\analisis.json",
-  "archivo_rutinas_externo": "C:\\Users\\marss\\OneDrive\\Documentos\\GitHub\\compiler\\Codigo_Objeto\\rutinas_8086.txt",
+  "entrada": "C:\\Users\\Cesar\\Documents\\compiler\\optimizador\\output\\triplos_optimizados.json",
+  "simbolos": "C:\\Users\\Cesar\\Documents\\compiler\\codigo3D\\output_v2\\analisis.json",
+  "archivo_rutinas_externo": "C:\\Users\\Cesar\\Documents\\compiler\\Codigo_Objeto\\rutinas_8086.txt",
   "resumen": {
     "triplos_entrada": 19,
     "variables": 5,
@@ -972,27 +972,27 @@
     },
     {
       "linea": 5,
-      "codigo": "INCLUDE Macros.inc"
+      "codigo": ""
     },
     {
       "linea": 6,
-      "codigo": ""
-    },
-    {
-      "linea": 7,
       "codigo": ".MODEL SMALL"
     },
     {
-      "linea": 8,
+      "linea": 7,
       "codigo": ".STACK 100h"
     },
     {
-      "linea": 9,
+      "linea": 8,
       "codigo": ""
     },
     {
-      "linea": 10,
+      "linea": 9,
       "codigo": ".DATA"
+    },
+    {
+      "linea": 10,
+      "codigo": "    ; Variables del programa"
     },
     {
       "linea": 11,
@@ -1020,7 +1020,7 @@
     },
     {
       "linea": 17,
-      "codigo": "    ; Temporales de triplos"
+      "codigo": "    ; [Pegar aquí las variables auxiliares .DATA de rutinas_usadas.txt]"
     },
     {
       "linea": 18,

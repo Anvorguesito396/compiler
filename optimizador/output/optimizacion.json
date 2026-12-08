@@ -161,5 +161,6 @@
     "reduccion_por_fuerza": true
   },
   "cambios": [],
+  "cambios": [],
   "contrato": "Preservar E/S y errores; memoria final no observada; división entera //."
 }

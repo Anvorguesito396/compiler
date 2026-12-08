@@ -98,6 +98,7 @@ programa Ejemplo2
         │           │                   └── hijo:
         │           │                       └── id x [ent]
         │           ├── MAYOR
+        │           ├── MAYOR
         │           └── expresion  [ent]
         │               └── hijos:
         │                   └── termino  [ent]

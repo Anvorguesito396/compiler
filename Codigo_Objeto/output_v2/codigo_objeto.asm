@@ -2,7 +2,6 @@
 ; Código objeto 8086 (V2) - Traducción directa de triplos optimizados
 ; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)
 ; =========================================================================
-INCLUDE Macros.inc
 
 .MODEL SMALL
 .STACK 100h
@@ -118,7 +117,9 @@ L19:
     MOV AX, 4C00h
     INT 21h
 MAIN ENDP
+INCLUDE libreria.inc
 
+; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_READ_INT]
 ; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_READ_INT]
 
 END MAIN
