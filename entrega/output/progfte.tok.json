@@ -25,7 +25,7 @@
   },
   {
     "tipo": "ID",
-    "lexema": "x",
+    "lexema": "cal1",
     "linea": 3,
     "columna": 9
   },
@@ -33,840 +33,522 @@
     "tipo": "COMA",
     "lexema": ",",
     "linea": 3,
-    "columna": 10
+    "columna": 13
   },
   {
     "tipo": "ID",
-    "lexema": "javier",
+    "lexema": "cal2",
     "linea": 3,
-    "columna": 12
+    "columna": 14
   },
   {
-    "tipo": "PYC",
-    "lexema": ";",
+    "tipo": "COMA",
+    "lexema": ",",
     "linea": 3,
     "columna": 18
   },
   {
-    "tipo": "TIPO",
-    "lexema": "cad",
-    "linea": 4,
-    "columna": 5
-  },
-  {
     "tipo": "ID",
-    "lexema": "yu",
-    "linea": 4,
-    "columna": 9
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 4,
-    "columna": 11
-  },
-  {
-    "tipo": "CADENA",
-    "lexema": "\"Hola mundo\"",
-    "linea": 4,
-    "columna": 12
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 4,
-    "columna": 24
-  },
-  {
-    "tipo": "TIPO",
-    "lexema": "bool",
-    "linea": 5,
-    "columna": 5
-  },
-  {
-    "tipo": "ID",
-    "lexema": "a",
-    "linea": 5,
-    "columna": 10
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 5,
-    "columna": 11
-  },
-  {
-    "tipo": "TIPO",
-    "lexema": "ent",
-    "linea": 6,
-    "columna": 5
-  },
-  {
-    "tipo": "ID",
-    "lexema": "y",
-    "linea": 6,
-    "columna": 9
-  },
-  {
-    "tipo": "COMA",
-    "lexema": ",",
-    "linea": 6,
-    "columna": 10
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 6,
-    "columna": 11
-  },
-  {
-    "tipo": "COMA",
-    "lexema": ",",
-    "linea": 6,
-    "columna": 12
-  },
-  {
-    "tipo": "ID",
-    "lexema": "c",
-    "linea": 6,
-    "columna": 13
-  },
-  {
-    "tipo": "COMA",
-    "lexema": ",",
-    "linea": 6,
-    "columna": 14
-  },
-  {
-    "tipo": "ID",
-    "lexema": "t",
-    "linea": 6,
-    "columna": 15
-  },
-  {
-    "tipo": "COMA",
-    "lexema": ",",
-    "linea": 6,
-    "columna": 16
-  },
-  {
-    "tipo": "ID",
-    "lexema": "b",
-    "linea": 6,
-    "columna": 17
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 6,
-    "columna": 18
-  },
-  {
-    "tipo": "INICIO",
-    "lexema": "inicio",
-    "linea": 7,
-    "columna": 1
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 8,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 8,
-    "columna": 6
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "8",
-    "linea": 8,
-    "columna": 7
-  },
-  {
-    "tipo": "MUL",
-    "lexema": "*",
-    "linea": 8,
-    "columna": 8
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "5",
-    "linea": 8,
-    "columna": 9
-  },
-  {
-    "tipo": "MENOS",
-    "lexema": "-",
-    "linea": 8,
-    "columna": 10
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "4",
-    "linea": 8,
-    "columna": 11
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 8,
-    "columna": 12
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 9,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 9,
-    "columna": 6
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 9,
-    "columna": 7
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 9,
-    "columna": 8
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "8",
-    "linea": 9,
-    "columna": 9
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 9,
-    "columna": 10
-  },
-  {
-    "tipo": "IMPRIMIR",
-    "lexema": "imprimir",
-    "linea": 10,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 10,
-    "columna": 13
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 10,
-    "columna": 14
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 10,
-    "columna": 15
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 10,
-    "columna": 16
-  },
-  {
-    "tipo": "LEER",
-    "lexema": "leer",
-    "linea": 11,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 11,
-    "columna": 9
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 11,
-    "columna": 10
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 11,
-    "columna": 11
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 11,
-    "columna": 12
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 12,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 12,
-    "columna": 6
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 12,
-    "columna": 7
-  },
-  {
-    "tipo": "MUL",
-    "lexema": "*",
-    "linea": 12,
-    "columna": 8
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "256",
-    "linea": 12,
-    "columna": 9
-  },
-  {
-    "tipo": "DIV",
-    "lexema": "/",
-    "linea": 12,
-    "columna": 12
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "4",
-    "linea": 12,
-    "columna": 13
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 12,
-    "columna": 14
-  },
-  {
-    "tipo": "IMPRIMIR",
-    "lexema": "imprimir",
-    "linea": 13,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 13,
-    "columna": 13
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 13,
-    "columna": 14
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 13,
-    "columna": 15
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 13,
-    "columna": 16
-  },
-  {
-    "tipo": "LEER",
-    "lexema": "leer",
-    "linea": 14,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 14,
-    "columna": 9
-  },
-  {
-    "tipo": "ID",
-    "lexema": "yu",
-    "linea": 14,
-    "columna": 10
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 14,
-    "columna": 12
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 14,
-    "columna": 13
-  },
-  {
-    "tipo": "IMPRIMIR",
-    "lexema": "imprimir",
-    "linea": 15,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 15,
-    "columna": 13
-  },
-  {
-    "tipo": "ID",
-    "lexema": "yu",
-    "linea": 15,
-    "columna": 14
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 15,
-    "columna": 16
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 15,
-    "columna": 17
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 16,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 16,
-    "columna": 6
-  },
-  {
-    "tipo": "ID",
-    "lexema": "y",
-    "linea": 16,
-    "columna": 7
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 16,
-    "columna": 8
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 16,
-    "columna": 9
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 16,
-    "columna": 10
-  },
-  {
-    "tipo": "ID",
-    "lexema": "t",
-    "linea": 17,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 17,
-    "columna": 6
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 17,
-    "columna": 7
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 17,
-    "columna": 8
-  },
-  {
-    "tipo": "ID",
-    "lexema": "y",
-    "linea": 17,
-    "columna": 9
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 17,
-    "columna": 10
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 18,
-    "columna": 5
-  },
-  {
-    "tipo": "ASIG",
-    "lexema": "=",
-    "linea": 18,
-    "columna": 6
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "4",
-    "linea": 18,
-    "columna": 7
-  },
-  {
-    "tipo": "MUL",
-    "lexema": "*",
-    "linea": 18,
-    "columna": 8
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 18,
-    "columna": 9
-  },
-  {
-    "tipo": "ID",
-    "lexema": "y",
-    "linea": 18,
-    "columna": 10
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 18,
-    "columna": 11
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 18,
-    "columna": 12
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 18,
-    "columna": 13
-  },
-  {
-    "tipo": "MENOS",
-    "lexema": "-",
-    "linea": 18,
-    "columna": 14
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "5",
-    "linea": 18,
-    "columna": 15
-  },
-  {
-    "tipo": "DIV",
-    "lexema": "/",
-    "linea": 18,
-    "columna": 16
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 18,
-    "columna": 17
-  },
-  {
-    "tipo": "ID",
-    "lexema": "z",
-    "linea": 18,
-    "columna": 18
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 18,
+    "lexema": "cal3",
+    "linea": 3,
     "columna": 19
   },
   {
-    "tipo": "ID",
-    "lexema": "y",
-    "linea": 18,
-    "columna": 20
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 18,
-    "columna": 21
-  },
-  {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 18,
-    "columna": 22
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 18,
+    "tipo": "COMA",
+    "lexema": ",",
+    "linea": 3,
     "columna": 23
   },
   {
     "tipo": "ID",
-    "lexema": "y",
-    "linea": 18,
+    "lexema": "cal4",
+    "linea": 3,
     "columna": 24
   },
   {
-    "tipo": "MAS",
-    "lexema": "+",
-    "linea": 18,
-    "columna": 25
+    "tipo": "COMA",
+    "lexema": ",",
+    "linea": 3,
+    "columna": 28
   },
   {
     "tipo": "ID",
-    "lexema": "z",
-    "linea": 18,
-    "columna": 26
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 18,
-    "columna": 27
+    "lexema": "x",
+    "linea": 3,
+    "columna": 29
   },
   {
     "tipo": "PYC",
     "lexema": ";",
-    "linea": 18,
-    "columna": 28
+    "linea": 3,
+    "columna": 30
   },
   {
-    "tipo": "SI",
-    "lexema": "si",
-    "linea": 19,
+    "tipo": "INICIO",
+    "lexema": "inicio",
+    "linea": 4,
+    "columna": 1
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 5,
     "columna": 5
   },
   {
     "tipo": "IPAREN",
     "lexema": "(",
-    "linea": 19,
+    "linea": 5,
+    "columna": 13
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Ingrese la calificicacion 1: \"",
+    "linea": 5,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 5,
+    "columna": 45
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 5,
+    "columna": 46
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 6,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 6,
+    "columna": 9
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal1",
+    "linea": 6,
+    "columna": 10
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 6,
+    "columna": 14
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 6,
+    "columna": 15
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 7,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 7,
+    "columna": 13
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Ingrese la calificicacion 2: \"",
+    "linea": 7,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 7,
+    "columna": 45
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 7,
+    "columna": 46
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 8,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 8,
+    "columna": 9
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal2",
+    "linea": 8,
+    "columna": 10
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 8,
+    "columna": 14
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 8,
+    "columna": 15
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 9,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 9,
+    "columna": 13
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Ingrese la calificicacion 3: \"",
+    "linea": 9,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 9,
+    "columna": 45
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 9,
+    "columna": 46
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 10,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 10,
+    "columna": 9
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal3",
+    "linea": 10,
+    "columna": 10
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 10,
+    "columna": 14
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 10,
+    "columna": 15
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 11,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 11,
+    "columna": 13
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Ingrese la calificicacion : \"",
+    "linea": 11,
+    "columna": 14
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 11,
+    "columna": 44
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 11,
+    "columna": 45
+  },
+  {
+    "tipo": "LEER",
+    "lexema": "leer",
+    "linea": 12,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 12,
+    "columna": 9
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal4",
+    "linea": 12,
+    "columna": 10
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 12,
+    "columna": 14
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 12,
+    "columna": 15
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 13,
+    "columna": 5
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 13,
+    "columna": 6
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal1",
+    "linea": 13,
+    "columna": 7
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "linea": 13,
+    "columna": 11
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal2",
+    "linea": 13,
+    "columna": 12
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "linea": 13,
+    "columna": 16
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal3",
+    "linea": 13,
+    "columna": 17
+  },
+  {
+    "tipo": "MAS",
+    "lexema": "+",
+    "linea": 13,
+    "columna": 21
+  },
+  {
+    "tipo": "ID",
+    "lexema": "cal4",
+    "linea": 13,
+    "columna": 22
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 13,
+    "columna": 26
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 14,
+    "columna": 5
+  },
+  {
+    "tipo": "ASIG",
+    "lexema": "=",
+    "linea": 14,
+    "columna": 6
+  },
+  {
+    "tipo": "ID",
+    "lexema": "x",
+    "linea": 14,
+    "columna": 7
+  },
+  {
+    "tipo": "DIV",
+    "lexema": "/",
+    "linea": 14,
+    "columna": 8
+  },
+  {
+    "tipo": "NUMERO",
+    "lexema": "4",
+    "linea": 14,
+    "columna": 9
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 14,
+    "columna": 10
+  },
+  {
+    "tipo": "SI",
+    "lexema": "si",
+    "linea": 16,
+    "columna": 5
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 16,
     "columna": 8
   },
   {
     "tipo": "ID",
     "lexema": "x",
-    "linea": 19,
+    "linea": 16,
     "columna": 9
   },
   {
     "tipo": "MAYOR",
     "lexema": ">",
-    "linea": 19,
+    "linea": 16,
     "columna": 10
   },
   {
     "tipo": "NUMERO",
-    "lexema": "5",
-    "linea": 19,
+    "lexema": "70",
+    "linea": 16,
     "columna": 11
   },
   {
     "tipo": "DPAREN",
     "lexema": ")",
-    "linea": 19,
-    "columna": 12
+    "linea": 16,
+    "columna": 13
   },
   {
     "tipo": "ENTONCES",
     "lexema": "entonces",
-    "linea": 19,
-    "columna": 14
+    "linea": 16,
+    "columna": 15
   },
   {
     "tipo": "IMPRIMIR",
     "lexema": "imprimir",
-    "linea": 20,
+    "linea": 17,
     "columna": 9
   },
   {
     "tipo": "IPAREN",
     "lexema": "(",
-    "linea": 20,
+    "linea": 17,
     "columna": 17
   },
   {
     "tipo": "CADENA",
-    "lexema": "\"Es mayor que 5\"",
-    "linea": 20,
+    "lexema": "\"Aprobado\"",
+    "linea": 17,
     "columna": 18
   },
   {
     "tipo": "DPAREN",
     "lexema": ")",
-    "linea": 20,
-    "columna": 34
+    "linea": 17,
+    "columna": 28
   },
   {
     "tipo": "PYC",
     "lexema": ";",
-    "linea": 20,
-    "columna": 35
+    "linea": 17,
+    "columna": 29
   },
   {
     "tipo": "SINO",
     "lexema": "sino",
+    "linea": 18,
+    "columna": 5
+  },
+  {
+    "tipo": "IMPRIMIR",
+    "lexema": "imprimir",
+    "linea": 19,
+    "columna": 9
+  },
+  {
+    "tipo": "IPAREN",
+    "lexema": "(",
+    "linea": 19,
+    "columna": 17
+  },
+  {
+    "tipo": "CADENA",
+    "lexema": "\"Reprobado\"",
+    "linea": 19,
+    "columna": 18
+  },
+  {
+    "tipo": "DPAREN",
+    "lexema": ")",
+    "linea": 19,
+    "columna": 29
+  },
+  {
+    "tipo": "PYC",
+    "lexema": ";",
+    "linea": 19,
+    "columna": 30
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
+    "linea": 20,
+    "columna": 5
+  },
+  {
+    "tipo": "FIN",
+    "lexema": "fin",
     "linea": 21,
-    "columna": 5
-  },
-  {
-    "tipo": "IMPRIMIR",
-    "lexema": "imprimir",
-    "linea": 22,
-    "columna": 9
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 22,
-    "columna": 17
-  },
-  {
-    "tipo": "CADENA",
-    "lexema": "\"no es mayor que 5\"",
-    "linea": 22,
-    "columna": 18
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 22,
-    "columna": 37
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 22,
-    "columna": 38
-  },
-  {
-    "tipo": "FIN",
-    "lexema": "fin",
-    "linea": 23,
-    "columna": 5
-  },
-  {
-    "tipo": "SI",
-    "lexema": "si",
-    "linea": 24,
-    "columna": 5
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 24,
-    "columna": 8
-  },
-  {
-    "tipo": "ID",
-    "lexema": "x",
-    "linea": 24,
-    "columna": 9
-  },
-  {
-    "tipo": "MENOR",
-    "lexema": "<",
-    "linea": 24,
-    "columna": 10
-  },
-  {
-    "tipo": "NUMERO",
-    "lexema": "5",
-    "linea": 24,
-    "columna": 11
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 24,
-    "columna": 12
-  },
-  {
-    "tipo": "ENTONCES",
-    "lexema": "entonces",
-    "linea": 24,
-    "columna": 14
-  },
-  {
-    "tipo": "IMPRIMIR",
-    "lexema": "imprimir",
-    "linea": 25,
-    "columna": 9
-  },
-  {
-    "tipo": "IPAREN",
-    "lexema": "(",
-    "linea": 25,
-    "columna": 17
-  },
-  {
-    "tipo": "CADENA",
-    "lexema": "\"Es mayor que 5\"",
-    "linea": 25,
-    "columna": 18
-  },
-  {
-    "tipo": "DPAREN",
-    "lexema": ")",
-    "linea": 25,
-    "columna": 34
-  },
-  {
-    "tipo": "PYC",
-    "lexema": ";",
-    "linea": 25,
-    "columna": 35
-  },
-  {
-    "tipo": "FIN",
-    "lexema": "fin",
-    "linea": 26,
-    "columna": 5
-  },
-  {
-    "tipo": "FIN",
-    "lexema": "fin",
-    "linea": 27,
     "columna": 1
   },
   {
     "tipo": "EOF",
     "lexema": "",
-    "linea": 27,
+    "linea": 21,
     "columna": 4
   }
 ]

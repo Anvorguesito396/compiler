@@ -2,32 +2,56 @@
   "exito": true,
   "instrucciones": [
     {
-      "op": "=",
-      "a": "\"Hola mundo\"",
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion 1: \"",
       "b": "",
-      "dest": "yu",
+      "dest": null,
       "salto": null,
       "origen": 0
     },
     {
-      "op": "=",
-      "a": "36",
+      "op": "LEER",
+      "a": "",
       "b": "",
-      "dest": "x",
+      "dest": "cal1",
+      "salto": null,
+      "origen": 1
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion 2: \"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 2
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal2",
       "salto": null,
       "origen": 3
     },
     {
-      "op": "=",
-      "a": "44",
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion 3: \"",
       "b": "",
-      "dest": "x",
+      "dest": null,
+      "salto": null,
+      "origen": 4
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal3",
       "salto": null,
       "origen": 5
     },
     {
       "op": "IMPRIMIR",
-      "a": "x",
+      "a": "\"Ingrese la calificicacion : \"",
       "b": "",
       "dest": null,
       "salto": null,
@@ -37,502 +61,105 @@
       "op": "LEER",
       "a": "",
       "b": "",
-      "dest": "x",
+      "dest": "cal4",
       "salto": null,
       "origen": 7
     },
     {
-      "op": "MUL",
-      "a": "x",
-      "b": "256",
+      "op": "MAS",
+      "a": "cal1",
+      "b": "cal2",
       "dest": "@8",
       "salto": null,
       "origen": 8
     },
     {
-      "op": "DIV",
+      "op": "MAS",
       "a": "@8",
-      "b": "4",
+      "b": "cal3",
       "dest": "@9",
       "salto": null,
       "origen": 9
     },
     {
-      "op": "=",
+      "op": "MAS",
       "a": "@9",
-      "b": "",
-      "dest": "x",
+      "b": "cal4",
+      "dest": "@10",
       "salto": null,
       "origen": 10
     },
     {
-      "op": "IMPRIMIR",
-      "a": "x",
+      "op": "=",
+      "a": "@10",
       "b": "",
-      "dest": null,
+      "dest": "x",
       "salto": null,
       "origen": 11
     },
     {
-      "op": "LEER",
-      "a": "",
-      "b": "",
-      "dest": "yu",
+      "op": "DIV",
+      "a": "x",
+      "b": "4",
+      "dest": "@12",
       "salto": null,
       "origen": 12
     },
     {
-      "op": "IMPRIMIR",
-      "a": "yu",
+      "op": "=",
+      "a": "@12",
       "b": "",
-      "dest": null,
+      "dest": "x",
       "salto": null,
       "origen": 13
     },
     {
-      "op": "MAS",
-      "a": "y",
-      "b": "z",
+      "op": "MAYOR",
+      "a": "x",
+      "b": "70",
       "dest": "@14",
       "salto": null,
       "origen": 14
     },
     {
-      "op": "=",
+      "op": "JMPF",
       "a": "@14",
       "b": "",
-      "dest": "x",
-      "salto": null,
+      "dest": null,
+      "salto": 18,
       "origen": 15
     },
     {
-      "op": "=",
-      "a": "x",
-      "b": "",
-      "dest": "t",
-      "salto": null,
-      "origen": 17
-    },
-    {
-      "op": "MUL",
-      "a": "4",
-      "b": "t",
-      "dest": "@19",
-      "salto": null,
-      "origen": 19
-    },
-    {
-      "op": "DIV",
-      "a": "5",
-      "b": "t",
-      "dest": "@21",
-      "salto": null,
-      "origen": 21
-    },
-    {
-      "op": "MENOS",
-      "a": "@19",
-      "b": "@21",
-      "dest": "@22",
-      "salto": null,
-      "origen": 22
-    },
-    {
-      "op": "MAS",
-      "a": "@22",
-      "b": "t",
-      "dest": "@24",
-      "salto": null,
-      "origen": 24
-    },
-    {
-      "op": "=",
-      "a": "@24",
-      "b": "",
-      "dest": "z",
-      "salto": null,
-      "origen": 25
-    },
-    {
-      "op": "MAYOR",
-      "a": "x",
-      "b": "5",
-      "dest": "@26",
-      "salto": null,
-      "origen": 26
-    },
-    {
-      "op": "JMPF",
-      "a": "@26",
-      "b": "",
-      "dest": null,
-      "salto": 23,
-      "origen": 27
-    },
-    {
       "op": "IMPRIMIR",
-      "a": "\"Es mayor que 5\"",
+      "a": "\"Aprobado\"",
       "b": "",
       "dest": null,
       "salto": null,
-      "origen": 28
+      "origen": 16
     },
     {
       "op": "JMP",
       "a": "",
       "b": "",
       "dest": null,
-      "salto": 24,
-      "origen": 29
+      "salto": 19,
+      "origen": 17
     },
     {
       "op": "IMPRIMIR",
-      "a": "\"no es mayor que 5\"",
+      "a": "\"Reprobado\"",
       "b": "",
       "dest": null,
       "salto": null,
-      "origen": 30
-    },
-    {
-      "op": "MENOR",
-      "a": "x",
-      "b": "5",
-      "dest": "@31",
-      "salto": null,
-      "origen": 31
-    },
-    {
-      "op": "JMPF",
-      "a": "@31",
-      "b": "",
-      "dest": null,
-      "salto": 27,
-      "origen": 32
-    },
-    {
-      "op": "IMPRIMIR",
-      "a": "\"Es mayor que 5\"",
-      "b": "",
-      "dest": null,
-      "salto": null,
-      "origen": 33
+      "origen": 18
     }
   ],
   "resumen": {
-    "antes": 34,
-    "despues": 27,
-    "pasadas": 2,
+    "antes": 19,
+    "despues": 19,
+    "pasadas": 1,
     "reduccion_por_fuerza": true
   },
-  "cambios": [
-    {
-      "pasada": 1,
-      "origen": 1,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MUL",
-        "a": "8",
-        "b": "5",
-        "dest": "@1",
-        "salto": null,
-        "origen": 1
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "40",
-        "b": "",
-        "dest": "@1",
-        "salto": null,
-        "origen": 1
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 2,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MENOS",
-        "a": "@1",
-        "b": "4",
-        "dest": "@2",
-        "salto": null,
-        "origen": 2
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "36",
-        "b": "",
-        "dest": "@2",
-        "salto": null,
-        "origen": 2
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 3,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "=",
-        "a": "@2",
-        "b": "",
-        "dest": "x",
-        "salto": null,
-        "origen": 3
-      },
-      "despues": {
-        "op": "=",
-        "a": "36",
-        "b": "",
-        "dest": "x",
-        "salto": null,
-        "origen": 3
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 4,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "x",
-        "b": "8",
-        "dest": "@4",
-        "salto": null,
-        "origen": 4
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "44",
-        "b": "",
-        "dest": "@4",
-        "salto": null,
-        "origen": 4
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 5,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "=",
-        "a": "@4",
-        "b": "",
-        "dest": "x",
-        "salto": null,
-        "origen": 5
-      },
-      "despues": {
-        "op": "=",
-        "a": "44",
-        "b": "",
-        "dest": "x",
-        "salto": null,
-        "origen": 5
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 16,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "z",
-        "b": "y",
-        "dest": "@16",
-        "salto": null,
-        "origen": 16
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "@14",
-        "b": "",
-        "dest": "@16",
-        "salto": null,
-        "origen": 16
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 17,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "=",
-        "a": "@16",
-        "b": "",
-        "dest": "t",
-        "salto": null,
-        "origen": 17
-      },
-      "despues": {
-        "op": "=",
-        "a": "x",
-        "b": "",
-        "dest": "t",
-        "salto": null,
-        "origen": 17
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 18,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "y",
-        "b": "z",
-        "dest": "@18",
-        "salto": null,
-        "origen": 18
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "@14",
-        "b": "",
-        "dest": "@18",
-        "salto": null,
-        "origen": 18
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 19,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MUL",
-        "a": "4",
-        "b": "@18",
-        "dest": "@19",
-        "salto": null,
-        "origen": 19
-      },
-      "despues": {
-        "op": "MUL",
-        "a": "4",
-        "b": "t",
-        "dest": "@19",
-        "salto": null,
-        "origen": 19
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 20,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "z",
-        "b": "y",
-        "dest": "@20",
-        "salto": null,
-        "origen": 20
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "@14",
-        "b": "",
-        "dest": "@20",
-        "salto": null,
-        "origen": 20
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 21,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "DIV",
-        "a": "5",
-        "b": "@20",
-        "dest": "@21",
-        "salto": null,
-        "origen": 21
-      },
-      "despues": {
-        "op": "DIV",
-        "a": "5",
-        "b": "t",
-        "dest": "@21",
-        "salto": null,
-        "origen": 21
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 23,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "y",
-        "b": "z",
-        "dest": "@23",
-        "salto": null,
-        "origen": 23
-      },
-      "despues": {
-        "op": "COPIA",
-        "a": "@14",
-        "b": "",
-        "dest": "@23",
-        "salto": null,
-        "origen": 23
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 24,
-      "tecnica": "valores, expresiones disponibles o mirilla",
-      "antes": {
-        "op": "MAS",
-        "a": "@22",
-        "b": "@23",
-        "dest": "@24",
-        "salto": null,
-        "origen": 24
-      },
-      "despues": {
-        "op": "MAS",
-        "a": "@22",
-        "b": "t",
-        "dest": "@24",
-        "salto": null,
-        "origen": 24
-      }
-    },
-    {
-      "pasada": 1,
-      "origen": 23,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 20,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 18,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 16,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 4,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 2,
-      "tecnica": "código muerto o salto redundante"
-    },
-    {
-      "pasada": 1,
-      "origen": 1,
-      "tecnica": "código muerto o salto redundante"
-    }
-  ],
+  "cambios": [],
   "contrato": "Preservar E/S y errores; memoria final no observada; división entera //."
 }

@@ -1,129 +1,93 @@
 {
   "exito": true,
-  "total_lineas": 31,
+  "total_lineas": 22,
   "codigo_optimizado": [
     {
       "linea": 1,
-      "codigo": "yu = \"Hola mundo\""
+      "codigo": "imprimir \"Ingrese la calificicacion 1: \""
     },
     {
       "linea": 2,
-      "codigo": "x = 36"
+      "codigo": "leer cal1"
     },
     {
       "linea": 3,
-      "codigo": "x = 44"
+      "codigo": "imprimir \"Ingrese la calificicacion 2: \""
     },
     {
       "linea": 4,
-      "codigo": "imprimir x"
+      "codigo": "leer cal2"
     },
     {
       "linea": 5,
-      "codigo": "leer x"
+      "codigo": "imprimir \"Ingrese la calificicacion 3: \""
     },
     {
       "linea": 6,
-      "codigo": "t8 = x * 256"
+      "codigo": "leer cal3"
     },
     {
       "linea": 7,
-      "codigo": "t9 = t8 / 4"
+      "codigo": "imprimir \"Ingrese la calificicacion : \""
     },
     {
       "linea": 8,
-      "codigo": "x = t9"
+      "codigo": "leer cal4"
     },
     {
       "linea": 9,
-      "codigo": "imprimir x"
+      "codigo": "t8 = cal1 + cal2"
     },
     {
       "linea": 10,
-      "codigo": "leer yu"
+      "codigo": "t9 = t8 + cal3"
     },
     {
       "linea": 11,
-      "codigo": "imprimir yu"
+      "codigo": "t10 = t9 + cal4"
     },
     {
       "linea": 12,
-      "codigo": "t14 = y + z"
+      "codigo": "x = t10"
     },
     {
       "linea": 13,
-      "codigo": "x = t14"
+      "codigo": "t12 = x / 4"
     },
     {
       "linea": 14,
-      "codigo": "t = x"
+      "codigo": "x = t12"
     },
     {
       "linea": 15,
-      "codigo": "t19 = 4 * t"
+      "codigo": "t14 = x > 70"
     },
     {
       "linea": 16,
-      "codigo": "t21 = 5 / t"
+      "codigo": "ifFalse t14 goto L18"
     },
     {
       "linea": 17,
-      "codigo": "t22 = t19 - t21"
+      "codigo": "imprimir \"Aprobado\""
     },
     {
       "linea": 18,
-      "codigo": "t24 = t22 + t"
+      "codigo": "goto L19"
     },
     {
       "linea": 19,
-      "codigo": "z = t24"
+      "codigo": "L18:"
     },
     {
       "linea": 20,
-      "codigo": "t26 = x > 5"
+      "codigo": "imprimir \"Reprobado\""
     },
     {
       "linea": 21,
-      "codigo": "ifFalse t26 goto L23"
+      "codigo": "L19:"
     },
     {
       "linea": 22,
-      "codigo": "imprimir \"Es mayor que 5\""
-    },
-    {
-      "linea": 23,
-      "codigo": "goto L24"
-    },
-    {
-      "linea": 24,
-      "codigo": "L23:"
-    },
-    {
-      "linea": 25,
-      "codigo": "imprimir \"no es mayor que 5\""
-    },
-    {
-      "linea": 26,
-      "codigo": "L24:"
-    },
-    {
-      "linea": 27,
-      "codigo": "t31 = x < 5"
-    },
-    {
-      "linea": 28,
-      "codigo": "ifFalse t31 goto L27"
-    },
-    {
-      "linea": 29,
-      "codigo": "imprimir \"Es mayor que 5\""
-    },
-    {
-      "linea": 30,
-      "codigo": "L27:"
-    },
-    {
-      "linea": 31,
       "codigo": "fin"
     }
   ]

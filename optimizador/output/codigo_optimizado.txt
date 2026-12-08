@@ -1,31 +1,22 @@
- 1 |     yu = "Hola mundo"
- 2 |     x = 36
- 3 |     x = 44
- 4 |     imprimir x
- 5 |     leer x
- 6 |     t8 = x * 256
- 7 |     t9 = t8 / 4
- 8 |     x = t9
- 9 |     imprimir x
-10 |     leer yu
-11 |     imprimir yu
-12 |     t14 = y + z
-13 |     x = t14
-14 |     t = x
-15 |     t19 = 4 * t
-16 |     t21 = 5 / t
-17 |     t22 = t19 - t21
-18 |     t24 = t22 + t
-19 |     z = t24
-20 |     t26 = x > 5
-21 |     ifFalse t26 goto L23
-22 |     imprimir "Es mayor que 5"
-23 |     goto L24
-24 | L23:
-25 |     imprimir "no es mayor que 5"
-26 | L24:
-27 |     t31 = x < 5
-28 |     ifFalse t31 goto L27
-29 |     imprimir "Es mayor que 5"
-30 | L27:
-31 |     fin
+ 1 |     imprimir "Ingrese la calificicacion 1: "
+ 2 |     leer cal1
+ 3 |     imprimir "Ingrese la calificicacion 2: "
+ 4 |     leer cal2
+ 5 |     imprimir "Ingrese la calificicacion 3: "
+ 6 |     leer cal3
+ 7 |     imprimir "Ingrese la calificicacion : "
+ 8 |     leer cal4
+ 9 |     t8 = cal1 + cal2
+10 |     t9 = t8 + cal3
+11 |     t10 = t9 + cal4
+12 |     x = t10
+13 |     t12 = x / 4
+14 |     x = t12
+15 |     t14 = x > 70
+16 |     ifFalse t14 goto L18
+17 |     imprimir "Aprobado"
+18 |     goto L19
+19 | L18:
+20 |     imprimir "Reprobado"
+21 | L19:
+22 |     fin

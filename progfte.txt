@@ -1,27 +1,21 @@
 programa Ejemplo2
 declarar
-    ent x, javier;
-    cad yu="Hola mundo";
-    bool a;
-    ent y,z,c,t,b;
+    ent cal1,cal2,cal3,cal4,x;
 inicio
-    x=8*5-4;
-    x=x+8;
-    imprimir(x);
-    leer(x);
-    x=x*256/4;
-    imprimir(x);
-    leer(yu);
-    imprimir(yu);
-    x=y+z;
-    t=z+y;
-    z=4*(y+z)-5/(z+y)+(y+z);
-    si (x>5) entonces
-        imprimir("Es mayor que 5");
+    imprimir("Ingrese la calificicacion 1: ");
+    leer(cal1);
+    imprimir("Ingrese la calificicacion 2: ");
+    leer(cal2);
+    imprimir("Ingrese la calificicacion 3: ");
+    leer(cal3);
+    imprimir("Ingrese la calificicacion : ");
+    leer(cal4);
+    x=cal1+cal2+cal3+cal4;
+    x=x/4;
+    
+    si (x>70) entonces
+        imprimir("Aprobado");
     sino
-        imprimir("no es mayor que 5");
-    fin 
-    si (x<5) entonces
-        imprimir("Es mayor que 5");
-    fin   
+        imprimir("Reprobado");
+    fin  
 fin

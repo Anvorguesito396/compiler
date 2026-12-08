@@ -9,163 +9,116 @@
   9 | 
  10 | .DATA
  11 |     ; Variables del programa
- 12 |     var_yu DB 128 DUP(0)
- 13 |     var_x DW 0
- 14 |     var_y DW 0
- 15 |     var_z DW 0
- 16 |     var_t DW 0
+ 12 |     var_cal1 DW 0
+ 13 |     var_cal2 DW 0
+ 14 |     var_cal3 DW 0
+ 15 |     var_cal4 DW 0
+ 16 |     var_x DW 0
  17 |     ; Temporales de triplos
- 18 |     tmp_5 DW 0
- 19 |     tmp_6 DW 0
- 20 |     tmp_11 DW 0
- 21 |     tmp_14 DW 0
- 22 |     tmp_15 DW 0
- 23 |     tmp_16 DW 0
- 24 |     tmp_17 DW 0
- 25 |     tmp_19 DW 0
- 26 |     tmp_24 DW 0
- 27 |     ; Literales de cadena (ASCIIZ)
- 28 |     str_0 DB 'Hola mundo', 0
- 29 |     str_1 DB 'Es mayor que 5', 0
- 30 |     str_2 DB 'no es mayor que 5', 0
- 31 |     ; [Pegar aquí las variables auxiliares .DATA de rutinas_usadas.txt]
- 32 | 
- 33 | .CODE
- 34 | MAIN PROC
- 35 |     MOV AX, @DATA
- 36 |     MOV DS, AX
- 37 |     MOV ES, AX
- 38 | 
- 39 |     ; [0] yu = "Hola mundo"
- 40 |     LEA SI, str_0
- 41 |     LEA DI, var_yu
- 42 |     CALL _RT_COPY_STR
- 43 |     ; [1] x = 36
- 44 |     MOV AX, 36
- 45 |     MOV var_x, AX
- 46 |     ; [2] x = 44
- 47 |     MOV AX, 44
- 48 |     MOV var_x, AX
- 49 |     ; [3] imprimir x
- 50 |     MOV AX, var_x
- 51 |     CALL _RT_PRINT_INT
- 52 |     CALL _RT_PRINT_NL
- 53 |     ; [4] leer x
- 54 |     CALL _RT_READ_INT
- 55 |     MOV var_x, AX
- 56 |     ; [5] [5] = x * 256
- 57 |     MOV AX, var_x
- 58 |     MOV BX, 256
- 59 |     IMUL BX
- 60 |     MOV tmp_5, AX
- 61 |     ; [6] [6] = [5] / 4
- 62 |     MOV AX, tmp_5
- 63 |     CWD
- 64 |     MOV BX, 4
- 65 |     IDIV BX
- 66 |     MOV tmp_6, AX
- 67 |     ; [7] x = [6]
- 68 |     MOV AX, tmp_6
- 69 |     MOV var_x, AX
- 70 |     ; [8] imprimir x
- 71 |     MOV AX, var_x
- 72 |     CALL _RT_PRINT_INT
- 73 |     CALL _RT_PRINT_NL
- 74 |     ; [9] leer yu
- 75 |     LEA DI, var_yu
- 76 |     CALL _RT_READ_STR
- 77 |     ; [10] imprimir yu
- 78 |     LEA SI, var_yu
- 79 |     CALL _RT_PRINT_STR
- 80 |     CALL _RT_PRINT_NL
- 81 |     ; [11] [11] = y + z
- 82 |     MOV AX, var_y
- 83 |     ADD AX, var_z
- 84 |     MOV tmp_11, AX
- 85 |     ; [12] x = [11]
- 86 |     MOV AX, tmp_11
- 87 |     MOV var_x, AX
- 88 |     ; [13] t = x
- 89 |     MOV AX, var_x
- 90 |     MOV var_t, AX
- 91 |     ; [14] [14] = 4 * t
- 92 |     MOV AX, 4
- 93 |     MOV BX, var_t
- 94 |     IMUL BX
- 95 |     MOV tmp_14, AX
- 96 |     ; [15] [15] = 5 / t
- 97 |     MOV AX, 5
- 98 |     CWD
- 99 |     MOV BX, var_t
-100 |     CMP BX, 0
-101 |     JNE _DIV_OK_15
-102 |     CALL _RT_ERR_DIV0
-103 | _DIV_OK_15:
-104 |     IDIV BX
-105 |     MOV tmp_15, AX
-106 |     ; [16] [16] = [14] - [15]
-107 |     MOV AX, tmp_14
-108 |     SUB AX, tmp_15
-109 |     MOV tmp_16, AX
-110 |     ; [17] [17] = [16] + t
-111 |     MOV AX, tmp_16
-112 |     ADD AX, var_t
-113 |     MOV tmp_17, AX
-114 |     ; [18] z = [17]
-115 |     MOV AX, tmp_17
-116 |     MOV var_z, AX
-117 |     ; [19] [19] = x > 5
-118 |     MOV AX, var_x
-119 |     MOV BX, 5
-120 |     CMP AX, BX
-121 |     MOV AX, 1
-122 |     JG _CMP_T_19
-123 |     XOR AX, AX
-124 | _CMP_T_19:
-125 |     MOV tmp_19, AX
-126 |     ; [20] ifFalse [19] goto L23
-127 |     MOV AX, tmp_19
-128 |     CMP AX, 0
-129 |     JNE _NO_JMPF_20
-130 |     JMP L23
-131 | _NO_JMPF_20:
-132 |     ; [21] imprimir "Es mayor que 5"
-133 |     LEA SI, str_1
-134 |     CALL _RT_PRINT_STR
-135 |     CALL _RT_PRINT_NL
-136 |     ; [22] goto L24
-137 |     JMP L24
-138 | L23:
-139 |     ; [23] imprimir "no es mayor que 5"
-140 |     LEA SI, str_2
-141 |     CALL _RT_PRINT_STR
-142 |     CALL _RT_PRINT_NL
-143 | L24:
-144 |     ; [24] [24] = x < 5
-145 |     MOV AX, var_x
-146 |     MOV BX, 5
-147 |     CMP AX, BX
-148 |     MOV AX, 1
-149 |     JL _CMP_T_24
-150 |     XOR AX, AX
-151 | _CMP_T_24:
-152 |     MOV tmp_24, AX
-153 |     ; [25] ifFalse [24] goto L27
-154 |     MOV AX, tmp_24
-155 |     CMP AX, 0
-156 |     JNE _NO_JMPF_25
-157 |     JMP L27
-158 | _NO_JMPF_25:
-159 |     ; [26] imprimir "Es mayor que 5"
-160 |     LEA SI, str_1
-161 |     CALL _RT_PRINT_STR
-162 |     CALL _RT_PRINT_NL
-163 | L27:
-164 |     ; Fin del programa (DOS INT 21h / AH=4Ch)
-165 |     MOV AX, 4C00h
-166 |     INT 21h
-167 | MAIN ENDP
-168 | 
-169 | ; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_PRINT_INT, _RT_COPY_STR, _RT_READ_STR, _RT_READ_INT, _RT_ERR_DIV0]
-170 | 
-171 | END MAIN
+ 18 |     tmp_8 DW 0
+ 19 |     tmp_9 DW 0
+ 20 |     tmp_10 DW 0
+ 21 |     tmp_12 DW 0
+ 22 |     tmp_14 DW 0
+ 23 |     ; Literales de cadena (ASCIIZ)
+ 24 |     str_0 DB 'Ingrese la calificicacion 1: ', 0
+ 25 |     str_1 DB 'Ingrese la calificicacion 2: ', 0
+ 26 |     str_2 DB 'Ingrese la calificicacion 3: ', 0
+ 27 |     str_3 DB 'Ingrese la calificicacion : ', 0
+ 28 |     str_4 DB 'Aprobado', 0
+ 29 |     str_5 DB 'Reprobado', 0
+ 30 |     ; [Pegar aquí las variables auxiliares .DATA de rutinas_usadas.txt]
+ 31 | 
+ 32 | .CODE
+ 33 | MAIN PROC
+ 34 |     MOV AX, @DATA
+ 35 |     MOV DS, AX
+ 36 |     MOV ES, AX
+ 37 | 
+ 38 |     ; [0] imprimir "Ingrese la calificicacion 1: "
+ 39 |     LEA SI, str_0
+ 40 |     CALL _RT_PRINT_STR
+ 41 |     CALL _RT_PRINT_NL
+ 42 |     ; [1] leer cal1
+ 43 |     CALL _RT_READ_INT
+ 44 |     MOV var_cal1, AX
+ 45 |     ; [2] imprimir "Ingrese la calificicacion 2: "
+ 46 |     LEA SI, str_1
+ 47 |     CALL _RT_PRINT_STR
+ 48 |     CALL _RT_PRINT_NL
+ 49 |     ; [3] leer cal2
+ 50 |     CALL _RT_READ_INT
+ 51 |     MOV var_cal2, AX
+ 52 |     ; [4] imprimir "Ingrese la calificicacion 3: "
+ 53 |     LEA SI, str_2
+ 54 |     CALL _RT_PRINT_STR
+ 55 |     CALL _RT_PRINT_NL
+ 56 |     ; [5] leer cal3
+ 57 |     CALL _RT_READ_INT
+ 58 |     MOV var_cal3, AX
+ 59 |     ; [6] imprimir "Ingrese la calificicacion : "
+ 60 |     LEA SI, str_3
+ 61 |     CALL _RT_PRINT_STR
+ 62 |     CALL _RT_PRINT_NL
+ 63 |     ; [7] leer cal4
+ 64 |     CALL _RT_READ_INT
+ 65 |     MOV var_cal4, AX
+ 66 |     ; [8] [8] = cal1 + cal2
+ 67 |     MOV AX, var_cal1
+ 68 |     ADD AX, var_cal2
+ 69 |     MOV tmp_8, AX
+ 70 |     ; [9] [9] = [8] + cal3
+ 71 |     MOV AX, tmp_8
+ 72 |     ADD AX, var_cal3
+ 73 |     MOV tmp_9, AX
+ 74 |     ; [10] [10] = [9] + cal4
+ 75 |     MOV AX, tmp_9
+ 76 |     ADD AX, var_cal4
+ 77 |     MOV tmp_10, AX
+ 78 |     ; [11] x = [10]
+ 79 |     MOV AX, tmp_10
+ 80 |     MOV var_x, AX
+ 81 |     ; [12] [12] = x / 4
+ 82 |     MOV AX, var_x
+ 83 |     CWD
+ 84 |     MOV BX, 4
+ 85 |     IDIV BX
+ 86 |     MOV tmp_12, AX
+ 87 |     ; [13] x = [12]
+ 88 |     MOV AX, tmp_12
+ 89 |     MOV var_x, AX
+ 90 |     ; [14] [14] = x > 70
+ 91 |     MOV AX, var_x
+ 92 |     MOV BX, 70
+ 93 |     CMP AX, BX
+ 94 |     MOV AX, 1
+ 95 |     JG _CMP_T_14
+ 96 |     XOR AX, AX
+ 97 | _CMP_T_14:
+ 98 |     MOV tmp_14, AX
+ 99 |     ; [15] ifFalse [14] goto L18
+100 |     MOV AX, tmp_14
+101 |     CMP AX, 0
+102 |     JNE _NO_JMPF_15
+103 |     JMP L18
+104 | _NO_JMPF_15:
+105 |     ; [16] imprimir "Aprobado"
+106 |     LEA SI, str_4
+107 |     CALL _RT_PRINT_STR
+108 |     CALL _RT_PRINT_NL
+109 |     ; [17] goto L19
+110 |     JMP L19
+111 | L18:
+112 |     ; [18] imprimir "Reprobado"
+113 |     LEA SI, str_5
+114 |     CALL _RT_PRINT_STR
+115 |     CALL _RT_PRINT_NL
+116 | L19:
+117 |     ; Fin del programa (DOS INT 21h / AH=4Ch)
+118 |     MOV AX, 4C00h
+119 |     INT 21h
+120 | MAIN ENDP
+121 | 
+122 | ; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_READ_INT]
+123 | 
+124 | END MAIN
