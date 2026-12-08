@@ -1,8 +1,91 @@
 programa Ejemplo2
 ├── declaraciones:
+│   ├── declaracion cal1 [ent]
+│   ├── declaracion cal2 [ent]
+│   ├── declaracion cal3 [ent]
+│   ├── declaracion cal4 [ent]
 │   └── declaracion x [ent]
 └── sentencias:
-    ├── leer x [ent]
+    ├── imprimir  [cad]
+    │   └── expresion:
+    │       └── expresion  [cad]
+    │           └── hijos:
+    │               └── termino  [cad]
+    │                   └── hijos:
+    │                       └── factor  [cad]
+    │                           └── hijo:
+    │                               └── cadena "Ingrese la calificicacion 1: " [cad]
+    ├── leer cal1 [ent]
+    ├── imprimir  [cad]
+    │   └── expresion:
+    │       └── expresion  [cad]
+    │           └── hijos:
+    │               └── termino  [cad]
+    │                   └── hijos:
+    │                       └── factor  [cad]
+    │                           └── hijo:
+    │                               └── cadena "Ingrese la calificicacion 2: " [cad]
+    ├── leer cal2 [ent]
+    ├── imprimir  [cad]
+    │   └── expresion:
+    │       └── expresion  [cad]
+    │           └── hijos:
+    │               └── termino  [cad]
+    │                   └── hijos:
+    │                       └── factor  [cad]
+    │                           └── hijo:
+    │                               └── cadena "Ingrese la calificicacion 3: " [cad]
+    ├── leer cal3 [ent]
+    ├── imprimir  [cad]
+    │   └── expresion:
+    │       └── expresion  [cad]
+    │           └── hijos:
+    │               └── termino  [cad]
+    │                   └── hijos:
+    │                       └── factor  [cad]
+    │                           └── hijo:
+    │                               └── cadena "Ingrese la calificicacion : " [cad]
+    ├── leer cal4 [ent]
+    ├── asignacion x [ent]
+    │   └── expresion:
+    │       └── expresion  [ent]
+    │           └── hijos:
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── id cal1 [ent]
+    │               ├── MAS
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── id cal2 [ent]
+    │               ├── MAS
+    │               ├── termino  [ent]
+    │               │   └── hijos:
+    │               │       └── factor  [ent]
+    │               │           └── hijo:
+    │               │               └── id cal3 [ent]
+    │               ├── MAS
+    │               └── termino  [ent]
+    │                   └── hijos:
+    │                       └── factor  [ent]
+    │                           └── hijo:
+    │                               └── id cal4 [ent]
+    ├── asignacion x [ent]
+    │   └── expresion:
+    │       └── expresion  [ent]
+    │           └── hijos:
+    │               └── termino  [ent]
+    │                   └── hijos:
+    │                       ├── factor  [ent]
+    │                       │   └── hijo:
+    │                       │       └── id x [ent]
+    │                       ├── DIV
+    │                       └── factor  [ent]
+    │                           └── hijo:
+    │                               └── numero 4 [ent]
     └── si 
         ├── condicion:
         │   └── condicion  [bool]
@@ -15,13 +98,14 @@ programa Ejemplo2
         │           │                   └── hijo:
         │           │                       └── id x [ent]
         │           ├── MAYOR
+        │           ├── MAYOR
         │           └── expresion  [ent]
         │               └── hijos:
         │                   └── termino  [ent]
         │                       └── hijos:
         │                           └── factor  [ent]
         │                               └── hijo:
-        │                                   └── numero 5 [ent]
+        │                                   └── numero 70 [ent]
         ├── entonces:
         │   └── imprimir  [cad]
         │       └── expresion:
@@ -31,7 +115,7 @@ programa Ejemplo2
         │                       └── hijos:
         │                           └── factor  [cad]
         │                               └── hijo:
-        │                                   └── cadena "Es mayor que 5" [cad]
+        │                                   └── cadena "Aprobado" [cad]
         └── sino:
             └── imprimir  [cad]
                 └── expresion:
@@ -41,4 +125,4 @@ programa Ejemplo2
                                 └── hijos:
                                     └── factor  [cad]
                                         └── hijo:
-                                            └── cadena "no es mayor que 5" [cad]
+                                            └── cadena "Reprobado" [cad]

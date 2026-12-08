@@ -1,11 +1,21 @@
 programa Ejemplo2
 declarar
-    ent x;
+    ent cal1,cal2,cal3,cal4,x;
 inicio
-    leer(x);
-    si (x>5) entonces
-        imprimir("Es mayor que 5");
+    imprimir("Ingrese la calificicacion 1: ");
+    leer(cal1);
+    imprimir("Ingrese la calificicacion 2: ");
+    leer(cal2);
+    imprimir("Ingrese la calificicacion 3: ");
+    leer(cal3);
+    imprimir("Ingrese la calificicacion 4: ");
+    leer(cal4);
+    x=cal1+cal2+cal3+cal4;
+    x=x/4;
+    
+    si (x>70) entonces
+        imprimir("Aprobado");
     sino
-        imprimir("no es mayor que 5");
+        imprimir("Reprobado");
     fin  
 fin

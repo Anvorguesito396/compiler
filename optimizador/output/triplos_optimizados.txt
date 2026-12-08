@@ -1,9 +1,22 @@
 instrucción    op        arg1           arg2           
 -------------------------------------------------------
-(0)            LEER      x                             
-(1)            MAYOR     x              5              
-(2)            JMPF      (1)            (5)            
-(3)            IMPRIMIR  "Es mayor que 5"               
-(4)            JMP                      (6)            
-(5)            IMPRIMIR  "no es mayor que 5"               
-(6)            FIN                                     
+(0)            IMPRIMIR  "Ingrese la calificicacion 1: "               
+(1)            LEER      cal1                          
+(2)            IMPRIMIR  "Ingrese la calificicacion 2: "               
+(3)            LEER      cal2                          
+(4)            IMPRIMIR  "Ingrese la calificicacion 3: "               
+(5)            LEER      cal3                          
+(6)            IMPRIMIR  "Ingrese la calificicacion : "               
+(7)            LEER      cal4                          
+(8)            MAS       cal1           cal2           
+(9)            MAS       (8)            cal3           
+(10)           MAS       (9)            cal4           
+(11)           =         x              (10)           
+(12)           DIV       x              4              
+(13)           =         x              (12)           
+(14)           MAYOR     x              70             
+(15)           JMPF      (14)           (18)           
+(16)           IMPRIMIR  "Aprobado"                    
+(17)           JMP                      (19)           
+(18)           IMPRIMIR  "Reprobado"                   
+(19)           FIN                                     

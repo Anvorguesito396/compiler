@@ -1,9 +1,22 @@
-    leer x
-    t1 = x > 5
-    ifFalse t1 goto L5
-    imprimir "Es mayor que 5"
-    goto L6
-L5:
-    imprimir "no es mayor que 5"
-L6:
+    imprimir "Ingrese la calificicacion 1: "
+    leer cal1
+    imprimir "Ingrese la calificicacion 2: "
+    leer cal2
+    imprimir "Ingrese la calificicacion 3: "
+    leer cal3
+    imprimir "Ingrese la calificicacion : "
+    leer cal4
+    t8 = cal1 + cal2
+    t9 = t8 + cal3
+    t10 = t9 + cal4
+    x = t10
+    t12 = x / 4
+    x = t12
+    t14 = x > 70
+    ifFalse t14 goto L18
+    imprimir "Aprobado"
+    goto L19
+L18:
+    imprimir "Reprobado"
+L19:
     fin

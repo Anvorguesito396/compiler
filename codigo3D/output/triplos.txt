@@ -1,37 +1,23 @@
 === TRIPLOS ===
 instrucción    op        arg1           arg2           
 -------------------------------------------------------
-(0)            MUL       8              5              
-(1)            MENOS     (0)            4              
-(2)            =         x              (1)            
-(3)            MAS       x              8              
-(4)            =         x              (3)            
-(5)            IMPRIMIR  x                             
-(6)            LEER      x                             
-(7)            MUL       x              256            
-(8)            DIV       (7)            4              
-(9)            =         x              (8)            
-(10)           IMPRIMIR  x                             
-(11)           LEER      yu                            
-(12)           IMPRIMIR  yu                            
-(13)           MAS       y              z              
-(14)           =         x              (13)           
-(15)           MAS       z              y              
-(16)           =         t              (15)           
-(17)           MAS       y              z              
-(18)           MUL       4              (17)           
-(19)           MAS       z              y              
-(20)           DIV       5              (19)           
-(21)           MENOS     (18)           (20)           
-(22)           MAS       y              z              
-(23)           MAS       (21)           (22)           
-(24)           =         z              (23)           
-(25)           MAYOR     x              5              
-(26)           JMPF      (25)           (29)           
-(27)           IMPRIMIR  "Es mayor que 5"               
-(28)           JMP                      (30)           
-(29)           IMPRIMIR  "no es mayor que 5"               
-(30)           MENOR     x              5              
-(31)           JMPF      (30)           (33)           
-(32)           IMPRIMIR  "Es mayor que 5"               
-(33)           FIN                                     
+(0)            IMPRIMIR  "Ingrese la calificicacion 1: "               
+(1)            LEER      cal1                          
+(2)            IMPRIMIR  "Ingrese la calificicacion 2: "               
+(3)            LEER      cal2                          
+(4)            IMPRIMIR  "Ingrese la calificicacion 3: "               
+(5)            LEER      cal3                          
+(6)            IMPRIMIR  "Ingrese la calificicacion : "               
+(7)            LEER      cal4                          
+(8)            MAS       cal1           cal2           
+(9)            MAS       (8)            cal3           
+(10)           MAS       (9)            cal4           
+(11)           =         x              (10)           
+(12)           DIV       x              4              
+(13)           =         x              (12)           
+(14)           MAYOR     x              70             
+(15)           JMPF      (14)           (18)           
+(16)           IMPRIMIR  "Aprobado"                    
+(17)           JMP                      (19)           
+(18)           IMPRIMIR  "Reprobado"                   
+(19)           FIN                                     

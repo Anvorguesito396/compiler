@@ -7,43 +7,134 @@
     2,
     3,
     4,
-    5
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
   ],
   "triplos": [
     {
       "indice": 0,
-      "op": "LEER",
-      "arg1": "x",
+      "op": "IMPRIMIR",
+      "arg1": "\"Ingrese la calificicacion 1: \"",
       "arg2": ""
     },
     {
       "indice": 1,
-      "op": "MAYOR",
-      "arg1": "x",
-      "arg2": "5"
+      "op": "LEER",
+      "arg1": "cal1",
+      "arg2": ""
     },
     {
       "indice": 2,
-      "op": "JMPF",
-      "arg1": "[1]",
-      "arg2": 5
+      "op": "IMPRIMIR",
+      "arg1": "\"Ingrese la calificicacion 2: \"",
+      "arg2": ""
     },
     {
       "indice": 3,
-      "op": "IMPRIMIR",
-      "arg1": "\"Es mayor que 5\"",
+      "op": "LEER",
+      "arg1": "cal2",
       "arg2": ""
     },
     {
       "indice": 4,
-      "op": "JMP",
-      "arg1": "",
-      "arg2": 6
+      "op": "IMPRIMIR",
+      "arg1": "\"Ingrese la calificicacion 3: \"",
+      "arg2": ""
     },
     {
       "indice": 5,
+      "op": "LEER",
+      "arg1": "cal3",
+      "arg2": ""
+    },
+    {
+      "indice": 6,
       "op": "IMPRIMIR",
-      "arg1": "\"no es mayor que 5\"",
+      "arg1": "\"Ingrese la calificicacion : \"",
+      "arg2": ""
+    },
+    {
+      "indice": 7,
+      "op": "LEER",
+      "arg1": "cal4",
+      "arg2": ""
+    },
+    {
+      "indice": 8,
+      "op": "MAS",
+      "arg1": "cal1",
+      "arg2": "cal2"
+    },
+    {
+      "indice": 9,
+      "op": "MAS",
+      "arg1": "[8]",
+      "arg2": "cal3"
+    },
+    {
+      "indice": 10,
+      "op": "MAS",
+      "arg1": "[9]",
+      "arg2": "cal4"
+    },
+    {
+      "indice": 11,
+      "op": "=",
+      "arg1": "[10]",
+      "arg2": "x"
+    },
+    {
+      "indice": 12,
+      "op": "DIV",
+      "arg1": "x",
+      "arg2": "4"
+    },
+    {
+      "indice": 13,
+      "op": "=",
+      "arg1": "[12]",
+      "arg2": "x"
+    },
+    {
+      "indice": 14,
+      "op": "MAYOR",
+      "arg1": "x",
+      "arg2": "70"
+    },
+    {
+      "indice": 15,
+      "op": "JMPF",
+      "arg1": "[14]",
+      "arg2": 18
+    },
+    {
+      "indice": 16,
+      "op": "IMPRIMIR",
+      "arg1": "\"Aprobado\"",
+      "arg2": ""
+    },
+    {
+      "indice": 17,
+      "op": "JMP",
+      "arg1": "",
+      "arg2": 19
+    },
+    {
+      "indice": 18,
+      "op": "IMPRIMIR",
+      "arg1": "\"Reprobado\"",
       "arg2": ""
     }
   ]

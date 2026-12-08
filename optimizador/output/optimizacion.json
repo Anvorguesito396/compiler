@@ -2,60 +2,165 @@
   "exito": true,
   "instrucciones": [
     {
-      "op": "LEER",
-      "a": "",
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion 1: \"",
       "b": "",
-      "dest": "x",
+      "dest": null,
       "salto": null,
       "origen": 0
     },
     {
-      "op": "MAYOR",
-      "a": "x",
-      "b": "5",
-      "dest": "@1",
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal1",
       "salto": null,
       "origen": 1
     },
     {
-      "op": "JMPF",
-      "a": "@1",
-      "b": "",
-      "dest": null,
-      "salto": 5,
-      "origen": 2
-    },
-    {
       "op": "IMPRIMIR",
-      "a": "\"Es mayor que 5\"",
+      "a": "\"Ingrese la calificicacion 2: \"",
       "b": "",
       "dest": null,
       "salto": null,
+      "origen": 2
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal2",
+      "salto": null,
       "origen": 3
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion 3: \"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 4
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal3",
+      "salto": null,
+      "origen": 5
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Ingrese la calificicacion : \"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 6
+    },
+    {
+      "op": "LEER",
+      "a": "",
+      "b": "",
+      "dest": "cal4",
+      "salto": null,
+      "origen": 7
+    },
+    {
+      "op": "MAS",
+      "a": "cal1",
+      "b": "cal2",
+      "dest": "@8",
+      "salto": null,
+      "origen": 8
+    },
+    {
+      "op": "MAS",
+      "a": "@8",
+      "b": "cal3",
+      "dest": "@9",
+      "salto": null,
+      "origen": 9
+    },
+    {
+      "op": "MAS",
+      "a": "@9",
+      "b": "cal4",
+      "dest": "@10",
+      "salto": null,
+      "origen": 10
+    },
+    {
+      "op": "=",
+      "a": "@10",
+      "b": "",
+      "dest": "x",
+      "salto": null,
+      "origen": 11
+    },
+    {
+      "op": "DIV",
+      "a": "x",
+      "b": "4",
+      "dest": "@12",
+      "salto": null,
+      "origen": 12
+    },
+    {
+      "op": "=",
+      "a": "@12",
+      "b": "",
+      "dest": "x",
+      "salto": null,
+      "origen": 13
+    },
+    {
+      "op": "MAYOR",
+      "a": "x",
+      "b": "70",
+      "dest": "@14",
+      "salto": null,
+      "origen": 14
+    },
+    {
+      "op": "JMPF",
+      "a": "@14",
+      "b": "",
+      "dest": null,
+      "salto": 18,
+      "origen": 15
+    },
+    {
+      "op": "IMPRIMIR",
+      "a": "\"Aprobado\"",
+      "b": "",
+      "dest": null,
+      "salto": null,
+      "origen": 16
     },
     {
       "op": "JMP",
       "a": "",
       "b": "",
       "dest": null,
-      "salto": 6,
-      "origen": 4
+      "salto": 19,
+      "origen": 17
     },
     {
       "op": "IMPRIMIR",
-      "a": "\"no es mayor que 5\"",
+      "a": "\"Reprobado\"",
       "b": "",
       "dest": null,
       "salto": null,
-      "origen": 5
+      "origen": 18
     }
   ],
   "resumen": {
-    "antes": 6,
-    "despues": 6,
+    "antes": 19,
+    "despues": 19,
     "pasadas": 1,
     "reduccion_por_fuerza": true
   },
+  "cambios": [],
   "cambios": [],
   "contrato": "Preservar E/S y errores; memoria final no observada; división entera //."
 }
