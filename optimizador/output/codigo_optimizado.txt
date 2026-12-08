@@ -4,7 +4,7 @@
  4 |     leer cal2
  5 |     imprimir "Ingrese la calificicacion 3: "
  6 |     leer cal3
- 7 |     imprimir "Ingrese la calificicacion : "
+ 7 |     imprimir "Ingrese la calificicacion 4: "
  8 |     leer cal4
  9 |     t8 = cal1 + cal2
 10 |     t9 = t8 + cal3

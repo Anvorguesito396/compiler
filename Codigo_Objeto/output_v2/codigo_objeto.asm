@@ -2,6 +2,7 @@
 ; Código objeto 8086 (V2) - Traducción directa de triplos optimizados
 ; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)
 ; =========================================================================
+INCLUDE macros.inc
 
 .MODEL SMALL
 .STACK 100h
@@ -23,9 +24,12 @@
     str_0 DB 'Ingrese la calificicacion 1: ', 0
     str_1 DB 'Ingrese la calificicacion 2: ', 0
     str_2 DB 'Ingrese la calificicacion 3: ', 0
-    str_3 DB 'Ingrese la calificicacion : ', 0
+    str_3 DB 'Ingrese la calificicacion 4: ', 0
     str_4 DB 'Aprobado', 0
     str_5 DB 'Reprobado', 0
+    ; Textos de interfaz grafica (MACROS.INC)
+    _ui_titulo DB 'EJECUCION DEL PROGRAMA', 0
+    _ui_salir DB 'Presione ENTER para salir...', 0
     ; [Pegar aquí las variables auxiliares .DATA de rutinas_usadas.txt]
 
 .CODE
@@ -34,34 +38,72 @@ MAIN PROC
     MOV DS, AX
     MOV ES, AX
 
+    ; Interfaz grafica en modo texto (MACROS.INC)
+    LIMPIAR_PANTALLA
+    MARCO
+    CENTRAR _ui_titulo, 1
+    POSICIONAR 3, 2
+
     ; [0] imprimir "Ingrese la calificicacion 1: "
     LEA SI, str_0
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [1] leer cal1
     CALL _RT_READ_INT
     MOV var_cal1, AX
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [2] imprimir "Ingrese la calificicacion 2: "
     LEA SI, str_1
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [3] leer cal2
     CALL _RT_READ_INT
     MOV var_cal2, AX
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [4] imprimir "Ingrese la calificicacion 3: "
     LEA SI, str_2
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [5] leer cal3
     CALL _RT_READ_INT
     MOV var_cal3, AX
-    ; [6] imprimir "Ingrese la calificicacion : "
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
+    ; [6] imprimir "Ingrese la calificicacion 4: "
     LEA SI, str_3
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [7] leer cal4
     CALL _RT_READ_INT
     MOV var_cal4, AX
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [8] [8] = cal1 + cal2
     MOV AX, var_cal1
     ADD AX, var_cal2
@@ -105,6 +147,10 @@ _NO_JMPF_15:
     LEA SI, str_4
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
     ; [17] goto L19
     JMP L19
 L18:
@@ -112,14 +158,20 @@ L18:
     LEA SI, str_5
     CALL _RT_PRINT_STR
     CALL _RT_PRINT_NL
+    MOV AH, 03h
+    XOR BH, BH
+    INT 10h
+    POSICIONAR DH, 2
 L19:
+    CENTRAR _ui_salir, 23
+    ESPERAR_ENTER
+    LIMPIAR_PANTALLA
     ; Fin del programa (DOS INT 21h / AH=4Ch)
     MOV AX, 4C00h
     INT 21h
 MAIN ENDP
 INCLUDE libreria.inc
 
-; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_READ_INT]
 ; [Pegar aquí los procedimientos de rutinas_usadas.txt: _RT_PRINT_NL, _RT_PRINT_STR, _RT_READ_INT]
 
 END MAIN

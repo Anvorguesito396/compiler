@@ -33,7 +33,14 @@ from Codigo_Objeto.GeneradorCodigoObjeto import (
 from Codigo_Objeto.CostosCodigoObjeto import analizar_costos_objeto, formatear_reporte_costos_txt
 
 RUTA_RUTINAS_TXT = Path(__file__).resolve().parent / 'rutinas_8086.txt'
-macros = "libreria.inc"
+macros = "macros.inc"
+libreria = "libreria.inc"
+_POSICIONAR_MARGEN_IZQ = (
+    '    MOV AH, 03h',
+    '    XOR BH, BH',
+    '    INT 10h',
+    '    POSICIONAR DH, 2',
+)
 
 ORDEN_RUTINAS = [
     '_RT_PRINT_NL',
@@ -353,6 +360,7 @@ class GeneradorCodigoObjeto8086V2:
                         '    CALL _RT_PRINT_STR',
                         '    CALL _RT_PRINT_NL',
                     ])
+                cuerpo.extend(_POSICIONAR_MARGEN_IZQ)
             elif op == 'LEER':
                 tipo_var = self._tipo(a)
                 dest = self.variables_asm[a]
@@ -374,6 +382,7 @@ class GeneradorCodigoObjeto8086V2:
                         f'    LEA DI, {dest}',
                         '    CALL _RT_READ_STR',
                     ])
+                cuerpo.extend(_POSICIONAR_MARGEN_IZQ)
             elif op == 'JMP':
                 cuerpo.append(f'    JMP L{b}')
             elif op == 'JMPF':
@@ -387,6 +396,9 @@ class GeneradorCodigoObjeto8086V2:
 
         cuerpo.extend([
             f'{etiqueta_fin}:',
+            '    CENTRAR _ui_salir, 23',
+            '    ESPERAR_ENTER',
+            '    LIMPIAR_PANTALLA',
             '    ; Fin del programa (DOS INT 21h / AH=4Ch)',
             '    MOV AX, 4C00h',
             '    INT 21h',
@@ -436,12 +448,19 @@ class GeneradorCodigoObjeto8086V2:
                     bytes=len(contenido.encode('cp850', errors='replace')) + 1,
                 ))
 
+        seccion_data.extend([
+            '    ; Textos de interfaz grafica (MACROS.INC)',
+            "    _ui_titulo DB 'EJECUCION DEL PROGRAMA', 0",
+            "    _ui_salir DB 'Presione ENTER para salir...', 0",
+        ])
+
         rutinas_lista = [r for r in ORDEN_RUTINAS if r in self.rutinas]
         lineas_asm = [
             '; =========================================================================',
             '; Código objeto 8086 (V2) - Traducción directa de triplos optimizados',
             '; Rutinas externas en: Codigo_Objeto/rutinas_8086.txt (y rutinas_usadas.txt)',
             '; =========================================================================',
+            f'INCLUDE {macros}',
             '',
             '.MODEL SMALL',
             '.STACK 100h',
@@ -459,10 +478,16 @@ class GeneradorCodigoObjeto8086V2:
             '    MOV DS, AX',
             '    MOV ES, AX',
             '',
+            '    ; Interfaz grafica en modo texto (MACROS.INC)',
+            '    LIMPIAR_PANTALLA',
+            '    MARCO',
+            '    CENTRAR _ui_titulo, 1',
+            '    POSICIONAR 3, 2',
+            '',
         ])
         lineas_asm.extend(cuerpo)
         lineas_asm.append('MAIN ENDP')
-        lineas_asm.append(f'INCLUDE {macros}')
+        lineas_asm.append(f'INCLUDE {libreria}')
         if rutinas_lista:
             lineas_asm.extend([
                 '',

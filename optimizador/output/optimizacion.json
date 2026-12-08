@@ -51,7 +51,7 @@
     },
     {
       "op": "IMPRIMIR",
-      "a": "\"Ingrese la calificicacion : \"",
+      "a": "\"Ingrese la calificicacion 4: \"",
       "b": "",
       "dest": null,
       "salto": null,
@@ -160,7 +160,6 @@
     "pasadas": 1,
     "reduccion_por_fuerza": true
   },
-  "cambios": [],
   "cambios": [],
   "contrato": "Preservar E/S y errores; memoria final no observada; división entera //."
 }

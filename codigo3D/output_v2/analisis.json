@@ -221,7 +221,7 @@
                     "tipo": "cadena",
                     "linea": 11,
                     "columna": 14,
-                    "valor": "\"Ingrese la calificicacion : \"",
+                    "valor": "\"Ingrese la calificicacion 4: \"",
                     "tipo_inferido": "cad"
                   },
                   "tipo_inferido": "cad"
@@ -675,7 +675,6 @@
       "tipo": "INICIO",
       "lexema": "inicio",
       "linea": 4,
-      "linea": 4,
       "columna": 1
     },
     {
@@ -872,7 +871,7 @@
     },
     {
       "tipo": "CADENA",
-      "lexema": "\"Ingrese la calificicacion : \"",
+      "lexema": "\"Ingrese la calificicacion 4: \"",
       "linea": 11,
       "columna": 14
     },
@@ -880,13 +879,13 @@
       "tipo": "DPAREN",
       "lexema": ")",
       "linea": 11,
-      "columna": 44
+      "columna": 45
     },
     {
       "tipo": "PYC",
       "lexema": ";",
       "linea": 11,
-      "columna": 45
+      "columna": 46
     },
     {
       "tipo": "LEER",
@@ -1336,7 +1335,7 @@
         },
         {
           "linea": 11,
-          "columna": 45
+          "columna": 46
         },
         {
           "linea": 12,
@@ -1490,7 +1489,7 @@
         },
         {
           "linea": 11,
-          "columna": 44
+          "columna": 45
         },
         {
           "linea": 12,
@@ -1554,7 +1553,7 @@
     },
     {
       "tipo": "CADENA",
-      "lexema": "\"Ingrese la calificicacion : \"",
+      "lexema": "\"Ingrese la calificicacion 4: \"",
       "ocurrencias": [
         {
           "linea": 11,

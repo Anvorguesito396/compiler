@@ -1,8 +1,8 @@
 =================================================================================
-              REPORTE DE COSTOS Y SUBCOSTOS DEL CÓDIGO OBJETO (8086)             
+          REPORTE DE COSTOS Y SUBCOSTOS DEL CÓDIGO OBJETO (MAIN PROC..ENDP)      
 =================================================================================
 
-MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO):
+MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO SOBRE MAIN PROC .. MAIN ENDP):
   1) Costo Teórico (Libro del Dragón - Aho, Sethi, Ullman):
      - Base por instrucción = 1 unidad
      - Operando en registro = +0 unidades
@@ -12,58 +12,40 @@ MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO):
      - Promedios estáticos en saltos condicionales (10), IMUL (141) e IDIV (175)
 
 ---------------------------------------------------------------------------------
- 1. COSTO TOTAL GENERAL DEL CÓDIGO OBJETO (MAIN PROC + MEMORIA DEL PROGRAMA)
+ 1. COSTO TOTAL DEL CÓDIGO OBJETO (SOLO MAIN PROC .. MAIN ENDP)
 ---------------------------------------------------------------------------------
-  Total de instrucciones 8086 (MAIN)  : 61 instrucciones
-  COSTO TOTAL (Libro del Dragón)      : 116 unidades
-  COSTO TOTAL DE TIEMPO (8086 est.)   : 902 ciclos (T-states)
-  Tamaño del código máquina (.CODE)   : 182 bytes
-  Tamaño de datos del programa (.DATA): 158 bytes
-  Tamaño de pila reservada (.STACK)   : 256 bytes
-  COSTO TOTAL DE MEMORIA              : 596 bytes
+  Total de instrucciones 8086 (MAIN)  : 108 instrucciones
+  COSTO TOTAL (Libro del Dragón)      : 199 unidades
+  COSTO TOTAL DE TIEMPO (8086 est.)   : 4891 ciclos (T-states)
+  Tamaño del código máquina (MAIN)    : 706 bytes
 
 ---------------------------------------------------------------------------------
- 2. SUBCOSTOS POR CATEGORÍA DE INSTRUCCIÓN (DESGLOSE DE MAIN PROC)
+ 2. SUBCOSTOS POR CATEGORÍA DE INSTRUCCIÓN (DESGLOSE DE MAIN PROC .. MAIN ENDP)
 ---------------------------------------------------------------------------------
 Categoría                                      Instr   Dragón   %Drag  Bytes   Ciclos
 ---------------------------------------------------------------------------------
-Inicialización y salida DOS (segmentos/INT)        5        8    6.9%     12       63
-Transferencia y direccionamiento (MOV, LEA)       28       56   48.3%     90      250
-Aritmética y lógica (ADD, SUB, IMUL, IDIV...)      6        9    7.8%     17      228
-Comparaciones y saltos (CMP, Jcc, JMP, LOOP)       6       11    9.5%     15       57
-Llamadas a rutinas y E/S (CALL, INT)              16       32   27.6%     48      304
+Inicialización y salida DOS (segmentos/INT)        9       16    8.0%    206     1579
+Transferencia y direccionamiento (MOV, LEA)       38       76   38.2%    110      290
+Aritmética y lógica (ADD, SUB, IMUL, IDIV...)     16       19    9.6%     37      258
+Comparaciones y saltos (CMP, Jcc, JMP, LOOP)       6       11    5.5%     15       57
+Llamadas a rutinas y E/S (CALL, INT)              39       77   38.7%    338     2707
 ---------------------------------------------------------------------------------
-SUMA TOTAL (MAIN PROC)                            61      116  100.0%    182      902
+SUMA TOTAL (MAIN PROC)                           108      199  100.0%    706     4891
 
 ---------------------------------------------------------------------------------
- 3. SUBCOSTOS DE MEMORIA ESTÁTICA (.DATA Y .STACK)
----------------------------------------------------------------------------------
-Segmento / Categoría                              Elementos     Tamaño (bytes)
----------------------------------------------------------------------------------
-Variables del programa (.DATA)                            5                 10
-Temporales de triplos (.DATA)                             5                 10
-Literales de cadena ASCIIZ (.DATA)                        6                138
----------------------------------------------------------------------------------
-Subtotal segmento .DATA del programa                                       158
-Segmento .CODE (MAIN PROC)                               61                182
-Segmento .STACK (100h)                                    1                256
----------------------------------------------------------------------------------
-COSTO TOTAL DE MEMORIA DEL PROGRAMA                                        596
-
----------------------------------------------------------------------------------
- 4. SUBCOSTOS POR TRIPLO OPTIMIZADO TRADUCIDO
+ 3. SUBCOSTOS POR TRIPLO OPTIMIZADO TRADUCIDO (MAIN PROC .. MAIN ENDP)
 ---------------------------------------------------------------------------------
 Bloque / Triplo                                Instr   Dragón   Bytes     Ciclos
 ---------------------------------------------------------------------------------
-Prólogo (inicialización DS/ES)                     3        4       7          8
-[0] imprimir "Ingrese la calificicacion 1: "       3        6      10         46
-[1] leer cal1                                      2        4       6         29
-[2] imprimir "Ingrese la calificicacion 2: "       3        6      10         46
-[3] leer cal2                                      2        4       6         29
-[4] imprimir "Ingrese la calificicacion 3: "       3        6      10         46
-[5] leer cal3                                      2        4       6         29
-[6] imprimir "Ingrese la calificicacion : "        3        6      10         46
-[7] leer cal4                                      2        4       6         29
+Prólogo (inicialización DS/ES)                     7       12     201       1524
+[0] imprimir "Ingrese la calificicacion 1: "       7       13      35        237
+[1] leer cal1                                      6       11      31        220
+[2] imprimir "Ingrese la calificicacion 2: "       7       13      35        237
+[3] leer cal2                                      6       11      31        220
+[4] imprimir "Ingrese la calificicacion 3: "       7       13      35        237
+[5] leer cal3                                      6       11      31        220
+[6] imprimir "Ingrese la calificicacion 4: "       7       13      35        237
+[7] leer cal4                                      6       11      31        220
 [8] [8] = cal1 + cal2                              3        6      10         35
 [9] [9] = [8] + cal3                               3        6      10         35
 [10] [10] = [9] + cal4                             3        6      10         35
@@ -72,22 +54,10 @@ Prólogo (inicialización DS/ES)                     3        4       7         
 [13] x = [12]                                      2        4       6         20
 [14] [14] = x > 70                                 7       12      18         44
 [15] ifFalse [14] goto L18                         4        8      11         39
-[16] imprimir "Aprobado"                           3        6      10         46
+[16] imprimir "Aprobado"                           7       13      35        237
 [17] goto L19                                      1        2       3         15
-[18] imprimir "Reprobado"                          3        6      10         46
+[18] imprimir "Reprobado"                         10       18     115        800
 Epílogo (salida DOS INT 21h)                       2        4       5         55
 ---------------------------------------------------------------------------------
-TOTAL ACUMULADO POR BLOQUES                       61      116     182        902
-
----------------------------------------------------------------------------------
- 5. COSTO ADICIONAL OPCIONAL: RUTINAS EXTERNAS REQUERIDAS (rutinas_usadas.txt)
----------------------------------------------------------------------------------
-Procedimiento externo                          Instr   Dragón   Bytes     Ciclos
----------------------------------------------------------------------------------
-_RT_PRINT_NL                                      11       17      17        164
-_RT_PRINT_STR                                     14       20      22        164
-_RT_READ_INT                                      62       98     130        627
----------------------------------------------------------------------------------
-Subtotal rutinas externas (.CODE)                 87      135     169        955
-TOTAL GLOBAL SI SE ENLAZAN RUTINAS (MAIN+RT)     148      251     351       1857
+TOTAL ACUMULADO POR BLOQUES                      108      199     706       4891
 =================================================================================

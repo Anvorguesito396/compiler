@@ -18,6 +18,13 @@ REG_SEG = {'DS', 'ES', 'CS', 'SS'}
 REGS = REG16 | REG8
 
 SALTOS_COND = {'JE', 'JZ', 'JNE', 'JNZ', 'JG', 'JGE', 'JL', 'JLE', 'JA', 'JB'}
+COSTOS_MACROS_UI = {
+    'POSICIONAR': (19, 133),
+    'LIMPIAR_PANTALLA': (15, 133),
+    'CENTRAR': (55, 350),
+    'MARCO': (105, 900),
+    'ESPERAR_ENTER': (10, 80),
+}
 
 ORDEN_CATEGORIAS = [
     'sistema',
@@ -97,7 +104,7 @@ def evaluar_instruccion_8086(linea_codigo, en_prologo_epilogo=False):
         categoria = 'aritmetica_logica'
     elif op in {'CMP', 'JMP', 'LOOP'} | SALTOS_COND:
         categoria = 'comparacion_control'
-    elif op in {'CALL', 'INT'}:
+    elif op in {'CALL', 'INT'} | COSTOS_MACROS_UI.keys():
         categoria = 'llamadas_es'
     else:
         categoria = 'pila_subrutina'
@@ -194,6 +201,8 @@ def evaluar_instruccion_8086(linea_codigo, en_prologo_epilogo=False):
         tam, ciclos = 1, 8
     elif op == 'INT':
         tam, ciclos = 2, 51
+    elif op in COSTOS_MACROS_UI:
+        tam, ciclos = COSTOS_MACROS_UI[op]
     else:
         raise ValueError(f'Instrucción no reconocida en análisis de costos: {linea_codigo}')
 
@@ -352,17 +361,15 @@ def analizar_costos_objeto(asm_texto, tabla_datos, rutinas_requeridas=(), procs_
 
 
 def formatear_reporte_costos_txt(costos):
-    """Genera un informe tabular claro en texto plano con costo total y subcostos."""
+    """Genera un informe tabular claro en texto plano con costo total y subcostos de MAIN PROC..MAIN ENDP."""
     tm = costos['total_codigo_objeto']
-    mem = costos['subcostos_memoria']
-    rut = costos['rutinas_externas']
 
     lineas = [
         '=================================================================================',
-        '              REPORTE DE COSTOS Y SUBCOSTOS DEL CÓDIGO OBJETO (8086)             ',
+        '          REPORTE DE COSTOS Y SUBCOSTOS DEL CÓDIGO OBJETO (MAIN PROC..ENDP)      ',
         '=================================================================================',
         '',
-        'MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO):',
+        'MODELOS DE EVALUACIÓN APLICADOS (ANÁLISIS ESTÁTICO SOBRE MAIN PROC .. MAIN ENDP):',
         '  1) Costo Teórico (Libro del Dragón - Aho, Sethi, Ullman):',
         '     - Base por instrucción = 1 unidad',
         '     - Operando en registro = +0 unidades',
@@ -372,18 +379,15 @@ def formatear_reporte_costos_txt(costos):
         '     - Promedios estáticos en saltos condicionales (10), IMUL (141) e IDIV (175)',
         '',
         '---------------------------------------------------------------------------------',
-        ' 1. COSTO TOTAL GENERAL DEL CÓDIGO OBJETO (MAIN PROC + MEMORIA DEL PROGRAMA)',
+        ' 1. COSTO TOTAL DEL CÓDIGO OBJETO (SOLO MAIN PROC .. MAIN ENDP)',
         '---------------------------------------------------------------------------------',
         f"  Total de instrucciones 8086 (MAIN)  : {tm['instrucciones']} instrucciones",
         f"  COSTO TOTAL (Libro del Dragón)      : {tm['costo_dragon']} unidades",
         f"  COSTO TOTAL DE TIEMPO (8086 est.)   : {tm['ciclos_8086']} ciclos (T-states)",
-        f"  Tamaño del código máquina (.CODE)   : {tm['bytes_8086']} bytes",
-        f"  Tamaño de datos del programa (.DATA): {mem['total_data_programa_bytes']} bytes",
-        f"  Tamaño de pila reservada (.STACK)   : {mem['stack_bytes']} bytes",
-        f"  COSTO TOTAL DE MEMORIA              : {mem['total_imagen_programa_bytes']} bytes",
+        f"  Tamaño del código máquina (MAIN)    : {tm['bytes_8086']} bytes",
         '',
         '---------------------------------------------------------------------------------',
-        ' 2. SUBCOSTOS POR CATEGORÍA DE INSTRUCCIÓN (DESGLOSE DE MAIN PROC)',
+        ' 2. SUBCOSTOS POR CATEGORÍA DE INSTRUCCIÓN (DESGLOSE DE MAIN PROC .. MAIN ENDP)',
         '---------------------------------------------------------------------------------',
         f"{'Categoría':<46} {'Instr':>5} {'Dragón':>8} {'%Drag':>7} {'Bytes':>6} {'Ciclos':>8}",
         '-' * 81,
@@ -402,22 +406,7 @@ def formatear_reporte_costos_txt(costos):
         f"{100.0 if tm['costo_dragon'] else 0.0:>6.1f}% {tm['bytes_8086']:>6} {tm['ciclos_8086']:>8}",
         '',
         '---------------------------------------------------------------------------------',
-        ' 3. SUBCOSTOS DE MEMORIA ESTÁTICA (.DATA Y .STACK)',
-        '---------------------------------------------------------------------------------',
-        f"{'Segmento / Categoría':<46} {'Elementos':>12} {'Tamaño (bytes)':>18}",
-        '-' * 81,
-        f"{'Variables del programa (.DATA)':<46} {mem['variables_cantidad']:>12} {mem['variables_bytes']:>18}",
-        f"{'Temporales de triplos (.DATA)':<46} {mem['temporales_cantidad']:>12} {mem['temporales_bytes']:>18}",
-        f"{'Literales de cadena ASCIIZ (.DATA)':<46} {mem['literales_cadena_cantidad']:>12} {mem['literales_cadena_bytes']:>18}",
-        '-' * 81,
-        f"{'Subtotal segmento .DATA del programa':<46} {'':>12} {mem['total_data_programa_bytes']:>18}",
-        f"{'Segmento .CODE (MAIN PROC)':<46} {tm['instrucciones']:>12} {tm['bytes_8086']:>18}",
-        f"{'Segmento .STACK (100h)':<46} {1:>12} {mem['stack_bytes']:>18}",
-        '-' * 81,
-        f"{'COSTO TOTAL DE MEMORIA DEL PROGRAMA':<46} {'':>12} {mem['total_imagen_programa_bytes']:>18}",
-        '',
-        '---------------------------------------------------------------------------------',
-        ' 4. SUBCOSTOS POR TRIPLO OPTIMIZADO TRADUCIDO',
+        ' 3. SUBCOSTOS POR TRIPLO OPTIMIZADO TRADUCIDO (MAIN PROC .. MAIN ENDP)',
         '---------------------------------------------------------------------------------',
         f"{'Bloque / Triplo':<46} {'Instr':>5} {'Dragón':>8} {'Bytes':>7} {'Ciclos':>10}",
         '-' * 81,
@@ -434,33 +423,6 @@ def formatear_reporte_costos_txt(costos):
         '-' * 81,
         f"{'TOTAL ACUMULADO POR BLOQUES':<46} {tm['instrucciones']:>5} {tm['costo_dragon']:>8} "
         f"{tm['bytes_8086']:>7} {tm['ciclos_8086']:>10}",
-        '',
-        '---------------------------------------------------------------------------------',
-        ' 5. COSTO ADICIONAL OPCIONAL: RUTINAS EXTERNAS REQUERIDAS (rutinas_usadas.txt)',
-        '---------------------------------------------------------------------------------',
+        '=================================================================================',
     ])
-
-    if rut['detalle']:
-        lineas.extend([
-            f"{'Procedimiento externo':<46} {'Instr':>5} {'Dragón':>8} {'Bytes':>7} {'Ciclos':>10}",
-            '-' * 81,
-        ])
-        for r in rut['detalle']:
-            lineas.append(
-                f"{r['rutina']:<46} {r['instrucciones']:>5} {r['costo_dragon']:>8} "
-                f"{r['bytes_8086']:>7} {r['ciclos_8086']:>10}"
-            )
-        sub_r = rut['subtotal_rutinas']
-        tot_all = rut['total_programa_mas_rutinas']
-        lineas.extend([
-            '-' * 81,
-            f"{'Subtotal rutinas externas (.CODE)':<46} {sub_r['instrucciones']:>5} {sub_r['costo_dragon']:>8} "
-            f"{sub_r['bytes_8086']:>7} {sub_r['ciclos_8086']:>10}",
-            f"{'TOTAL GLOBAL SI SE ENLAZAN RUTINAS (MAIN+RT)':<46} {tot_all['instrucciones']:>5} {tot_all['costo_dragon']:>8} "
-            f"{tot_all['bytes_8086']:>7} {tot_all['ciclos_8086']:>10}",
-        ])
-    else:
-        lineas.append('  (El programa no requiere rutinas externas).')
-
-    lineas.append('=================================================================================')
     return '\n'.join(lineas) + '\n'

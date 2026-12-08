@@ -44,7 +44,7 @@ programa Ejemplo2
     │                   └── hijos:
     │                       └── factor  [cad]
     │                           └── hijo:
-    │                               └── cadena "Ingrese la calificicacion : " [cad]
+    │                               └── cadena "Ingrese la calificicacion 4: " [cad]
     ├── leer cal4 [ent]
     ├── asignacion x [ent]
     │   └── expresion:
@@ -97,7 +97,6 @@ programa Ejemplo2
         │           │               └── factor  [ent]
         │           │                   └── hijo:
         │           │                       └── id x [ent]
-        │           ├── MAYOR
         │           ├── MAYOR
         │           └── expresion  [ent]
         │               └── hijos:

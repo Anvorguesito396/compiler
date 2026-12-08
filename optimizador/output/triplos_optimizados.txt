@@ -6,7 +6,7 @@ instrucción    op        arg1           arg2
 (3)            LEER      cal2                          
 (4)            IMPRIMIR  "Ingrese la calificicacion 3: "               
 (5)            LEER      cal3                          
-(6)            IMPRIMIR  "Ingrese la calificicacion : "               
+(6)            IMPRIMIR  "Ingrese la calificicacion 4: "               
 (7)            LEER      cal4                          
 (8)            MAS       cal1           cal2           
 (9)            MAS       (8)            cal3           
